@@ -156,6 +156,8 @@ section{padding:clamp(64px,9vw,124px) 0}
   letter-spacing:.14em;color:var(--muted);z-index:2;
 }
 .card-body{padding:24px 26px 30px}
+a.card{display:block;color:inherit}
+.ext{color:var(--acid);font-size:.7em;vertical-align:super}
 .card-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
 .tag{
   font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;
@@ -325,7 +327,7 @@ footer{border-top:1px solid var(--line);padding:44px 0;margin-top:40px}
       </div>
       <div class="hero-meta">
         <div><b>M.Sc.</b> &nbsp;NUS · 4.0/5.0</div>
-        <div><b>15</b> &nbsp;Projects shipped or in build</div>
+        <div><b>05</b> &nbsp;Books published</div>
         <div><b>100k+</b> &nbsp;Records/month automated</div>
         <div>Currently &nbsp;<b>building Lyva</b></div>
       </div>
@@ -335,9 +337,9 @@ footer{border-top:1px solid var(--line);padding:44px 0;margin-top:40px}
   <div class="marquee">
     <div class="marquee-track">
       <span>MCP</span><span>✳</span><span>Flutter</span><span>✳</span><span>Machine Learning</span><span>✳</span>
-      <span>Unity</span><span>✳</span><span>Automation</span><span>✳</span><span>Fiction</span><span>✳</span>
+      <span>Unity</span><span>✳</span><span>Automation</span><span>✳</span><span>Published Author</span><span>✳</span>
       <span>MCP</span><span>✳</span><span>Flutter</span><span>✳</span><span>Machine Learning</span><span>✳</span>
-      <span>Unity</span><span>✳</span><span>Automation</span><span>✳</span><span>Fiction</span><span>✳</span>
+      <span>Unity</span><span>✳</span><span>Automation</span><span>✳</span><span>Published Author</span><span>✳</span>
     </div>
   </div>
 
@@ -360,10 +362,11 @@ footer{border-top:1px solid var(--line);padding:44px 0;margin-top:40px}
           existed.</p>
         </div>
         <div class="creed-i">
-          <span class="creed-n">Words &amp; Worlds</span>
-          <h3>Fiction, and<br>the case for it</h3>
-          <p>A 102,000-word novel in edit, and a colony sim about a robot whose
-          only surviving directive is to preserve human life.</p>
+          <span class="creed-n">Words</span>
+          <h3>Five books,<br>and a sixth coming</h3>
+          <p>Four children's picture books under a pen name, a book about work,
+          fitness and self-worth, and a 102,000-word novel in edit. Writing
+          isn't the hobby that sits beside the engineering.</p>
         </div>
       </div>
     </div>
@@ -435,7 +438,7 @@ footer{border-top:1px solid var(--line);padding:44px 0;margin-top:40px}
       <h2 class="big">The work</h2>
       <p class="lede" style="margin-top:22px">
         AI systems, engineering at scale, machine learning, a couple of games,
-        and one novel. Filter by discipline.
+        and five published books. Filter by discipline.
       </p>
       <div class="filters" style="margin-top:44px" id="filters"></div>
       <div class="work-grid" id="workgrid"></div>
@@ -489,9 +492,12 @@ footer{border-top:1px solid var(--line);padding:44px 0;margin-top:40px}
               clocks that don't care how you feel about them.
             </p>
             <p class="lede" style="margin-top:20px">
-              I also write fiction. My degrees are computer science and
-              communications, which people find odd until they notice both jobs
-              are the same job: build a system, then make someone care about it.
+              I also write. Four children's picture books under the pen name
+              Taketatsu Kei, a book called <b>The Modern Man</b> about work,
+              fitness and self-worth, and a novel currently in edit. My degrees
+              are computer science and communications, which people find odd
+              until they notice both jobs are the same job: build a system, then
+              make someone care about it.
             </p>
           </div>
           <div class="skills">
@@ -500,7 +506,7 @@ footer{border-top:1px solid var(--line);padding:44px 0;margin-top:40px}
             <div class="skill"><h4>ML &amp; Analytics</h4><p>Python, scikit-learn, H2O AutoML, NLP, anomaly detection</p></div>
             <div class="skill"><h4>Automation</h4><p>Power Automate, SharePoint, workflow orchestration at scale</p></div>
             <div class="skill"><h4>Games</h4><p>Unity and C#, UE5, HTML5 canvas, Capacitor for mobile</p></div>
-            <div class="skill"><h4>Writing</h4><p>Long-form fiction, game design documents, technical docs</p></div>
+            <div class="skill"><h4>Writing</h4><p>Five published books, long-form fiction, game design documents</p></div>
           </div>
           <button class="btn fill" style="margin-top:36px" onclick="go('resume')">See my resume →</button>
         </div>
@@ -585,7 +591,9 @@ const PROJECTS = [
   {n:'12',t:'Maritime Anomaly Detection',d:'Anomaly detection for maritime surveillance on AIS vessel tracking data, using Isolation Forest, Local Outlier Factor and geospatial clustering.',tags:['ML','Geospatial'],cat:'data',g:'MA'},
   {n:'13',t:'Zombots: The Last Directive',d:'A top-down survival colony sim about a caretaker robot rebuilding a refuge on a ruined world, with one surviving directive: preserve human life. The prototype runs A* pathfinding, fog of war that remembers explored tiles, deterministic seeded procedural generation, autonomous survivor needs simulation, and atomic save/load.',tags:['Unity','C#','Simulation'],cat:'games',g:'ZB'},
   {n:'14',t:'Bob the Frog',d:'A dependency-free HTML5 canvas game rebuilt from recovered art and audio, then packaged with Capacitor. Builds and runs on both iOS and Android.',tags:['JavaScript','Capacitor','Mobile'],cat:'games',g:'BF'},
-  {n:'15',t:'Underneath Your Umbrella',d:'A literary novel. 102,000 words, currently in edit — a story about the small moments that decide us, set in Japan and told across a lifetime.',tags:['Fiction','Writing'],cat:'writing',g:'傘'}
+  {n:'15',t:'The Modern Man',d:'A book about rebuilding — work, fitness, friendship, money, direction, and the quiet crisis of male isolation. Written from experience rather than theory, and told as one man talking to another rather than a guru talking down. 178 pages, published 2026.',tags:['Non-fiction','Published'],cat:'writing',g:'MM',link:'https://www.amazon.com/dp/B0H114PQCN'},
+  {n:'16',t:'Children’s Picture Books',d:'Four picture books for ages 3+, published through 2024 under the pen name Taketatsu Kei: Ape to the Moon, I’m Not A Cat, My Arms are too Short!, and The Nervous Little Ballerina. Each one is a small story about not fitting the shape you were handed.',tags:['Children’s','Published','Illustration'],cat:'writing',g:'絵',link:'https://www.amazon.sg/s?i=stripbooks&rh=p_27%3ATaketatsu+Kei'},
+  {n:'17',t:'Underneath Your Umbrella',d:'A literary novel. 102,000 words, currently in edit — a story about the small moments that decide us, set in Japan and told across a lifetime.',tags:['Fiction','In edit'],cat:'writing',g:'傘'}
 ];
 const NOW = [
   {t:'Lyva — validation with real users',d:'The app is built and TestFlight-ready. The work now is getting it in front of real people and listening. Stop building, start validating — the hardest part was never the code.',s:'wip',sl:'In progress',p:70},
@@ -617,18 +625,21 @@ const EDU = [
 ];
 
 /* ---------------- render ---------------- */
-const card = p => `
-  <article class="card">
+const card = p => {
+  const inner = `
     <div class="card-img"><span class="card-num">${p.n}</span><span class="glyph">${p.g}</span></div>
     <div class="card-body">
-      <h3>${p.t}</h3>
+      <h3>${p.t}${p.link ? ' <span class="ext">↗</span>' : ''}</h3>
       <p class="dim" style="margin-top:12px;font-size:15px;line-height:1.55">${p.d}</p>
       <div class="card-tags">${p.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
-    </div>
-  </article>`;
+    </div>`;
+  return p.link
+    ? `<a class="card" href="${p.link}" target="_blank" rel="noopener">${inner}</a>`
+    : `<article class="card">${inner}</article>`;
+};
 
 // one flagship from each territory
-const FEATURED = ['Lyva','Doris & June','Underneath Your Umbrella']
+const FEATURED = ['Lyva','Doris & June','The Modern Man']
   .map(t => PROJECTS.find(p => p.t === t)).filter(Boolean);
 document.getElementById('featured').innerHTML = FEATURED.map(card).join('');
 
