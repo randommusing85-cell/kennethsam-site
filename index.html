@@ -295,7 +295,6 @@ footer{border-top:1px solid var(--line);padding:44px 0;margin-top:40px}
       <button data-p="now" onclick="go('now')">Now</button>
       <button data-p="about" onclick="go('about')">About</button>
       <button data-p="resume" onclick="go('resume')">Resume</button>
-      <button data-p="blog" onclick="go('blog')">Blog</button>
       <button data-p="contact" onclick="go('contact')">Contact</button>
     </nav>
     <button class="burger" onclick="document.getElementById('navlinks').classList.toggle('open')">☰</button>
@@ -476,7 +475,6 @@ footer{border-top:1px solid var(--line);padding:44px 0;margin-top:40px}
         <div>
           <h2 class="big">Hi, I'm<br>Kenneth</h2>
           <div style="margin-top:28px">
-            <span class="ph-tag">Draft — rewrite in your own voice</span>
             <p class="lede">
               I build AI applications end to end — from the prompt architecture
               to the offline sync to the thing the user actually taps. Right now
@@ -520,26 +518,12 @@ footer{border-top:1px solid var(--line);padding:44px 0;margin-top:40px}
           <div class="eyebrow">Resume</div>
           <h2 class="big">Experience</h2>
         </div>
-        <button class="btn fill">↓ Download CV (PDF)</button>
+        <a class="btn" href="https://linkedin.com/in/kennethsam1230" target="_blank">Full profile on LinkedIn ↗</a>
       </div>
       <div id="cv"></div>
 
       <h2 class="big" style="margin:80px 0 20px;font-size:clamp(26px,4vw,44px)">Education</h2>
       <div id="edu"></div>
-    </div>
-  </section>
-</div>
-
-<!-- ============ BLOG ============ -->
-<div class="page" id="p-blog">
-  <section>
-    <div class="wrap">
-      <div class="eyebrow">Writing</div>
-      <h2 class="big">Notes &amp;<br>thinking</h2>
-      <p class="lede" style="margin-top:22px">
-        Occasional posts on data, design, and what I'm learning.
-      </p>
-      <div style="margin-top:56px" id="posts"></div>
     </div>
   </section>
 </div>
@@ -580,7 +564,7 @@ footer{border-top:1px solid var(--line);padding:44px 0;margin-top:40px}
   <div class="wrap foot">
     <div>© 2026 Kenneth Sam</div>
     <div>Singapore</div>
-    <div>Built to be replaced with your real content</div>
+    <div>kennethsam.com</div>
   </div>
 </footer>
 
@@ -630,13 +614,6 @@ const CV = [
 const EDU = [
   {when:'2023 — 2025',role:'M.Sc. Computer Science (Industry 4.0)',org:'National University of Singapore',pts:['GPA 4.0/5.0 · Focus: ML, AI Systems, Banking Analytics']},
   {when:'Earlier',role:'B.Sc. Computer Science · B.A. Communications',org:'University of Wollongong · RMIT University',pts:['The combination that explains why I build systems and write fiction']}
-];
-const POSTS = [
-  {d:'Suggested',t:'Why I lock your plan for 14 days',x:'The case against letting users optimise themselves into quitting.'},
-  {d:'Suggested',t:'Every fitness app thinks you eat salad',x:'Building a macro database for chicken rice and char kway teow.'},
-  {d:'Suggested',t:'The boring middle',x:'Weeks 4–12 are where fitness apps lose everyone. Badges won’t fix it.'},
-  {d:'Suggested',t:'What writing a novel taught me about shipping software',x:'102,000 words and a TestFlight build have more in common than you’d think.'},
-  {d:'Suggested',t:'MCP as a coaching memory',x:'Why context bootstrapping beats a bigger prompt.'}
 ];
 
 /* ---------------- render ---------------- */
@@ -691,13 +668,6 @@ const cvRow = r => `
 document.getElementById('cv').innerHTML = CV.map(cvRow).join('');
 document.getElementById('edu').innerHTML = EDU.map(cvRow).join('');
 
-document.getElementById('posts').innerHTML = POSTS.map(p=>`
-  <div class="post">
-    <div class="date">${p.d}</div>
-    <div><h3 style="font-size:clamp(18px,2vw,24px)">${p.t}</h3>
-    <p class="dim" style="margin-top:8px;font-size:15px">${p.x}</p></div>
-    <div class="arrow">→</div>
-  </div>`).join('');
 
 /* ---------------- routing ---------------- */
 function go(p){
