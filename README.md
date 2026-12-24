@@ -69,7 +69,7 @@ JavaScript disabled.
 ## SEO notes
 
 - JSON-LD `Person` schema lives in `index.html`, with `sameAs` links to GitHub,
-  LinkedIn and both Amazon listings. Keep those current; it's how search engines
+  LinkedIn and the Amazon author listing. Keep those current; it's how search engines
   connect the profiles to one identity.
 - After adding pages, resubmit `sitemap.xml` in Google Search Console.
 - The highest-value thing that isn't in this repo: inbound links. LinkedIn,
