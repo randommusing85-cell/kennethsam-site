@@ -6,12 +6,14 @@
 
 #awards,.quiz{margin-top:18px;border-radius:18px;background:#f5eed9;padding:18px}
 .badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.badges span{background:#fff9ed;border-radius:12px;padding:9px;font-size:14px}.badges .won,.right{background:#d6efbc}.quiz button{display:block;width:100%;text-align:left;margin:7px 0;white-space:normal}.quiz button:disabled{opacity:1;cursor:default}.quiz .wrong{background:#ffe4ce}.feedback{font-size:16px;margin-bottom:8px}.quiz h3{margin:0 0 10px}.question{border-top:1px solid #d9ceb1;padding:8px 0}.quiz{margin-bottom:16px}#awards b{font-size:19px}
+#awardNote{margin:14px 0 0}#diploma{margin-top:12px}#awardForm{margin-top:15px}#student{display:block;width:100%;max-width:520px;padding:12px;font:inherit;border:1px solid #668477;border-radius:10px;margin:8px 0}#preview{display:block;width:100%;max-width:700px;height:auto;margin:18px auto}#awardStatus{font-size:15px;overflow-wrap:anywhere}
 </style>
 <header><strong>✳ Everyday AI</strong><div class=row><button id=teach>Teacher mode</button><button onclick="window.print()">Print course</button></div></header>
 <main><div class=hero><div><small>Beginner course · 4 weeks</small><h1>AI for everyday life</h1><p>One useful task a day. Learn to ask, check and improve an AI answer in 25 minutes.</p><button class=primary id=resume></button></div><div class=dial><div id=score></div></div></div>
 <details style="margin-top:18px" id=intro><summary>Before your first lesson</summary><p>You’ll need a sheet of paper and a pen. You can do this on a phone or computer. If you’re learning with someone, you can take turns on one screen.</p><ol><li>Open <a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a>. It opens on a new page. ChatGPT is a computer program you can talk to by typing. It uses artificial intelligence, or AI, to write a reply.</li><li>Find the box where you can type a message. Try typing “What can I make with one sheet of paper?” Tap or click the arrow to send it.</li><li>Read the answer. In the same box, type “Can you give me an easier idea?” Send it the same way. You can always ask again if something is unclear.</li><li>Come back to this page and choose <b>Start day 1</b>. In each lesson, type the example into ChatGPT. Or choose <b>Copy message</b>, then press and hold in the ChatGPT message box and choose <b>Paste</b>. On a computer, right-click in the box and choose <b>Paste</b>.</li></ol><p>Your answer may look different from ours. Check that it makes sense. AI can make mistakes even when it sounds sure. Practise with made-up names and numbers. Leave out passwords, bank details and other people’s private information.</p><p>After each lesson, try two questions. Each correct answer earns a star. You can try again as often as you like. Collect ten stars in a week’s lessons to earn a badge. Once you have both stars for a lesson, choose <b>Mark complete</b>. Try one lesson each weekday. Weekends are yours to catch up or practise.</p><p>Teaching someone? Choose <b>Teacher mode</b> for tips or <b>Print course</b> for all 20 lessons and teaching notes.</p></details>
-<div id=awards></div><div class=grid><nav aria-label="Course outline"></nav><article tabindex="-1"></article></div>
-<details><summary>Save or move my progress</summary><p id=status role=status></p><p>This page remembers which lessons you’ve finished on this phone or computer. If someone else uses the same browser, you’ll see the same ticks. Clearing saved website data can erase them.</p><p>To move to another device, choose <b>Save a copy</b>. Move the downloaded file to the other device. Open this course there, choose <b>Load my copy</b> and select the file. This adds the ticks from your copy and keeps any you already have.</p><button id=save>Save a copy</button> <button onclick="document.querySelector('input').click()">Load my copy</button><input hidden type=file accept=".json"></details>
+<div id=awards></div><p id=awardNote role=status></p><div id=diploma hidden><button class=primary id=openAward>Make my certificate</button>
+<div hidden id=awardForm><label for=student><b>What name would you like on your certificate?</b></label><input id=student maxlength=90 autocomplete=off placeholder="Your name"><p>Your name stays on this page. Check the spelling in the picture below. You can change it and download another copy anytime.</p><button class=primary id=downloadAward disabled>Download certificate as a picture</button><div role=status id=awardStatus></div><canvas id=preview width=2800 height=1980 role=img></canvas></div></div><div class=grid><nav aria-label="Course outline"></nav><article tabindex="-1"></article></div>
+<details><summary>Save or move my progress</summary><p id=status role=status></p><p>This page remembers which lessons you’ve finished on this phone or computer. If someone else uses the same browser, you’ll see the same ticks. Clearing saved website data can erase them.</p><p>To move to another device, choose <b>Save a copy</b>. Move the downloaded file to the other device. Open this course there, choose <b>Load my copy</b> and select the file. This adds the ticks from your copy and keeps any you already have.</p><button id=save>Save a copy</button> <button onclick="document.querySelector('input[type=file]').click()">Load my copy</button><input hidden type=file accept=".json"></details>
 <footer>Everyday AI · 20 lessons · 8 hours 20 minutes</footer></main><div id=paper></div>
 <script>
 const weeks=['First conversations','Everyday tasks','Better decisions','Personal routines']
@@ -88,14 +90,70 @@ return a
 }
 function count(k){return [...stars].filter(n=>Math.floor(n/10)===k).length}
 function passed(i){return stars.has(i*2)&&stars.has(i*2+1)}
-function rewards(){
+function certificate(){
+const ready=stars.size===40
+$('#diploma').hidden=!ready
+$('#awardNote').textContent=ready?'You earned all 40 stars! Your certificate is ready.':'Collect all 40 stars to download a certificate with your name on it.'
+}
+function renderAward(){
+if(stars.size!==40)return
+const name=$('#student').value.trim().replace(/\s+/g,' '),canvas=$('#preview'),ctx=canvas.getContext('2d')
+$('#downloadAward').disabled=!name
+$('#awardStatus').textContent=''
+canvas.setAttribute('aria-label','Certificate of completion for '+(name||'your name')+', Everyday AI, 40 stars')
+ctx.save()
+ctx.scale(2,2)
+const green='#153f36',gold='#af8030'
+ctx.fillStyle='#fffbef';ctx.fillRect(0,0,1400,990)
+ctx.strokeStyle=green;ctx.lineWidth=12;ctx.strokeRect(24,24,1352,942)
+ctx.strokeStyle=gold;ctx.lineWidth=2;ctx.strokeRect(44,44,1312,902)
+for(let x of [44,1356])for(let y of [44,946]){
+ ctx.save();ctx.translate(x,y);ctx.scale(x===44?1:-1,y===44?1:-1)
+ for(let r of [52,68,84]){ctx.beginPath();ctx.arc(0,0,r,0,Math.PI/2);ctx.stroke()}
+ ctx.restore()
+}
+ctx.textAlign='center';ctx.textBaseline='middle'
+function line(t,y,size,font='Georgia,serif',color=green,max=1160){
+ctx.fillStyle=color;ctx.font=size+'px '+font
+let width=ctx.measureText(t).width
+if(width>max)ctx.font=(size*max/width)+'px '+font
+ctx.fillText(t,700,y,max)
+}
+line('E V E R Y D A Y   A I',120,27,'Arial,sans-serif')
+line('Certificate of Completion',244,88)
+line('Presented to',350,34)
+line(name||'Your name',460,91)
+ctx.fillStyle=gold;ctx.fillRect(240,534,920,2)
+line('for completing all 20 lesson quizzes in AI for Everyday Life',599,36)
+line('and earning 40 out of 40 stars.',652,36)
+line('★   ★   ★   ★',737,42,'sans-serif',gold)
+line('Issued on '+new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}),829,28,'Arial,sans-serif')
+line('kennethsam.com/everyday-ai',887,23,'Arial,sans-serif')
+ctx.restore()
+}
+$('#openAward').onclick=()=>{if(stars.size!==40)return;$('#awardForm').hidden=false;renderAward();$('#student').focus();$('#awardForm').scrollIntoView({block:'nearest'})}
+$('#student').oninput=renderAward
+$('#downloadAward').onclick=()=>{
+if(stars.size!==40||!$('#student').value.trim())return
+renderAward()
+$('#preview').toBlob(blob=>{
+if(!blob){$('#awardStatus').textContent='Please try again or save the picture below.';return}
+const link=document.createElement('a')
+link.href=URL.createObjectURL(blob);link.download='Everyday-AI-Certificate.png'
+document.body.appendChild(link);link.click();link.remove()
+setTimeout(()=>URL.revokeObjectURL(link.href),60000)
+$('#awardStatus').textContent='Look in your downloads for Everyday-AI-Certificate.png.'
+},'image/png')
+}
+
+function rewards(){certificate();
 $('#awards').innerHTML='<b>★ '+stars.size+' / 40 stars</b> · '+badges.filter((_,k)=>count(k)===10).length+' of 4 badges earned<div class="badges">'+badges.map((b,k)=>'<span class="'+(count(k)===10?'won':'')+'">Week '+(k+1)+' · '+b+' '+(count(k)===10?'✓ Earned':count(k)+'/10')+'</span>').join('')+'</div>'
 }
 function quiz(i){
 return '<h3>Quick quiz · Day '+(i+1)+'</h3>'+[i*2,i*2+1].map(n=>{
 let [q,a,b,h]=questions[n],ok=stars.has(n)
 return '<div class="question" role="group" aria-label="Question '+(n%2+1)+'"><p><b>'+(n%2+1)+'. '+q+'</b></p>'+[a,b].map((v,j)=>'<button data-choice="'+n+'-'+j+'" '+(ok?'disabled ':'')+'class="'+(ok&&j==answers[n]?'right':!ok&&miss.has(n)&&j!=answers[n]?'wrong':'')+'">'+(ok&&j==answers[n]?'✓ ':'')+v+'</button>').join('')+'<div class="feedback">'+(ok?'★ Well done! '+h:miss.has(n)?'Try again. '+h:'')+'</div></div>'
-}).join('')+(passed(i)?'<b>★ ★ Both stars earned! '+(count(Math.floor(i/5))===10?'Badge earned · '+badges[Math.floor(i/5)]+'! ':'')+(done.has(i)?'Lesson complete.':'Choose Mark complete below.')+'</b>':'Earn both stars to finish. You can try again as often as you like.'+(done.has(i)?' Your earlier completion still counts.':''))
+}).join('')+(passed(i)?'<b>★ ★ Both stars earned! '+(count(Math.floor(i/5))===10?'Badge earned · '+badges[Math.floor(i/5)]+'! ':'')+(done.has(i)?'Lesson complete.':'Choose Mark complete below.')+'</b>'+(stars.size===40?'<button class=primary data-award=yes>★ Get my certificate</button>':''):'Earn both stars to finish. You can try again as often as you like.'+(done.has(i)?' Your earlier completion still counts.':''))
 }
 let done=new Set(),teacher=false,available=true
 function parse(raw){let obj=JSON.parse(raw);if(obj.course!==key||!Array.isArray(obj.days)||!obj.days.every(i=>ids.includes(i)))throw Error();return obj.days}
@@ -117,6 +175,7 @@ $('#mark').disabled=!done.has(day)&&!passed(day);$('#mark').onclick=()=>{done.ha
 if(focus){$('article').focus({preventScroll:true});$('article').scrollIntoView()}
 }
 $('article').onclick=e=>{
+if(e.target.dataset.award){$('#openAward').click();return}
 let id=e.target.dataset.choice
 if(!id)return
 let [n,j]=id.split('-').map(Number)
@@ -134,7 +193,7 @@ $('nav').onclick=e=>{if(e.target.dataset.i)go(+e.target.dataset.i)}
 $('#resume').onclick=()=>go(next())
 $('#teach').onclick=e=>{teacher=!teacher;e.target.textContent=teacher?'Teacher mode ✓':'Teacher mode';e.target.setAttribute('aria-pressed',teacher);draw(true)}
 $('#save').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([backup()],{type:'application/json'}));a.download='everyday-ai-progress.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
-$('input').onchange=async e=>{try{let raw=await e.target.files[0].text(),list=parse(raw),saved=validateStars(JSON.parse(raw));saved.forEach(n=>stars.add(n));list.forEach(i=>done.add(i));persist();day=next();draw();$('#status').textContent='Your copy is loaded. '+done.size+' lessons complete.'}catch{$('#status').textContent='Choose an Everyday AI progress file.'}e.target.value=''}
+$('input[type=file]').onchange=async e=>{try{let raw=await e.target.files[0].text(),list=parse(raw),saved=validateStars(JSON.parse(raw));saved.forEach(n=>stars.add(n));list.forEach(i=>done.add(i));persist();day=next();draw();$('#status').textContent='Your copy is loaded. '+done.size+' lessons complete.'}catch{$('#status').textContent='Choose an Everyday AI progress file.'}e.target.value=''}
 $('#paper').innerHTML='<section><h1>Everyday AI</h1><h2>Teacher guide</h2>'+$('#intro').innerHTML+'<p>For each session, model the example for five minutes, hand over the keyboard for fifteen and reserve five for the learner to explain their work. Accept different answers that meet the stated check. If stuck, make one part easier and try again.</p></section>'+ids.map(i=>'<section>'+body(i,true).replace('id=copy','')+'</section>').join('')+ids.map(i=>'<section><h2>Day '+(i+1)+' · Quick quiz</h2>'+[2*i,2*i+1].map(n=>'<p><b>'+questions[n][0]+'</b></p><p>A. '+questions[n][1]+'</p><p>B. '+questions[n][2]+'</p><aside>Teacher answer · '+('AB'[answers[n]])+'. '+questions[n][3]+'</aside>').join('')+'</section>').join('')
 draw()
 </script></html>
