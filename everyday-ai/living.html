@@ -1,0 +1,263 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Everyday Living · Everyday AI</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f7ef;color:#163f37;font:17px/1.55 system-ui}header,main{max-width:1120px;margin:auto;padding:22px}header,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{border-bottom:1px solid #ccd6c9}strong{font-size:21px}button,select{font:inherit;font-size:15px;font-weight:600;color:inherit;cursor:pointer;background:white;border:1px solid #cbd6cc;padding:10px 15px;border-radius:12px}button:hover,button.active{background:#dff0cb}button:disabled{opacity:.5}button.primary{background:#174939;color:white}button.primary:hover{background:#28684e}h1,h2{font:normal clamp(34px,5vw,62px)/1.06 Georgia;margin:12px 0;letter-spacing:-.035em}h2{font-size:32px}small,h3{font:bold 12px system-ui;letter-spacing:.12em;text-transform:uppercase}h3{margin:24px 0 8px}p{margin:8px 0 16px}.hero{border-radius:24px;background:#ffe1ba;padding:32px;display:flex;align-items:center;justify-content:space-between;gap:20px}.hero p{max-width:560px}.dial{flex:none;width:144px;aspect-ratio:1;background:conic-gradient(#24644c var(--p),#f8fbef 0);padding:10px;border-radius:100%;display:grid;place-items:center}.dial div{background:#ffe1ba;border-radius:100%;width:100%;height:100%;display:grid;place-content:center;text-align:center;font-size:32px;font-weight:bold}.grid{display:grid;grid-template-columns:310px 1fr;gap:24px;margin:24px 0}nav button{display:block;text-align:left;width:100%;margin-bottom:6px;border-color:transparent;background:none}nav button.week{background:#eeeadd;margin-top:10px}article,details{padding:28px;background:white;border:1px solid #dee3d9;border-radius:20px;min-width:0}blockquote,aside{background:#eef4f2;border-radius:15px;padding:18px;margin:12px 0;overflow-wrap:anywhere}aside{background:#fff1d6}li{padding:4px}ol{padding-left:22px}summary{font-weight:650;cursor:pointer}footer{font-size:14px;margin:28px 0}a{color:#215e48}#paper{display:none}
+@media(max-width:760px){.grid{display:block}article,.hero,details{padding:18px}article{margin-top:20px}.dial{width:90px;padding:6px}.dial div{font-size:21px}.dial small{font-size:10px}.hero{gap:5px}main,header{padding:12px}.hero p{font-size:15px}}
+@media print{header,main,button{display:none}#paper{display:block}section{break-after:page}body{font-size:11pt;background:white;color:black}h2{font-size:23pt}h3{margin-top:14px}}
+
+#awards,.quiz{margin-top:18px;border-radius:18px;background:#f5eed9;padding:18px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.badges span{background:#fff9ed;border-radius:12px;padding:9px;font-size:14px}.badges .won,.right{background:#d6efbc}.quiz button{display:block;width:100%;text-align:left;margin:7px 0;white-space:normal}.quiz button:disabled{opacity:1;cursor:default}.quiz .wrong{background:#ffe4ce}.feedback{font-size:16px;margin-bottom:8px}.quiz h3{margin:0 0 10px}.question{border-top:1px solid #d9ceb1;padding:8px 0}.quiz{margin-bottom:16px}#awards b{font-size:19px}
+#awardNote{margin:14px 0 0}#diploma{margin-top:12px}#awardForm{margin-top:15px}#student{display:block;width:100%;max-width:520px;padding:12px;font:inherit;border:1px solid #668477;border-radius:10px;margin:8px 0}#preview{display:block;width:100%;max-width:700px;height:auto;margin:18px auto}#awardStatus{font-size:15px;overflow-wrap:anywhere}
+dialog{border:1px solid #bdcdbf;border-radius:20px;color:inherit;max-width:min(92vw,410px);padding:24px}dialog::backdrop{background:#102d29a6}dialog input{display:block;width:100%;padding:10px;font:inherit;margin:5px 0 16px;border:1px solid #749288;border-radius:8px}#loginError{color:#993a19}@media print{dialog{display:none!important}}header .row{max-width:100%}button{overflow-wrap:anywhere}article{overflow-wrap:anywhere}@media(max-width:390px){.hero{flex-wrap:wrap}.dial{width:78px}} </style>
+<header><a href="start.html" style="text-decoration:none"><strong>✳ Everyday AI</strong></a><a href="start.html">All courses</a><div class=row><button hidden class=primary id=guide>Download teacher’s guide (PDF)</button><button id=teach>Teacher mode</button><button onclick="window.print()">Print course</button></div></header><dialog id=access aria-labelledby=gateTitle><form id=signIn><h2 id=gateTitle>Teacher sign-in</h2><p>Learning on your own? Choose Cancel to continue your lesson.</p><label>Username<input id=loginName required autocomplete=username autocapitalize=none spellcheck=false></label><label>Password<input id=loginPass required type=password autocomplete=current-password></label><p role=alert id=loginError></p><div class=row><button type=button id=cancelGate>Cancel</button><button class=primary id=enterGate type=submit>Sign in</button></div></form></dialog>
+<main><div class=hero><div><small>Home and hobbies · 4 weeks</small><h1>Everyday Living</h1><p>Organise a room, compare prices, plan an outing and make a week that works.</p><button class=primary id=resume></button></div><div class=dial><div id=score></div></div></div>
+<details style="margin-top:18px" id=intro><summary>How to get started</summary><p>Open <a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a> or another AI chat. Choose <b>Copy message</b> and paste it into the chat. Try the three steps yourself, then answer two questions. If you need help, try the <a href="./">Beginner course</a>.</p><p>Allow about 25 minutes per lesson and extra time for projects. Use made-up details and keep your work in a notebook for day 20. You can practise on paper or in chat without paying for extra tools. Don’t send messages, connect real accounts or spend money for these exercises.</p><p>Earn two stars to mark a lesson complete. Retry as often as you like. Ten stars in a week earn a badge. Get all 40 for your certificate. Save a copy of this course’s progress before switching devices.</p></details>
+<div id=awards></div><p id=awardNote role=status></p><div id=diploma hidden><button class=primary id=openAward>Make my certificate</button>
+<div hidden id=awardForm><label for=student><b>What name would you like on your certificate?</b></label><input id=student maxlength=90 autocomplete=off placeholder="Your name"><p>Your name stays on this page. Check the spelling in the picture below. You can change it and download another copy anytime.</p><button class=primary id=downloadAward disabled>Download certificate as a picture</button><div role=status id=awardStatus></div><canvas id=preview width=2800 height=1980 role=img></canvas></div></div><div class=grid><nav aria-label="Course outline"></nav><article tabindex="-1"></article></div>
+<details><summary>Save or move my progress</summary><p id=status role=status></p><p>This page remembers which lessons you’ve finished on this phone or computer. If someone else uses the same browser, you’ll see the same ticks. Clearing saved website data can erase them.</p><p>To move to another device, choose <b>Save a copy</b>. Move the downloaded file to the other device. Open this course there, choose <b>Load my copy</b> and select the file. This adds the ticks from your copy and keeps any you already have.</p><button id=save>Save a copy</button> <button onclick="document.querySelector('input[type=file]').click()">Load my copy</button><input hidden type=file accept=".json"></details>
+<aside><a href="start.html">View my stars and explore all courses →</a></aside><footer>Everyday AI · 20 lessons · 4 weeks</footer></main><div id=paper></div>
+<script>
+const weeks=["Home routines","Smart shopping","Days out","Personal projects"]
+const lessons=[["Clear one shelf", "Home routines  /  Try the example", "Give me a 12-minute plan to sort a shelf of books, mail and cables. Ask before suggesting I throw anything away.", "Four minutes per group. Keep undecided items in a tray.", "Time the first group.", "Cut the time to six minutes. What can wait?", "Check the reply against the original request. Fix one detail if needed.", "Show a before-and-after sketch."], ["Organise a small room", "Home routines  /  Change one detail", "Arrange a 100 cm desk and 70 cm shelf along a clear 160 cm wall. Tell me if they fit without overlap.", "170 cm is 10 cm too long.", "Draw the wall on squared paper.", "Replace the shelf with one 50 cm wide.", "Compare the two versions. Explain what changed and why.", "Mark the space left on your drawing."], ["Share household jobs", "Home routines  /  Check the result", "Divide washing up, sweeping and laundry between two adults. One is free only on Sunday. Show days and who does each job.", "Sunday laundry can go to the person free then.", "Mark which jobs must happen daily.", "Swap the free day to Wednesday.", "Ask a partner to point out one unclear step, or check it yourself.", "Explain whether the workload feels fair."], ["Make sense of a letter", "Home routines  /  Explain your choice", "Explain this fictional notice in three lines. Library books due Friday. Return box closed Thursday. Desk open Friday 10 am to 2 pm. Flag missing details.", "Return at the desk on Friday during opening hours. The address is missing.", "Underline each time in the original.", "Ask if Friday evening is confirmed.", "Keep a copy of the result and mark one thing you decided yourself.", "Point out one detail to ask the library."], ["Plan a calmer morning", "Home routines  /  Put it into practice", "I leave at 8 am. Allow 15 minutes to eat, 20 to get ready, 5 to pack and 10 spare. Work backwards.", "Start at 7:10 am.", "Draw the four time blocks.", "Move packing to the previous evening.", "Explain your result in your own words without looking at the chat.", "Show the latest start that keeps the spare time."], ["Shop by unit price", "Smart shopping  /  Try the example", "Compare 600 g at S$4.80 with 1 kg at S$9. Give the cost per 100 g and the cheaper option for a 500 g need.", "S$0.80 versus S$0.90 per 100 g.", "Check the units yourself.", "Increase the need to 900 g. Only whole packs are sold.", "Check the reply against the original request. Fix one detail if needed.", "Show why the larger bag can now cost less overall."], ["Build a shopping list", "Smart shopping  /  Change one detail", "Three sandwiches need six slices of bread, three tomatoes and six cheese slices. I have four bread slices and one tomato. List only what is missing.", "Two bread slices, two tomatoes and six cheese slices.", "Cross off what is already available.", "Double the recipe but keep the same cupboard.", "Compare the two versions. Explain what changed and why.", "Show the new missing quantities."], ["Compare recurring costs", "Smart shopping  /  Check the result", "A pretend club costs S$8 per visit or S$30 per month. Compare two, four and six visits. No extra fees.", "Four visits cost S$32, so the pass saves S$2.", "Write the three totals.", "Add a S$5 joining fee for month one.", "Ask a partner to point out one unclear step, or check it yourself.", "Explain when the pass first saves money that month."], ["Write a useful complaint", "Smart shopping  /  Explain your choice", "Draft a polite message about a made-up order. I ordered two green mugs and received one blue mug. Ask for a solution without assuming the shop policy.", "I received one blue mug instead of two green ones. What are my options?", "Mark the differences in quantity and colour.", "Ask for a version under 30 words.", "Keep a copy of the result and mark one thing you decided yourself.", "Read the message aloud and remove invented details."], ["Plan a small gathering", "Smart shopping  /  Put it into practice", "Plan refreshments for eight people at S$4 each and decorations at S$10. Keep the total below S$45.", "S$42 leaves S$3.", "Check the total on paper.", "Two more people join. Keep the same food cost per person.", "Explain your result in your own words without looking at the chat.", "Offer a revised plan with room to spare."], ["Plan a day out", "Days out  /  Try the example", "Make a fictional outing. Train arrives 10:15, walk 20 minutes, tour starts 10:30 or 11. Choose a tour and show waiting time.", "Reach at 10:35. Wait 25 minutes for 11.", "Trace the journey on a timeline.", "Add a 15-minute train delay.", "Check the reply against the original request. Fix one detail if needed.", "Show how much spare time remains."], ["Pack for a trip", "Days out  /  Change one detail", "Make a hand luggage list for three nights with one laundry stop. Separate things to wear from things to pack. Use no made-up airline rules.", "Wear one outfit and pack spare clothes separately.", "Lay out a small pretend bag.", "Remove the laundry stop. Ask what changes.", "Compare the two versions. Explain what changed and why.", "Show three changes and one airline detail to confirm."], ["Practise another language", "Days out  /  Check the result", "Teach me a polite way to ask for the train station in Spanish. Give the meaning and play a passer-by. Wait after each turn.", "¿Dónde está la estación de tren? means Where is the train station?", "Say the question aloud.", "Ask for a slower reply and a word-by-word explanation.", "Ask a partner to point out one unclear step, or check it yourself.", "Check the phrase in a dictionary and practise again."], ["Make text easier to read", "Days out  /  Explain your choice", "Rewrite this in short sentences without changing the times. Entry closes 30 minutes before the 6 pm closing time. Last bus leaves at 6:15 pm.", "Last entry is 5:30 pm. The bus leaves at 6:15 pm.", "Circle each original number.", "Ask for a large-print version with one event per line.", "Keep a copy of the result and mark one thing you decided yourself.", "Read it to a partner and check what they understood."], ["Plan for rain", "Days out  /  Put it into practice", "An outdoor game runs 3 to 4 pm. An indoor room is free from 3:30. It takes 10 minutes to walk there. Create a backup with no double booking.", "Leave at 3:20 to enter at 3:30.", "Check when the room is available.", "Move room access to 3:45 and keep the original end time.", "Explain your result in your own words without looking at the chat.", "Explain how long the indoor game can last."], ["Capture a memory", "Personal projects  /  Try the example", "Turn these invented notes into a short memory. A seaside picnic, a red kite, an afternoon shower. Ask about anything missing instead of inventing a date.", "A red kite flew above our seaside picnic. What happened when the rain started?", "Mark which words come from the notes.", "Ask for three open questions for a storyteller.", "Check the reply against the original request. Fix one detail if needed.", "Compare the story with the notes and remove invented people."], ["Organise photographs", "Personal projects  /  Change one detail", "Suggest file names for three practice photos of a beach, a garden and a meal. Their dates are unknown. Show a table of old and proposed names only.", "IMG001 becomes beach-01. Keep a record of the old name.", "Make three sample labels on paper.", "Add a second beach photo and prevent duplicate names.", "Compare the two versions. Explain what changed and why.", "Show a reversible naming plan."], ["Learn a hobby", "Personal projects  /  Check the result", "Teach me to sketch a mug in three 10-minute sessions. Give one exercise and one way to check each session.", "First sketch the oval rim. Compare its width and height.", "Make a quick drawing.", "Ask for a simpler version using only circles and lines.", "Ask a partner to point out one unclear step, or check it yourself.", "Draw again and point to one visible change."], ["Make a personal handbook", "Personal projects  /  Explain your choice", "Turn these pretend notes into a one-page guide. Plants by window. Watering details unknown. Mail goes in tray. Collection Friday. Keep unanswered questions visible.", "Mail goes in tray. Confirm plant care before giving instructions.", "Sort notes by task.", "Add a new collection day of Thursday and replace Friday.", "Keep a copy of the result and mark one thing you decided yourself.", "Show one current date and one unresolved question."], ["Final challenge • A week that works", "Personal projects  /  Put it into practice", "Build a sample week with two 20-minute chores, one free outing and three 10-minute drawing sessions. Wednesday is unavailable. Keep one evening free.", "Total timed tasks take 70 minutes plus the outing.", "Combine a calendar, checklist and backup plan from earlier lessons.", "Move the outing indoors and remove another free day.", "Explain your result in your own words without looking at the chat.", "Teach someone how to change the plan without losing a task."]]
+const $=s=>document.querySelector(s), key='everyday-ai-living-v1', ids=lessons.map((_,i)=>i)
+const questions=[["Which detail keeps the plan manageable?", "The shelf colour", "A time limit", "Check the starting example. Four minutes per group. Keep undecided items in a tray."], ["What should happen to unfamiliar cables?", "Keep them for review", "Discard them immediately", "Think back to this step. Cut the time to six minutes. What can wait?"], ["Why does the first plan fail?", "It is too short", "It is too wide", "Check the starting example. 170 cm is 10 cm too long."], ["How much space remains after the change?", "60 cm", "10 cm", "Think back to this step. Replace the shelf with one 50 cm wide."], ["Who can do Monday chores?", "The Sunday-only adult", "The adult free on Monday", "Check the starting example. Sunday laundry can go to the person free then."], ["What helps compare effort?", "Alphabetical order", "Minutes per job", "Think back to this step. Swap the free day to Wednesday."], ["When is the desk confirmed open?", "Friday noon", "Thursday noon", "Check the starting example. Return at the desk on Friday during opening hours. The address is missing."], ["Which fact is missing?", "The address", "The return deadline day", "Think back to this step. Ask if Friday evening is confirmed."], ["How long is the original plan?", "50 minutes", "40 minutes", "Check the starting example. Start at 7:10 am."], ["When can you start after moving packing?", "7:15 am", "7:25 am", "Think back to this step. Move packing to the previous evening."], ["Which has the lower unit price?", "1 kg pack", "600 g pack", "Check the starting example. S$0.80 versus S$0.90 per 100 g."], ["How much do two small packs cost?", "S$8.80", "S$9.60", "Think back to this step. Increase the need to 900 g. Only whole packs are sold."], ["How many sandwiches did we start with?", "Six", "Three", "Check the starting example. Two bread slices, two tomatoes and six cheese slices."], ["Bread needed from the shop after doubling?", "Eight slices", "Four slices", "Think back to this step. Double the recipe but keep the same cupboard."], ["At two visits which costs less?", "Pay per visit", "Monthly pass", "Check the starting example. Four visits cost S$32, so the pass saves S$2."], ["At four visits with the new fee which costs less?", "S$32 for visits", "S$35 pass", "Think back to this step. Add a S$5 joining fee for month one."], ["What did the buyer receive?", "Two blue mugs", "One blue mug", "Check the starting example. I received one blue mug instead of two green ones. What are my options?"], ["Which claim is unsupported?", "The order was wrong", "The shop promised a refund", "Think back to this step. Ask for a version under 30 words."], ["What do ten servings cost?", "S$32", "S$40", "Check the starting example. S$42 leaves S$3."], ["Which decoration cost keeps it below S$45?", "S$4", "S$5", "Think back to this step. Two more people join. Keep the same food cost per person."], ["Which tour can you catch?", "10:30 am", "11 am", "Check the starting example. Reach at 10:35. Wait 25 minutes for 11."], ["After the delay how long is the wait?", "25 minutes", "10 minutes", "Think back to this step. Add a 15-minute train delay."], ["What affects how many clothes you pack?", "The bag colour", "Laundry access", "Check the starting example. Wear one outfit and pack spare clothes separately."], ["Who confirms the actual bag limit?", "A sample packing list", "The airline", "Think back to this step. Remove the laundry stop. Ask what changes."], ["Why ask for one turn at a time?", "To finish without speaking", "To practise replying", "Check the starting example. ¿Dónde está la estación de tren? means Where is the train station?"], ["What checks the wording independently?", "A dictionary", "Repeating the same reply", "Think back to this step. Ask for a slower reply and a word-by-word explanation."], ["When is last entry?", "6 pm", "5:30 pm", "Check the starting example. Last entry is 5:30 pm. The bus leaves at 6:15 pm."], ["What must survive a rewrite?", "Every long phrase", "The exact times", "Think back to this step. Ask for a large-print version with one event per line."], ["Earliest original room entry?", "3:30 pm", "3:20 pm", "Check the starting example. Leave at 3:20 to enter at 3:30."], ["How long is left after the change?", "15 minutes", "30 minutes", "Think back to this step. Move room access to 3:45 and keep the original end time."], ["Which colour was supplied?", "Red", "Blue", "Check the starting example. A red kite flew above our seaside picnic. What happened when the rain started?"], ["Which detail needs asking?", "The year", "The location type", "Think back to this step. Ask for three open questions for a storyteller."], ["What avoids two identical names?", "A sequence number", "Using beach for both", "Check the starting example. IMG001 becomes beach-01. Keep a record of the old name."], ["What should the draft do to originals?", "Leave them alone", "Replace them immediately", "Think back to this step. Add a second beach photo and prevent duplicate names."], ["What fits one session?", "A ten-minute sketch", "A two-hour painting", "Check the starting example. First sketch the oval rim. Compare its width and height."], ["What shows improvement?", "Reading more instructions", "Comparing two drawings", "Think back to this step. Ask for a simpler version using only circles and lines."], ["Which day is current after the change?", "Friday", "Thursday", "Check the starting example. Mail goes in tray. Confirm plant care before giving instructions."], ["What remains unknown?", "Plant care", "Mail location", "Think back to this step. Add a new collection day of Thursday and replace Friday."], ["How long are the timed tasks?", "50 minutes", "70 minutes", "Check the starting example. Total timed tasks take 70 minutes plus the outing."], ["Which check matters after moving the outing?", "Every task still fits", "The calendar has more colours", "Think back to this step. Move the outing indoors and remove another free day."]]
+const answers='1011110000111000111011111011000000011010'
+const badges=["Home organiser","Savvy shopper","Trip planner","Life planner"]
+let stars=new Set(),miss=new Set()
+function validateStars(obj){
+let a=obj.stars??[]
+if(!Array.isArray(a)||a.some(n=>!Number.isInteger(n)||n<0||n>=40))throw Error()
+return a
+}
+function count(k){return [...stars].filter(n=>Math.floor(n/10)===k).length}
+function passed(i){return stars.has(i*2)&&stars.has(i*2+1)}
+function certificate(){
+const ready=stars.size===40
+$('#diploma').hidden=!ready
+$('#awardNote').textContent=ready?'You earned all 40 stars! Your certificate is ready.':'Collect all 40 stars to download a certificate with your name on it.'
+}
+function renderAward(){
+if(stars.size!==40)return
+const name=$('#student').value.trim().replace(/\s+/g,' '),canvas=$('#preview'),ctx=canvas.getContext('2d')
+$('#downloadAward').disabled=!name
+$('#awardStatus').textContent=''
+canvas.setAttribute('aria-label','Certificate of completion for '+(name||'your name')+', Everyday AI, 40 stars')
+ctx.save()
+ctx.scale(2,2)
+const green='#153f36',gold='#af8030'
+ctx.fillStyle='#fffbef';ctx.fillRect(0,0,1400,990)
+ctx.strokeStyle=green;ctx.lineWidth=12;ctx.strokeRect(24,24,1352,942)
+ctx.strokeStyle=gold;ctx.lineWidth=2;ctx.strokeRect(44,44,1312,902)
+for(let x of [44,1356])for(let y of [44,946]){
+ ctx.save();ctx.translate(x,y);ctx.scale(x===44?1:-1,y===44?1:-1)
+ for(let r of [52,68,84]){ctx.beginPath();ctx.arc(0,0,r,0,Math.PI/2);ctx.stroke()}
+ ctx.restore()
+}
+ctx.textAlign='center';ctx.textBaseline='middle'
+function line(t,y,size,font='Georgia,serif',color=green,max=1160){
+ctx.fillStyle=color;ctx.font=size+'px '+font
+let width=ctx.measureText(t).width
+if(width>max)ctx.font=(size*max/width)+'px '+font
+ctx.fillText(t,700,y,max)
+}
+line('E V E R Y D A Y   A I',120,27,'Arial,sans-serif')
+line('Certificate of Completion',244,88)
+line('Presented to',350,34)
+line(name||'Your name',460,91)
+ctx.fillStyle=gold;ctx.fillRect(240,534,920,2)
+line('for completing all 20 lesson quizzes in Everyday Living',599,36)
+line('and earning 40 out of 40 stars.',652,36)
+line('★   ★   ★   ★',737,42,'sans-serif',gold)
+line('Issued on '+new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}),829,28,'Arial,sans-serif')
+line('Everyday Living · Everyday AI',887,23,'Arial,sans-serif')
+ctx.restore()
+}
+$('#openAward').onclick=()=>{if(stars.size!==40)return;$('#awardForm').hidden=false;renderAward();$('#student').focus();$('#awardForm').scrollIntoView({block:'nearest'})}
+$('#student').oninput=renderAward
+$('#downloadAward').onclick=()=>{
+if(stars.size!==40||!$('#student').value.trim())return
+renderAward()
+$('#preview').toBlob(blob=>{
+if(!blob){$('#awardStatus').textContent='Please try again or save the picture below.';return}
+const link=document.createElement('a')
+link.href=URL.createObjectURL(blob);link.download='Everyday-AI-living-Certificate.png'
+document.body.appendChild(link);link.click();link.remove()
+setTimeout(()=>URL.revokeObjectURL(link.href),60000)
+$('#awardStatus').textContent='Look in your downloads for Everyday-AI-living-Certificate.png.'
+},'image/png')
+}
+
+function rewards(){certificate();
+$('#awards').innerHTML='<b>★ '+stars.size+' / 40 stars</b> · '+badges.filter((_,k)=>count(k)===10).length+' of 4 badges earned<div class="badges">'+badges.map((b,k)=>'<span class="'+(count(k)===10?'won':'')+'">Week '+(k+1)+' · '+b+' '+(count(k)===10?'✓ Earned':count(k)+'/10')+'</span>').join('')+'</div>'
+}
+function quiz(i){
+return '<h3>Quick quiz · Day '+(i+1)+'</h3>'+[i*2,i*2+1].map(n=>{
+let [q,a,b,h]=questions[n],ok=stars.has(n)
+return '<div class="question" role="group" aria-label="Question '+(n%2+1)+'"><p><b>'+(n%2+1)+'. '+q+'</b></p>'+[a,b].map((v,j)=>'<button data-choice="'+n+'-'+j+'" '+(ok?'disabled ':'')+'class="'+(ok&&j==answers[n]?'right':!ok&&miss.has(n)&&j!=answers[n]?'wrong':'')+'">'+(ok&&j==answers[n]?'✓ ':'')+v+'</button>').join('')+'<div class="feedback">'+(ok?'★ Correct! '+[a,b][answers[n]]:miss.has(n)?'Try again. '+h:'')+'</div></div>'
+}).join('')+(passed(i)?'<b>★ ★ Both stars earned! '+(count(Math.floor(i/5))===10?'Badge earned · '+badges[Math.floor(i/5)]+'! ':'')+(done.has(i)?'Lesson complete.':'Choose Mark complete below.')+'</b>'+(stars.size===40?'<button class=primary data-award=yes>★ Get my certificate</button>':''):'Earn both stars to finish. You can try again as often as you like.'+(done.has(i)?' Your earlier completion still counts.':''))
+}
+let done=new Set(),teacher=false,available=true
+function parse(raw){let obj=JSON.parse(raw);if(obj.course!==key||!Array.isArray(obj.days)||!obj.days.every(i=>ids.includes(i)))throw Error();return obj.days}
+try{let data=localStorage.getItem(key);if(data){done=new Set(parse(data));stars=new Set(validateStars(JSON.parse(data)))}persist()}catch{available=false}
+let next=()=>ids.find(i=>!done.has(i))??19,day=next()
+$('#intro').open=!done.size
+function body(i,t){
+let [title,goal,prompt,sample,a,b,c,check]=lessons[i],note=t?teacherNotes[i]:''
+return '<small>Day '+(i+1)+' / 20 · '+weeks[Math.floor(i/5)]+'</small><h2>'+title+'</h2><p>'+goal+'</p>'+(t?'<aside><b>Show how it works · 5 min</b><br>'+note+'</aside>':'')+'<h3>Type this into ChatGPT'+(t?'':' · 5 min')+'</h3><blockquote>'+prompt+'</blockquote><button id=copy>Copy message</button><h3>Your answer might look like this</h3><p>'+sample+'</p><h3>Your turn · 15 min</h3><ol><li>'+[a,b,c].join('</li><li>')+'</li></ol><aside><b>Show what you learned · 5 min</b><br>'+check+'</aside>'
+}
+function draw(focus=false){rewards();
+$('#score').innerHTML=done.size*5+'%<small>'+done.size+' of 20</small>';$('.dial').style.setProperty('--p',done.size*5+'%')
+$('#resume').textContent=done.size===20?'Review final project':(done.size?'Continue':'Start')+' day '+(next()+1)+' →'
+$('nav').innerHTML=weeks.map((w,k)=>{let group=ids.slice(k*5,k*5+5);return '<button class=week data-i="'+(group.find(i=>!done.has(i))??group[0])+'">0'+(k+1)+' · '+w+' ('+group.filter(i=>done.has(i)).length+'/5)</button>'+(Math.floor(day/5)===k?group.map(i=>'<button data-i="'+i+'" '+(i===day?'class=active aria-current=step':'')+'>'+(done.has(i)?'✓ ':'')+(i+1)+'. '+lessons[i][0]+'</button>').join(''):'')}).join('')
+$('article').innerHTML=body(day,teacher)+'<div class=quiz aria-live=polite>'+quiz(day)+'</div><div class=row><button id=prev '+(!day?'disabled':'')+'>← Back</button><button class=primary id=mark>'+(done.has(day)?'✓ Complete · Undo':'Mark complete')+'</button><button id=next '+(day===19?'disabled':'')+'>Next →</button></div><p aria-live=polite>'+(done.size===20?'All 20 lessons complete. Share your final project with a partner.':done.size+' of 20 complete')+'</p>'+(!available?'This browser can’t remember your progress. Choose Save a copy before closing this page.':'')
+$('#copy').onclick=async e=>{let btn=e.currentTarget;try{await navigator.clipboard.writeText(lessons[day][2]);btn.textContent='Copied ✓'}catch{let r=document.createRange();r.selectNodeContents($('blockquote'));getSelection().removeAllRanges();getSelection().addRange(r);btn.textContent='Hold or right-click the highlighted words and choose Copy'}}
+$('#prev').onclick=()=>go(day-1);$('#next').onclick=()=>go(day+1)
+$('#mark').disabled=!done.has(day)&&!passed(day);$('#mark').onclick=()=>{done.has(day)?done.delete(day):done.add(day);persist();draw();$('#mark').focus()}
+if(focus){$('article').focus({preventScroll:true});$('article').scrollIntoView()}
+}
+$('article').onclick=e=>{
+if(e.target.dataset.award){$('#openAward').click();return}
+let id=e.target.dataset.choice
+if(!id)return
+let [n,j]=id.split('-').map(Number)
+if(stars.has(n))return
+if(j==answers[n]){stars.add(n);persist();rewards()}else miss.add(n)
+$('.quiz').innerHTML=quiz(day)
+$('#mark').disabled=!done.has(day)&&!passed(day)
+let target=stars.has(n)?$('.quiz button:not(:disabled)')||$('#mark'):$('[data-choice="'+id+'"]')
+target.focus({preventScroll:true})
+}
+function go(i){day=i;draw(true)}
+function backup(){return JSON.stringify({course:key,days:[...done],stars:[...stars]})}
+function persist(){try{localStorage.setItem(key,backup());available=true}catch{available=false}}
+$('nav').onclick=e=>{if(e.target.dataset.i)go(+e.target.dataset.i)}
+$('#resume').onclick=()=>go(next())
+
+$('#save').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([backup()],{type:'application/json'}));a.download='everyday-ai-living-progress.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+$('input[type=file]').onchange=async e=>{try{let raw=await e.target.files[0].text(),list=parse(raw),saved=validateStars(JSON.parse(raw));saved.forEach(n=>stars.add(n));list.forEach(i=>done.add(i));persist();day=next();draw();$('#status').textContent='Your copy is loaded. '+done.size+' lessons complete.'}catch{$('#status').textContent='Choose a progress file for Everyday Living.'}e.target.value=''}
+let teacherNotes=[],attempt=0
+const gate=$('#access'),login=$('#signIn'),toggle=$('#teach')
+function showGuide(){
+if(teacher){
+$('#paper').innerHTML='<section><h1>Everyday AI</h1><h2>Teacher guide</h2>'+$('#intro').innerHTML+'<p>For each session, model the example for five minutes, hand over the keyboard for fifteen and reserve five for the learner to explain their work. Accept different answers that meet the stated check. If stuck, make one part easier and try again.</p></section>'+ids.map(i=>'<section>'+body(i,true).replace('id=copy','')+'</section>').join('')+ids.map(i=>'<section><h2>Day '+(i+1)+' · Quick quiz</h2>'+[2*i,2*i+1].map(n=>'<p><b>'+questions[n][0]+'</b></p><p>A. '+questions[n][1]+'</p><p>B. '+questions[n][2]+'</p><aside>Teacher answer · '+('AB'[answers[n]])+'. '+questions[n][3]+'</aside>').join('')+'</section>').join('')
+}else{
+$('#paper').innerHTML='<section><h1>Everyday AI</h1><h2>Student workbook</h2>'+$('#intro').innerHTML+'</section>'+ids.map(i=>'<section>'+body(i,false).replace('id=copy','')+'</section>').join('')
+}
+}
+const levelName='Everyday Living'
+function guidePDF(){
+if(!teacher)throw Error()
+const widths=[[278, 278, 355, 556, 556, 889, 667, 191, 333, 333, 389, 584, 278, 333, 278, 278, 556, 556, 556, 556, 556, 556, 556, 556, 556, 556, 278, 278, 584, 584, 584, 556, 1015, 667, 667, 722, 722, 667, 611, 778, 722, 278, 500, 667, 556, 833, 722, 778, 667, 778, 722, 667, 611, 722, 667, 944, 667, 667, 611, 278, 278, 278, 469, 556, 333, 556, 556, 500, 556, 556, 278, 556, 556, 222, 222, 500, 222, 833, 556, 556, 556, 556, 333, 500, 278, 556, 500, 722, 500, 500, 500, 334, 260, 334, 584, 761, 556, 761, 222, 556, 333, 1000, 556, 556, 333, 1000, 667, 333, 1000, 761, 611, 761, 761, 222, 222, 333, 333, 350, 556, 1000, 333, 1000, 500, 333, 944, 761, 500, 667, 278, 333, 556, 556, 556, 556, 260, 556, 333, 737, 370, 556, 584, 333, 737, 333, 400, 584, 333, 333, 333, 556, 537, 278, 333, 333, 365, 556, 834, 834, 834, 611, 667, 667, 667, 667, 667, 667, 1000, 722, 667, 667, 667, 667, 278, 278, 278, 278, 722, 722, 778, 778, 778, 778, 778, 584, 778, 722, 722, 722, 722, 667, 667, 611, 556, 556, 556, 556, 556, 556, 889, 500, 556, 556, 556, 556, 278, 278, 278, 278, 556, 556, 556, 556, 556, 556, 556, 584, 611, 556, 556, 556, 556, 500, 556, 500], [278, 333, 474, 556, 556, 889, 722, 238, 333, 333, 389, 584, 278, 333, 278, 278, 556, 556, 556, 556, 556, 556, 556, 556, 556, 556, 333, 333, 584, 584, 584, 611, 975, 722, 722, 722, 722, 667, 611, 778, 722, 278, 556, 722, 611, 833, 722, 778, 667, 778, 722, 667, 611, 722, 667, 944, 667, 667, 611, 333, 278, 333, 584, 556, 333, 556, 611, 556, 611, 556, 333, 611, 611, 278, 278, 556, 278, 889, 611, 611, 611, 611, 389, 556, 333, 611, 556, 778, 556, 556, 500, 389, 280, 389, 584, 761, 556, 761, 278, 556, 500, 1000, 556, 556, 333, 1000, 667, 333, 1000, 761, 611, 761, 761, 278, 278, 500, 500, 350, 556, 1000, 333, 1000, 556, 333, 944, 761, 500, 667, 278, 333, 556, 556, 556, 556, 280, 556, 333, 737, 370, 556, 584, 333, 737, 333, 400, 584, 333, 333, 333, 611, 556, 278, 333, 333, 365, 556, 834, 834, 834, 611, 722, 722, 722, 722, 722, 722, 1000, 722, 667, 667, 667, 667, 278, 278, 278, 278, 722, 722, 778, 778, 778, 778, 778, 584, 778, 722, 722, 722, 722, 667, 667, 611, 556, 556, 556, 556, 556, 556, 889, 556, 556, 556, 556, 556, 278, 278, 278, 278, 611, 611, 611, 611, 611, 611, 611, 584, 611, 611, 611, 611, 611, 556, 611, 556]], green='0.07 0.28 0.23',gold='0.54 0.30 0.04',ink='0.12 0.18 0.18'
+const enc=s=>Array.from(s.replaceAll('−','-'),c=>({'‘':145,'’':146,'“':147,'”':148,'•':149,'–':150,'—':151,'…':133}[c]||c.charCodeAt(0)))
+let pages=[],ops,y,z
+function line(t,x,top,size=11,b=0,col=ink){
+ops+=col+' rg BT /F'+b+' '+size+' Tf '+x+' '+(842-top)+' Td <'+enc(t).map(n=>n.toString(16).padStart(2,'0')).join('')+'> Tj ET\n'
+}
+function para(t,b=0,col=ink,x=44,size=z){
+let s=''
+for(let w of t.split(/\s+/)){
+let next=s?s+' '+w:w
+if(enc(next).reduce((a,n)=>a+widths[b][n-32],0)*size>1000*(545-x)){line(s,x,y,size,b,col);y+=size*1.3;s=w}else s=next
+}
+line(s,x,y,size,b,col);y+=size*1.3
+}
+function start(i){
+ops='1 1 1 rg 0 0 595 842 re f ' + green+' rg 0 833 595 9 re f\n0.75 0.83 0.78 rg 44 46 507 1 re f\n'
+line('EVERYDAY AI    /    '+levelName.toUpperCase(),44,40,10,1,green)
+line('TEACHER’S GUIDE',451,40,10,1,green)
+line('Teaching notes and answer keys    /    '+levelName,44,818,9,0,green)
+line((i+1)+'  /  21',513,818,9,1,green)
+}
+start(0);z=11
+line(levelName,44,92,24,1,green)
+line('20 lessons     /     4 weeks     /     40 quiz answers',44,119,12,1,gold)
+y=151
+para("Organise a room, compare prices, plan an outing and make a week that works. Keep a notebook of examples for the final project. Use fictional details and practise with a partner or an AI chat.")
+y+=9
+para('Allow five minutes to demonstrate, fifteen for practice and five for the learner to explain their work. Allow extra time for projects. Ask both questions before sharing the answers. Learners can retry freely. Each correct answer earns a star. All 40 stars unlock a certificate.')
+y=302
+weeks.forEach((w,k)=>{
+line('WEEK '+(k+1)+'   /   '+w,44,y,12,1,green);y+=21
+for(let i=k*5;i<k*5+5;i++){line('Day '+(i+1),44,y,10,1,gold);line(lessons[i][0],104,y);line(String(i+2),527,y,10,1);y+=18}
+y+=12})
+pages.push(ops)
+function label(t){y+=7;line(t,44,y,9.5,1,green);y+=z+4}
+lessons.forEach(([title,goal,msg,sample,a,b,c,check],i)=>{
+for(z=13.5;z>=8;z-=0.25){
+start(i+1)
+line('WEEK '+(1+Math.floor(i/5))+'    /    DAY '+(i+1)+'    /    '+weeks[Math.floor(i/5)],44,68,10,1,gold)
+y=97;para(title,1,green,44,21);para(goal)
+label('TEACHER NOTES   /   5 MIN');para(teacherNotes[i])
+label('MESSAGE TO TRY');para(msg)
+y+=4;para('Example: '+sample,0,gold)
+label('PRACTICE   /   15 MIN')
+;[a,b,c].forEach((v,j)=>para((j+1)+'.  '+v))
+label('CHECK UNDERSTANDING   /   5 MIN');para(check)
+y+=5;ops+='0.75 0.83 0.78 rg 44 '+(842-y)+' 507 1 re f\n';y+=9
+label('QUIZ AND ANSWER KEY')
+for(let n of [i*2,i*2+1]){
+let [q,a1,a2,h]=questions[n]
+para((n%2+1)+'.  '+q,1)
+para('A.  '+a1,0,ink,58);para('B.  '+a2,0,ink,58)
+para('Answer '+('AB'[answers[n]])+'   /   '+h,1,green,58);y+=5
+}
+if(y<798){pages.push(ops);break}
+}
+})
+if(pages.length!==21)throw Error()
+let objs=['<< /Type /Catalog /Pages 2 0 R >>','<< /Type /Pages /Count 21 /Kids ['+pages.map((_,i)=>(5+i*2)+' 0 R').join(' ')+'] >>',...['Helvetica','Helvetica-Bold'].map(f=>'<< /Type /Font /Subtype /Type1 /BaseFont /'+f+' /Encoding /WinAnsiEncoding >>')]
+pages.forEach((s,i)=>objs.push('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F0 3 0 R /F1 4 0 R >> >> /Contents '+(6+i*2)+' 0 R >>','<< /Length '+s.length+' >>\nstream\n'+s+'endstream'))
+let out='%PDF-1.4\n',refs='0000000000 65535 f \n'
+objs.forEach((o,i)=>{refs+=String(out.length).padStart(10,'0')+' 00000 n \n';out+=(i+1)+' 0 obj\n'+o+'\nendobj\n'})
+let offset=out.length
+return out+'xref\n0 '+(objs.length+1)+'\n'+refs+'trailer\n<< /Root 1 0 R /Size '+(objs.length+1)+' >>\nstartxref\n'+offset+'\n%%EOF\n'
+}
+$('#guide').onclick=()=>{
+if(!teacher)return
+try{
+const a=document.createElement('a')
+a.href=URL.createObjectURL(new Blob([guidePDF()],{type:'application/pdf'}))
+a.download='Everyday-AI-'+levelName.replaceAll(' ','-')+'-Teachers-Guide.pdf'
+document.body.appendChild(a);a.click();a.remove()
+setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+}catch{alert('Could not create the guide. Choose Print course and save as PDF.')}
+}
+
+function setMode(notes){
+teacherNotes=notes
+teacher=notes.length===20
+$('#guide').hidden=!teacher
+toggle.textContent=teacher?'Sign out of teacher mode':'Teacher mode'
+toggle.setAttribute('aria-pressed',teacher)
+showGuide()
+draw(true)
+}
+toggle.onclick=()=>{if(teacher)setMode([]);else{gate.showModal();$('#loginName').focus()}}
+$('#cancelGate').onclick=()=>gate.close()
+gate.onclose=()=>{attempt++;login.reset();$('#loginError').textContent='';$('#enterGate').disabled=false}
+async function unlock(value){
+const data=Uint8Array.from(atob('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'),c=>c.charCodeAt(0))
+const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(value),'PBKDF2',false,['deriveKey'])
+const k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:data.slice(0,16),iterations:600000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt'])
+return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:data.slice(16,28)},k,data.slice(28))))
+}
+login.onsubmit=async e=>{
+e.preventDefault()
+const id=++attempt
+$('#enterGate').disabled=true
+$('#loginError').textContent='Checking…'
+try{
+const notes=await unlock($('#loginName').value.trim()+'\n'+$('#loginPass').value)
+if(id!==attempt||!gate.open)return
+gate.close()
+setMode(notes)
+}catch{
+if(id!==attempt)return
+$('#loginError').textContent=crypto.subtle?'Username or password is incorrect. Please try again.':'Please open this course over HTTPS.'
+$('#loginPass').value=''
+$('#loginPass').focus()
+}finally{if(id===attempt)$('#enterGate').disabled=false}
+}
+window.addEventListener('pagehide',()=>{if(gate.open)gate.close();if(teacher)setMode([])})
+showGuide()
+draw()
+</script></html>
