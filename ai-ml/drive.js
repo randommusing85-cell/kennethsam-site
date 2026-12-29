@@ -5,9 +5,20 @@ const driveScope = 'https://www.googleapis.com/auth/drive.appdata';
 const api = 'https://www.googleapis.com/drive/v3/files';
 const upload = 'https://www.googleapis.com/upload/drive/v3/files';
 const fileName = 'kennethsam-ai-ml-v1.json';
+const sessionHost='https://academy-session-896918456070.asia-southeast1.run.app';
+async function sessionCall(path,code){
+  const res=await fetch(sessionHost+'/'+path,{
+    method:'POST',credentials:'include',cache:'no-store',redirect:'error',
+    signal:AbortSignal.timeout(20000),
+    headers:{'Content-Type':'application/json','X-Requested-With':'XMLHttpRequest'},
+    body:JSON.stringify({code})
+  });
+  if(!res.ok)throw Error(res.status===401?'Reconnect Drive to renew access.':'Automatic sync unavailable. Reconnect Drive or continue locally.');
+  return path==='logout'?null:res.json();
+}
 function makeDrive(token) {
   async function request(url,options={}) {
-    const perform=()=>fetch(url,{...options,headers:{...options.headers,Authorization:'Bearer '+token},cache:'no-store',redirect:'error'});
+    const perform=()=>fetch(url,{...options,headers:{...options.headers,Authorization:'Bearer '+token},cache:'no-store',redirect:'error',signal:AbortSignal.timeout(20000),keepalive:!!options.method});
     const response=await perform();
     if(!response.ok) throw Error(response.status===401?'Google session expired. Sync again.':'Drive could not complete the request. Check access and retry.');
     return response.json();
@@ -43,9 +54,21 @@ function makeDrive(token) {
   };
 }
 function combine(local,remote,ids){
-  const result={schema:1,marks:{},scores:{}};
+  const result={schema:1,marks:{},scores:{},attempts:{}};
+  const latest=(a,b)=>!a||b&&b.time>a.time?b:a;
+  const last=latest(local.last,remote?.last);
+  if(last&&Number.isSafeInteger(last.time)&&ids.some(id=>last.page===id||last.page===courseChecks[id][0])){
+    result.last={page:last.page,time:last.time,quiz:!!last.quiz};
+  }
   if(remote&&(remote.schema!==1||!remote.marks||!remote.scores))throw Error('Unknown save format. No changes made.');
   for(const id of ids){
+    const attempt=latest(local.attempts[id]?.time!=null?local.attempts[id]:null,remote?.attempts?.[id]);
+    if(attempt){
+      if(!Number.isSafeInteger(attempt.time)||!Array.isArray(attempt.order)||!['0,1','1,0'].includes(attempt.order.join())||
+         !Array.isArray(attempt.answers)||attempt.answers.length>2||![...attempt.order,...attempt.answers].every(n=>n===0||n===1))
+        throw Error('Invalid quiz save. Sync paused.');
+      result.attempts[id]={order:[...attempt.order],answers:[...attempt.answers],time:attempt.time};
+    }
     const here=local.marks[id]||(local.done.includes(id)?{time:0,on:true}:null);
     const there=remote?.marks[id];
     if(there!=null&&(!Number.isSafeInteger(there.time)||typeof there.on!=='boolean'))throw Error('Invalid cloud completion record.');
@@ -58,49 +81,136 @@ function combine(local,remote,ids){
   }
   return result;
 }
-function startSync(state,ids,save,refresh){
-  const button=document.getElementById('connect');
-  const status=document.getElementById('message');
-  const profile='ks-ml-drive-id';
-  function reset(msg){
-    status.textContent=msg;
-    button.disabled=false;
-    button.textContent='Sync with Google Drive';
+function startSync(state,ids,save,refresh,redraw,lesson){
+  const profile='ks-ml-drive-id', flag='ks-ml-auto-v2';
+  const button=document.getElementById('connect'), off=document.getElementById('disconnect');
+  const status=document.getElementById('message')||document.createElement('a');
+  if(!button){
+    status.href='study.html';
+    status.style.cssText='display:block;width:min(92%,1050px);margin:10px auto;font-size:14px';
+    document.querySelector('header').after(status);
   }
-  async function sync(response){
+  const get=k=>{try{return localStorage.getItem(k)}catch{return null}};
+  let enabled=get(flag)==='yes', busy=false, timer, changes=0, drive, expires=0, client, retry=0;
+  function show(msg){
+    status.textContent=msg;
+    if(button){
+      button.disabled=busy||!client;
+      button.textContent=enabled?'Reconnect Google Drive':'Enable automatic sync with Google';
+      off.hidden=!enabled;
+      off.disabled=busy;
+    }
+  }
+  function schedule(){
+    if(!enabled)return;
+    changes++;
+    clearTimeout(timer);
+    show('Saved locally · sync pending');
+    timer=setTimeout(()=>sync(),450);
+  }
+  async function sync(code){
+    if(busy||(!enabled&&!code))return;
+    clearTimeout(timer);timer=null;
+    busy=true;
+    let message='Saved to Drive';
+    show('Syncing with Google Drive…');
+    clearTimeout(timer);
     try{
-      if(!response.access_token)throw Error('Sign-in cancelled. Progress stays on this device.');
-      const drive=makeDrive(response.access_token);
+      if(!navigator.onLine)throw Error('Offline · changes stay here until you reconnect.');
+      if(code||!drive||Date.now()>=expires){
+        const auth=await sessionCall(code?'connect':'refresh',code);
+        if(!auth.access_token)throw Error('Reconnect Google Drive.');
+        drive=makeDrive(auth.access_token);
+        expires=Date.now()+Math.max(0,(auth.expires_in||300)-60)*1000;
+        if(code&&!auth.remembered)message='Progress merged once. Google did not grant automatic access. Reconnect to try again.';
+      }
       const remote=await drive.read();
-      const previous=localStorage.getItem(profile);
-      if(previous&&previous!==drive.metadata()?.id)throw Error('Choose the Google account previously linked to this browser profile.');
-      if(!previous&&!confirm('Combine this browser’s AI/ML progress with the selected Google account? Only use your own browser profile. Use a separate browser profile for another learner.'))return reset('Sync cancelled.');
+      const previous=get(profile);
+      if(previous&&previous!==drive.metadata()?.id)throw Error('Reconnect with the Google account linked to this browser.');
+      if(!code&&(!previous||get(flag)!=='yes'))throw Error('Automatic sync paused.');
+      if(code&&message!=='Saved to Drive'&&remote){
+        // Google can omit a new refresh token for a previously authorised app.
+        try{
+          const resumed=await sessionCall('refresh');
+          const existing=makeDrive(resumed.access_token);
+          if(resumed.remembered&&resumed.access_token&&(await existing.metadataForAccount())?.id===drive.metadata().id)
+            message='Saved to Drive';
+        }catch{}
+      }
+      const revision=changes;
       const merged=combine(state,remote,ids);
       if(!remote||JSON.stringify(merged)!==JSON.stringify(remote))await drive.write(merged);
+      if(!code&&get(flag)!=='yes')return;
       localStorage.setItem(profile,drive.metadata().id);
+      if(code){
+        enabled=message==='Saved to Drive';
+        if(enabled)localStorage.setItem(flag,'yes');
+        else localStorage.removeItem(flag);
+      }
       const latest=combine(state,merged,ids);
+      const before=JSON.stringify(state);
+
+      let changedAttempt=false;
+      for(const [id,a] of Object.entries(latest.attempts)){
+        if(!state.attempts[id]||a.time>(state.attempts[id].time??-1)){
+          state.attempts[id]=a;
+          if(id===lesson)changedAttempt=true;
+        }
+      }
       state.marks=latest.marks;
       state.scores=latest.scores;
+      state.last=latest.last;
       state.done=ids.filter(id=>state.marks[id]?.on);
+      if(before!==JSON.stringify(state)&&!save(true))message='Drive saved · browser storage unavailable';
       refresh();
-      if(!save())return reset('Drive saved. Local storage unavailable.');
-      reset(JSON.stringify(latest)===JSON.stringify(merged)?'Synced at '+new Date().toLocaleTimeString()+'. Sync again after studying.':'Progress changed during sync. Sync again.');
-    }catch(e){reset(e.message+' Your local progress is still available.')}
+      if(changedAttempt)redraw();
+      retry=0;
+      if(revision!==changes){
+        schedule();
+        message='Sync pending';
+      }
+    }catch(e){
+      drive=null;
+      message=e.message+' · Local study available';
+      if(enabled&&navigator.onLine&&retry++<2&&!code){
+        clearTimeout(timer);
+        timer=setTimeout(()=>sync(),3000*retry);
+      }
+    }finally{busy=false;show(message)}
   }
-  const sdk=document.createElement('script');
-  sdk.src='https://accounts.google.com/gsi/client';
-  sdk.onerror=()=>{button.textContent='Google unavailable';status.textContent='Check your connection and reload. Local study still works.'};
-  sdk.onload=()=>{
-    const client=google.accounts.oauth2.initTokenClient({
-      client_id:GOOGLE_WEB_CLIENT,scope:driveScope,include_granted_scopes:false,
-      callback:sync,error_callback:()=>reset('Sign-in closed. Your progress stays here.')
-    });
-    reset('Highest scores and the most recent completion changes are kept. Sync one device at a time.');
-    button.onclick=()=>{
-      button.disabled=true;
-      status.textContent='Waiting for Google…';
-      try{client.requestAccessToken({prompt:'select_account'})}catch{reset('Allow Google sign-in and try again.')}
+  show(enabled?'Checking Drive…':button?'Automatic sync is off.':'Study on another device · Enable Drive sync →');
+  if(button){
+    const sdk=document.createElement('script');
+    sdk.src='https://accounts.google.com/gsi/client';
+    sdk.onerror=()=>show('Google sign-in unavailable. Reload to try again.');
+    sdk.onload=()=>{
+      const cancel=()=>{busy=false;show('Sign-in cancelled. Progress stays on this device.')};
+      client=google.accounts.oauth2.initCodeClient({
+        client_id:GOOGLE_WEB_CLIENT,scope:driveScope,include_granted_scopes:false,
+        ux_mode:'popup',select_account:true,error_callback:cancel,
+        callback:res=>{busy=false;if(res.code)sync(res.code);else cancel()}
+      });
+      show(status.textContent);
+      button.onclick=()=>{
+        if(!enabled&&!confirm('Remember this browser and combine progress with your Google Drive? Only enable this on your own device.'))return;
+        busy=true;show('Waiting for Google…');
+        try{client.requestCode()}catch{cancel()}
+      };
     };
-  };
-  document.head.append(sdk);
+    document.head.append(sdk);
+    off.onclick=()=>{
+      localStorage.removeItem(flag);
+      enabled=false;drive=null;clearTimeout(timer);
+      show('Automatic sync is off on this browser.');
+    };
+  }
+  window.addEventListener('storage',e=>{
+    if(e.key===flag||e.key===null)location.reload();
+  });
+  window.addEventListener('online',()=>{retry=0;sync()});
+  document.addEventListener('visibilitychange',()=>{
+    if(!document.hidden||timer)sync();
+  });
+  if(enabled)sync();
+  return schedule;
 }
