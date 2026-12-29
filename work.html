@@ -1,228 +1,195 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html><html lang="en">
 <head>
-<title>Work — AI Systems, Machine Learning &amp; Game Projects | Kenneth Sam</title>
-<link rel="canonical" href="https://kennethsam.com/work.html">
-<meta name="description" content="Selected projects by Kenneth Sam: MCP servers and LLM applications, Flutter apps, machine learning systems, enterprise automation, Unity game development and published books.">
-<meta property="og:url" content="https://kennethsam.com/work.html">
-<meta property="og:title" content="Work — AI Systems, Machine Learning &amp; Game Projects | Kenneth Sam">
-<meta property="og:description" content="Selected projects by Kenneth Sam: MCP servers and LLM applications, Flutter apps, machine learning systems, enterprise automation, Unity game development and published books.">
-<meta name="twitter:title" content="Work — AI Systems, Machine Learning &amp; Game Projects | Kenneth Sam">
-<meta name="twitter:description" content="Selected projects by Kenneth Sam: MCP servers and LLM applications, Flutter apps, machine learning systems, enterprise automation, Unity game development and published books.">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="/assets/favicon.jpg">
-<meta property="og:type" content="profile">
-<meta property="og:site_name" content="Kenneth Sam">
-<meta property="og:image" content="https://kennethsam.com/og-image.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="profile:first_name" content="Kenneth">
-<meta property="profile:last_name" content="Sam">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://kennethsam.com/og-image.jpg">
+<title>Work — AI Transformation, Product &amp; Projects | Kenneth Sam</title>
+<meta name="description" content="Selected applied AI, digital transformation, product design, engineering and game-development case studies by Kenneth Sam, Singapore.">
+<link rel="canonical" href="https://kennethsam.com/work.html">
 <meta name="author" content="Kenneth Sam">
 <meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kenneth Sam">
+<meta property="og:url" content="https://kennethsam.com/work.html">
+<meta property="og:title" content="Work — AI Transformation, Product &amp; Projects | Kenneth Sam">
+<meta property="og:description" content="Selected applied AI, digital transformation, product design, engineering and game-development case studies by Kenneth Sam, Singapore.">
+<meta property="og:image" content="https://kennethsam.com/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Work — AI Transformation, Product &amp; Projects | Kenneth Sam">
+<meta name="twitter:description" content="Selected applied AI, digital transformation, product design, engineering and game-development case studies by Kenneth Sam, Singapore.">
+<meta name="twitter:image" content="https://kennethsam.com/og-image.jpg">
+<link rel="icon" href="/assets/favicon.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&family=Archivo+Black&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css">
-</head>
-<body>
-
+<link rel="stylesheet" href="/styles.css"></head>
+<body><a href="#main" class="skip-link">Skip to content</a>
 <header>
-  <div class="wrap nav">
-    <a class="mark" href="/" >
-      <span class="sq">KS</span> KENNETH&nbsp;SAM
-    </a>
-    <nav class="nav-links" id="navlinks">
-      <a href="/">Home</a>
-      <a href="/work.html" class="on">Work</a>
-      <a href="/now.html">Now</a>
-      <a href="/learn.html">Learn</a>
-      <a href="/about.html">About</a>
-      <a href="/resume.html">Resume</a>
-      <a href="/contact.html">Contact</a>
-    </nav>
-    <button class="burger" onclick="document.getElementById('navlinks').classList.toggle('open')">☰</button>
-  </div>
+<div class="wrap nav"><a class="mark" href="/"><span class="sq">KS</span> KENNETH&nbsp;SAM</a>
+<nav class="nav-links" id="navlinks" aria-label="Main navigation"><a href="/">Home</a><a href="/work.html" class="on" aria-current="page">Work</a><a href="/learn.html">Learn</a><a href="/studio.html">Studio</a><a href="/now.html">Now</a><a href="/about.html">About</a><a href="/resume.html">Resume</a><a href="/contact.html">Contact</a></nav>
+<button class="burger" id="nav-toggle" type="button" aria-expanded="false" aria-controls="navlinks" aria-label="Open navigation">☰</button></div>
 </header>
-
-<main>
-<section>
-    <div class="wrap">
-      <div class="eyebrow">Portfolio</div>
-      <h1 class="big">The work</h1>
-      <p class="lede" style="margin-top:22px">
-        AI systems, engineering at scale, machine learning, a few games,
-        and five published books. Filter by discipline.
-      </p>
-      <div class="filters" style="margin-top:44px" id="filters">
-    <button data-c="all" class="on" onclick="filt('all')">All</button>
-    <button data-c="ai" class="" onclick="filt('ai')">AI Systems</button>
-    <button data-c="eng" class="" onclick="filt('eng')">Engineering</button>
-    <button data-c="data" class="" onclick="filt('data')">ML &amp; Data</button>
-    <button data-c="games" class="" onclick="filt('games')">Games</button>
-    <button data-c="writing" class="" onclick="filt('writing')">Writing</button>
-  </div>
-      <div class="work-grid" id="workgrid">
-    <article class="card" data-cat="ai">
-      <div class="card-img"><span class="card-num">01</span><span class="glyph">LY</span></div>
-      <div class="card-body">
-        <h3>Lyva</h3>
-        <p class="dim" style="margin-top:12px;font-size:15px;line-height:1.55">AI fitness platform built under KineticIQ. OpenAI-driven workout and nutrition planning, with an MCP layer that bootstraps user context so coaching draws on 14-day trends instead of starting cold each session. Cycle-aware training, post-partum protocols and medical clearance validation — safety-first by design. Flutter and Firebase, offline-first with real-time sync.</p>
-        <div class="card-tags"><span class="tag">Flutter</span><span class="tag">Firebase</span><span class="tag">OpenAI</span><span class="tag">MCP</span></div>
-      </div>
-    </article>
-    <article class="card" data-cat="ai">
-      <div class="card-img"><span class="card-num">02</span><span class="glyph">AR</span></div>
-      <div class="card-body">
-        <h3>Artoria &amp; Rin</h3>
-        <p class="dim" style="margin-top:12px;font-size:15px;line-height:1.55">A local-first AI assistant with real memory. Postgres and pgvector store embeddings generated by a local Ollama model; a FastMCP server exposes memory as callable tools over HTTP. A three-tier router keeps routine work on local models and escalates only when needed, under a hard monthly spend cap. Runs as a background service.</p>
-        <div class="card-tags"><span class="tag">Python</span><span class="tag">MCP</span><span class="tag">pgvector</span><span class="tag">Ollama</span></div>
-      </div>
-    </article>
-    <article class="card" data-cat="ai">
-      <div class="card-img"><span class="card-num">03</span><span class="glyph">CE</span></div>
-      <div class="card-body">
-        <h3>Comfy Easy</h3>
-        <p class="dim" style="margin-top:12px;font-size:15px;line-height:1.55">A local-first interface that turns ComfyUI into something usable without touching a node graph. Model search and install from Civitai, LoRA stacking, a Character Studio that averages multi-view identity embeddings via SDXL IPAdapter, managed dataset builds across a 25-direction pose matrix, local Qwen3-VL captioning, and LoRA training with progress and cancellation.</p>
-        <div class="card-tags"><span class="tag">TypeScript</span><span class="tag">ComfyUI</span><span class="tag">Diffusion</span></div>
-      </div>
-    </article>
-    <article class="card" data-cat="ai">
-      <div class="card-img"><span class="card-num">04</span><span class="glyph">MC</span></div>
-      <div class="card-body">
-        <h3>github-mcp-server</h3>
-        <p class="dim" style="margin-top:12px;font-size:15px;line-height:1.55">A deliberately read-only MCP server over the GitHub REST API — repository discovery, file reading, tree listing, code search and commit history. Ten tools, GET-only by construction, so it cannot write to a repository even if instructed to. Built to read private code without making it public.</p>
-        <div class="card-tags"><span class="tag">TypeScript</span><span class="tag">MCP</span><span class="tag">Zod</span></div>
-      </div>
-    </article>
-    <article class="card" data-cat="eng">
-      <div class="card-img"><span class="card-num">05</span><span class="glyph">LS</span></div>
-      <div class="card-body">
-        <h3>Lottery Ticket Scanner</h3>
-        <p class="dim" style="margin-top:12px;font-size:15px;line-height:1.55">A Singapore Pools TOTO and 4D checker in Flutter. The correctness-critical win engine was built first as pure dependency-free Dart and tested against real past draws, including every TOTO group and all System-N combination tallies. Ships with documented deviations from its own spec where a dependency would have made it unbuildable.</p>
-        <div class="card-tags"><span class="tag">Flutter</span><span class="tag">Dart</span><span class="tag">OCR</span><span class="tag">Testing</span></div>
-      </div>
-    </article>
-    <article class="card" data-cat="eng">
-      <div class="card-img"><span class="card-num">06</span><span class="glyph">TA</span></div>
-      <div class="card-body">
-        <h3>Enterprise Ticket Automation</h3>
-        <p class="dim" style="margin-top:12px;font-size:15px;line-height:1.55">Ticket management on SharePoint Lists and Power Automate, syncing Downstream and Master trackers by composite key with automated status propagation and First Response SLA tracking. Cut resolution lag from hours to near real-time.</p>
-        <div class="card-tags"><span class="tag">Power Platform</span><span class="tag">Automation</span></div>
-      </div>
-    </article>
-    <article class="card" data-cat="eng">
-      <div class="card-img"><span class="card-num">07</span><span class="glyph">HR</span></div>
-      <div class="card-body">
-        <h3>HR Automation Platform</h3>
-        <p class="dim" style="margin-top:12px;font-size:15px;line-height:1.55">Thirty-plus Power Automate workflows processing over 100,000 records a month through automated email parsing and database structuring. A 40-table relational schema with search indexing took lookups from hours to seconds and removed two hours of manual work a day.</p>
-        <div class="card-tags"><span class="tag">Power Platform</span><span class="tag">Data</span></div>
-      </div>
-    </article>
-    <article class="card" data-cat="eng">
-      <div class="card-img"><span class="card-num">08</span><span class="glyph">TC</span></div>
-      <div class="card-body">
-        <h3>Telegram Community Architect</h3>
-        <p class="dim" style="margin-top:12px;font-size:15px;line-height:1.55">An AI launch and operations workspace for Telegram communities — describe a niche and audience, get a group blueprint, admin behaviour, onboarding flow, content calendar and monetisation plan. Vite and React, built from a design-system bundle.</p>
-        <div class="card-tags"><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">AI</span></div>
-      </div>
-    </article>
-    <article class="card" data-cat="eng">
-      <div class="card-img"><span class="card-num">09</span><span class="glyph">HB</span></div>
-      <div class="card-body">
-        <h3>Hombits — Web3 Real Estate</h3>
-        <p class="dim" style="margin-top:12px;font-size:15px;line-height:1.55">Led product strategy and built a functional MVP for a property tokenisation platform in Node and React, presenting the technical architecture to fintech professionals.</p>
-        <div class="card-tags"><span class="tag">Product</span><span class="tag">React</span><span class="tag">Web3</span></div>
-      </div>
-    </article>
-    <article class="card" data-cat="data">
-      <div class="card-img"><span class="card-num">10</span><span class="glyph">NL</span></div>
-      <div class="card-body">
-        <h3>DeepInsight — Consumer NLP</h3>
-        <p class="dim" style="margin-top:12px;font-size:15px;line-height:1.55">NLP pipeline at Asia Pacific Breweries (HEINEKEN) running sentiment analysis and topic modelling across social and news data for brand perception. Cut manual analysis by 40% and made campaign tracking real-time.</p>
-        <div class="card-tags"><span class="tag">Python</span><span class="tag">NLP</span><span class="tag">Azure</span></div>
-      </div>
-    </article>
-    <article class="card" data-cat="data">
-      <div class="card-img"><span class="card-num">11</span><span class="glyph">CR</span></div>
-      <div class="card-body">
-        <h3>Banking CRM Analytics</h3>
-        <p class="dim" style="margin-top:12px;font-size:15px;line-height:1.55">Multi-model ML system: K-Means for customer segmentation, H2O AutoML for churn, BG/NBD and Gamma-Gamma for lifetime-value forecasting, collaborative filtering for recommendations — across 2,000+ customer records with RFM feature engineering.</p>
-        <div class="card-tags"><span class="tag">ML</span><span class="tag">H2O</span><span class="tag">Python</span></div>
-      </div>
-    </article>
-    <article class="card" data-cat="data">
-      <div class="card-img"><span class="card-num">12</span><span class="glyph">MA</span></div>
-      <div class="card-body">
-        <h3>Maritime Anomaly Detection</h3>
-        <p class="dim" style="margin-top:12px;font-size:15px;line-height:1.55">Anomaly detection for maritime surveillance on AIS vessel tracking data, using Isolation Forest, Local Outlier Factor and geospatial clustering.</p>
-        <div class="card-tags"><span class="tag">ML</span><span class="tag">Geospatial</span></div>
-      </div>
-    </article>
-    <article class="card" data-cat="games">
-      <div class="card-img"><span class="card-num">13</span><span class="glyph">MB</span></div>
-      <div class="card-body">
-        <h3>Mireborn</h3>
-        <p class="dim" style="margin-top:12px;font-size:15px;line-height:1.55">A dark fantasy roguelike autobattler, made under Studio Mimimushi. Draft creatures, place them, then watch the fight play out in real time. What they are fed, where they fight and what they survive decides what they evolve into, and some forms stay hidden until you stumble on them. A headless bot plays thousands of runs to check the balance.</p>
-        <div class="card-tags"><span class="tag">Unity</span><span class="tag">C#</span><span class="tag">Autobattler</span></div>
-      </div>
-    </article>
-    <article class="card" data-cat="games">
-      <div class="card-img"><span class="card-num">14</span><span class="glyph">ZB</span></div>
-      <div class="card-body">
-        <h3>Zombots: The Last Directive</h3>
-        <p class="dim" style="margin-top:12px;font-size:15px;line-height:1.55">A top-down survival colony sim about a caretaker robot rebuilding a refuge on a ruined world, with one surviving directive: preserve human life. The prototype runs A* pathfinding, fog of war that remembers explored tiles, deterministic seeded procedural generation, autonomous survivor needs simulation, and atomic save/load.</p>
-        <div class="card-tags"><span class="tag">Unity</span><span class="tag">C#</span><span class="tag">Simulation</span></div>
-      </div>
-    </article>
-    <article class="card" data-cat="games">
-      <div class="card-img"><span class="card-num">15</span><span class="glyph">BF</span></div>
-      <div class="card-body">
-        <h3>Bob the Frog</h3>
-        <p class="dim" style="margin-top:12px;font-size:15px;line-height:1.55">A dependency-free HTML5 canvas game rebuilt from recovered art and audio, then packaged with Capacitor. Builds and runs on both iOS and Android.</p>
-        <div class="card-tags"><span class="tag">JavaScript</span><span class="tag">Capacitor</span><span class="tag">Mobile</span></div>
-      </div>
-    </article>
-    <a class="card" data-cat="writing" href="https://www.amazon.sg/s?i=stripbooks&rh=p_27%3ATaketatsu+Kei" target="_blank" rel="noopener">
-      <div class="card-img"><span class="card-num">16</span><span class="glyph">絵</span></div>
-      <div class="card-body">
-        <h3>Children’s Picture Books <span class="ext">↗</span></h3>
-        <p class="dim" style="margin-top:12px;font-size:15px;line-height:1.55">Four picture books for ages 3+, published through 2024 under the pen name Taketatsu Kei: Ape to the Moon, I’m Not A Cat, My Arms are too Short!, and The Nervous Little Ballerina. Each one is a small story about not fitting the shape you were handed. A fifth, Ernest the Diligent Knight, followed in September 2026: a rhyming fable about doing the work when others fake it.</p>
-        <div class="card-tags"><span class="tag">Children’s</span><span class="tag">Published</span><span class="tag">Illustration</span></div>
-      </div>
-    </a>
-    <a class="card" data-cat="writing" href="https://www.youtube.com/watch?v=9btcfNjQzXs" target="_blank" rel="noopener">
-      <div class="card-img"><span class="card-num">17</span><span class="glyph">傘</span></div>
-      <div class="card-body">
-        <h3>Underneath Your Umbrella <span class="ext">↗</span></h3>
-        <p class="dim" style="margin-top:12px;font-size:15px;line-height:1.55">A literary novel, and now an anime trailer. 102,000 words, currently in edit — a story about the small moments that decide us, set in Japan and told across a lifetime. The trailer runs just under two minutes, with Japanese voices and the book’s own song.</p>
-        <div class="card-tags"><span class="tag">Fiction</span><span class="tag">In edit</span><span class="tag">Anime trailer</span></div>
-      </div>
-    </a>
-  </div>
-    </div>
-  </section>
+<main id="main" class="refresh-main">
+<section class="page-intro">
+<div class="wrap">
+<div class="eyebrow">Portfolio</div>
+<h1 class="big">Selected work</h1>
+<p class="lede">I work at the intersection of business problems, product delivery and applied AI. Selected case studies explain the decisions, evidence and next steps; further work is grouped by discipline.</p>
+<div class="hero-cta"><a class="btn" href="/resume.html">View resume</a><a class="btn" href="/studio.html">Creative studio</a></div>
+</div>
+</section>
+<section class="tight-section">
+<div class="wrap">
+<div class="filters" aria-label="Filter projects"><button type="button" data-project-filter="all" aria-pressed="true" class="on">All</button><button type="button" data-project-filter="ai" aria-pressed="false" class="">AI & product</button><button type="button" data-project-filter="engineering" aria-pressed="false" class="">Engineering</button><button type="button" data-project-filter="ml" aria-pressed="false" class="">ML & data</button><button type="button" data-project-filter="games" aria-pressed="false" class="">Games</button><button type="button" data-project-filter="writing" aria-pressed="false" class="">Writing</button></div>
+<p class="small" id="filter-result" aria-live="polite"></p>
+<h2 class="section-title" data-filter-heading="featured">Featured case studies</h2>
+<div class="pf-grid" id="workgrid">
+<article class="pf-card" data-cat="engineering">
+<div class="pf-body">
+<p class="project-label">Professional work · sanitized case study</p>
+<h3>Enterprise workflow automation</h3>
+<p>I developed workflow automations and searchable information repositories using SharePoint Lists and Power Automate, with attention to status propagation, exception handling and coordination between teams.</p>
+<a class="btn" href="/work/enterprise-automation.html">Read case study</a></div>
+</article>
+<article class="pf-card" data-cat="ml">
+<div class="pf-body">
+<p class="project-label">Applied analytics · portfolio case study</p>
+<h3>DeepInsight · Consumer analytics</h3>
+<p>I contributed to an NLP and analytics pipeline for brand-perception analysis using public-source text, sentiment analysis and topic modelling. I also worked with Python and dashboards to make findings easier to understand.</p>
+<a class="btn" href="/work/deepinsight.html">Read case study</a></div>
+</article>
+<article class="pf-card" data-cat="ai">
+<div class="pf-body">
+<p class="project-label">Personal software · local QA candidate</p>
+<h3>Lyva</h3>
+<p>Design a guest-first home strength session and a comeback flow that lets the learner resume, shorten or move a session. Reuse workout content, preserve progress, and make the next action obvious.</p>
+<a class="btn" href="/work/lyva.html">Read case study</a></div>
+</article>
+<article class="pf-card" data-cat="ai">
+<figure class="project-figure"><img src="/assets/projects/ads.png" alt="Agent Dev Story offline prototype office with three staff members and a task chat" width="1434" height="905" loading="lazy" decoding="async"><figcaption>Offline team-office v0.34 QA capture</figcaption></figure>
+<div class="pf-body">
+<p class="project-label">Personal software · development preview</p>
+<h3>Agent Dev Story</h3>
+<p>A game-inspired office makes project management tangible: select employees, inspect development boards and Kanban, review suggested fictional hires, and manage the work in a single interface. Project intake and approval boundaries are separate from actual execution.</p>
+<a class="btn" href="/work/agent-dev-story.html">Read case study</a></div>
+</article>
+<article class="pf-card" data-cat="games">
+<figure class="project-figure"><img src="/assets/projects/skimmer.jpg" alt="Skimmer Circuit race-management HUD with a skimmer on a rain-covered race track" width="1280" height="720" loading="lazy" decoding="async"><figcaption>Native development build v0.66.94, paused QA race</figcaption></figure>
+<div class="pf-body">
+<p class="project-label">Studio Mimimushi · game in development</p>
+<h3>Skimmer Circuit</h3>
+<p>Build a sci-fi racing management game where players oversee two racers, monitor condition and boost, and make service decisions. Iterate on the HUD, weather, track readability and replay/save behaviour.</p>
+<a class="btn" href="/work/skimmer-circuit.html">Read case study</a></div>
+</article>
+<article class="pf-card" data-cat="ai">
+<figure class="project-figure"><img src="/assets/projects/japanese.jpg" alt="Japanese Study Studio lesson, examples, progress menu and ChatGPT tutor handoff" width="1348" height="936" loading="lazy" decoding="async"><figcaption>Public course, guest demonstration</figcaption></figure>
+<div class="pf-body">
+<p class="project-label">Public course · live</p>
+<h3>Japanese Study Studio</h3>
+<p>Keep 12 lessons and quizzes open to guests. The learner can generate a lesson-specific practice prompt, copy it and open ChatGPT in their own account. Progress is scoped locally to the browser or signed-in profile.</p>
+<a class="btn" href="/work/japanese-study-studio.html">Read case study</a></div>
+</article>
+<article class="pf-card" data-cat="ai">
+<div class="pf-body">
+<p class="project-label">Personal project · prototype</p>
+<h3>Artoria &amp; Rin</h3>
+<p>Local-first assistant research: structured memory, local models, retrieval and tool integration.</p>
+</div>
+</article>
+<article class="pf-card" data-cat="ai">
+<div class="pf-body">
+<p class="project-label">Personal project · in development</p>
+<h3>Comfy Easy</h3>
+<p>A local interface that aims to make ComfyUI model management, visual scene preparation and generation workflows easier to use.</p>
+</div>
+</article>
+<article class="pf-card" data-cat="ai">
+<div class="pf-body">
+<p class="project-label">Technical project · read-only integration</p>
+<h3>github-mcp-server</h3>
+<p>Read-only repository discovery, file reading, code search and commit history through MCP.</p>
+</div>
+</article>
+<article class="pf-card" data-cat="engineering">
+<div class="pf-body">
+<p class="project-label">Personal project · prototype</p>
+<h3>Lottery Ticket Scanner</h3>
+<p>Flutter project with a separated win-calculation engine, OCR and tests for TOTO and 4D.</p>
+</div>
+</article>
+<article class="pf-card" data-cat="ai">
+<div class="pf-body">
+<p class="project-label">Personal project · prototype</p>
+<h3>Telegram Community Architect</h3>
+<p>A React project exploring AI-assisted community planning, onboarding and content calendars.</p>
+</div>
+</article>
+<article class="pf-card" data-cat="engineering">
+<div class="pf-body">
+<p class="project-label">Academic project · prototype</p>
+<h3>HouseBits</h3>
+<p>Tokenisation concept and functional MVP exploring real-estate product design and fintech architecture.</p>
+</div>
+</article>
+<article class="pf-card" data-cat="ml">
+<div class="pf-body">
+<p class="project-label">Academic analytics project</p>
+<h3>Banking CRM Analytics</h3>
+<p>ML methods for segmentation, churn, lifetime-value forecasting and recommendations.</p>
+</div>
+</article>
+<article class="pf-card" data-cat="ml">
+<div class="pf-body">
+<p class="project-label">Academic analytics project</p>
+<h3>Maritime Anomaly Detection</h3>
+<p>AIS vessel-tracking project using anomaly detection and geospatial clustering.</p>
+</div>
+</article>
+<article class="pf-card" data-cat="games">
+<div class="pf-body">
+<p class="project-label">Studio Mimimushi · in development</p>
+<h3>Mireborn</h3>
+<p>Dark fantasy roguelike autobattler with creature drafting and evolution.</p>
+<a class="btn" href="/studio.html#mireborn">View studio project</a></div>
+</article>
+<article class="pf-card" data-cat="games">
+<div class="pf-body">
+<p class="project-label">Studio project · prototype</p>
+<h3>Zombots: The Last Directive</h3>
+<p>A survival colony-simulation prototype about a caretaker robot rebuilding a refuge.</p>
+<a class="btn" href="/studio.html#zombots">View studio project</a></div>
+</article>
+<article class="pf-card" data-cat="games">
+<div class="pf-body">
+<p class="project-label">Studio project · prototype</p>
+<h3>Bob the Frog</h3>
+<p>HTML5 canvas game rebuilt from recovered assets and packaged for mobile.</p>
+<a class="btn" href="/studio.html#bob">View studio project</a></div>
+</article>
+<article class="pf-card" data-cat="writing">
+<div class="pf-body">
+<p class="project-label">Writing · published</p>
+<h3>Children’s Picture Books</h3>
+<p>Five published picture books under the pen name Taketatsu Kei.</p>
+<a class="btn" href="/studio.html#books">View studio project</a></div>
+</article>
+<article class="pf-card" data-cat="writing">
+<figure class="project-figure"><img src="/assets/projects/knsd.png" alt="Animated still of Kenichi near a school entrance on a rainy day" width="960" height="540" loading="lazy" decoding="async"><figcaption>Trailer production still, V37</figcaption></figure>
+<div class="pf-body">
+<p class="project-label">Studio Mimimushi · in production</p>
+<h3>Underneath Your Umbrella</h3>
+<p>A literary novel and anime trailer, set in Japan and told across a lifetime.</p>
+<a class="btn" href="/studio.html#umbrella">View studio project</a></div>
+</article>
+</div>
+</div>
+</section>
 </main>
-
 <footer>
-  <div class="wrap foot">
-    <div>© 2026 Kenneth Sam</div>
-    <div>Singapore</div>
-    <div>kennethsam.com</div>
-  </div>
+<div class="wrap foot">
+<div>© 2026 Kenneth Sam · Singapore</div>
+<div class="foot-links"><a href="/work.html">Work</a><a href="/learn.html">Learn</a><a href="/studio.html">Studio</a><a href="/contact.html">Contact</a></div>
+<a href="/">kennethsam.com</a></div>
 </footer>
-
-
-<script>
-function filt(c){
-  document.querySelectorAll('#filters button')
-    .forEach(b => b.classList.toggle('on', b.dataset.c === c));
-  document.querySelectorAll('#workgrid .card')
-    .forEach(el => { el.style.display = (c === 'all' || el.dataset.cat === c) ? '' : 'none'; });
-}
-</script>
+<script src="/portfolio.js" defer></script>
 </body>
 </html>
