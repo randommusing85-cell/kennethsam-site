@@ -3,7 +3,7 @@ script.src='checks.js';
 script.onload=()=>{
  if(window.startSync)return init();
  const syncScript=document.createElement('script');
- syncScript.src='drive.js?v=resume2';
+ syncScript.src='drive.js?v=notes3';
  syncScript.onload=syncScript.onerror=init;
  document.head.append(syncScript);
 };
@@ -92,7 +92,7 @@ if(el('done'))el('done').onclick=()=>{
 };
 if(el('notes')){
  el('notes').value=state.notes;
- el('notes').oninput=e=>{state.notes=e.target.value;save(true)};
+ el('notes').oninput=e=>{state.notes=e.target.value;save(true);window.queueNotes?.()};
 }
 window.addEventListener('storage',e=>{if(e.key===key&&e.newValue){Object.assign(state,read());redraw();refresh();if(el('notes')&&document.activeElement!==el('notes'))el('notes').value=state.notes}});
 if(lesson){
