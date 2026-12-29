@@ -92,6 +92,8 @@ function startSync(state,ids,save,refresh,redraw,lesson){
   }
   const get=k=>{try{return localStorage.getItem(k)}catch{return null}};
   let enabled=get(flag)==='yes', busy=false, timer, changes=0, drive, expires=0, client, retry=0;
+  const book=window.lessonBook;
+  book.attach(()=>enabled&&get(flag)==='yes'&&get('ks-ml-journal-enabled')==='yes',schedule);
   const journal=button&&setupJournal(state,save,()=>enabled&&get(flag)==='yes',()=>sync());
   function show(msg){
     status.textContent=msg;
@@ -124,6 +126,7 @@ function startSync(state,ids,save,refresh,redraw,lesson){
         if(!auth.access_token)throw Error('Reconnect Google Drive.');
         drive=makeDrive(auth.access_token);
         if(journal)journal.setToken(auth.access_token);
+        book.authorize(auth.access_token);
         expires=Date.now()+Math.max(0,(auth.expires_in||300)-60)*1000;
         if(code&&!auth.remembered)message='Progress merged once. Google did not grant automatic access. Reconnect to try again.';
       }
@@ -167,6 +170,7 @@ function startSync(state,ids,save,refresh,redraw,lesson){
       if(before!==JSON.stringify(state)&&!save(true))message='Drive saved · browser storage unavailable';
       refresh();
       if(changedAttempt)redraw();
+      if(enabled)await book.pull();
       if(journal&&enabled)await journal.run();
       retry=0;
       if(revision!==changes){
@@ -174,6 +178,7 @@ function startSync(state,ids,save,refresh,redraw,lesson){
         message='Sync pending';
       }
     }catch(e){
+      book.pause();
       if(journal)journal.pause();
       drive=null;
       message=e.message+' · Local study available';
@@ -242,6 +247,7 @@ function setupJournal(state,save,active,sync){
     byId('remoteText').value='';
     choice=conflict=null;
     update();
+    window.lessonBook.status();
   }
   function queue(){
     if(!enabled())return;

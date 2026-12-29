@@ -3,7 +3,7 @@ script.src='checks.js';
 script.onload=()=>{
  if(window.startSync)return init();
  const syncScript=document.createElement('script');
- syncScript.src='drive.js?v=notes3';
+ syncScript.src='drive.js?v=lesson4';
  syncScript.onload=syncScript.onerror=init;
  document.head.append(syncScript);
 };
@@ -145,6 +145,7 @@ if(lesson){
  save(true);
  if(location.hash==='#quick-check'||location.hash==='#written')document.getElementById(location.hash.slice(1))?.scrollIntoView();
 }
+window.lessonBook=lessonNotes(ids,slug);
 if(!window.startSync&&el('message'))el('message').textContent='Drive unavailable. Reload to reconnect.';
 if(window.startSync)schedule=startSync(state,ids,save,refresh,()=>{
  if(lesson)redraw();
@@ -157,4 +158,176 @@ for(const m of document.querySelectorAll('.module'))m.hidden=!m.querySelector('.
 el('empty').hidden=rows.some(r=>!r.hidden)
 }}
 window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()})
+}
+
+function lessonNotes(ids,page){
+  const current=ids.includes(page)?page:null;
+  const dashboard=document.getElementById('dashboard');
+  const prefix='ks-ml-lesson-note:';
+  const notes=new Map(), conflicts=new Map(), choices=new Map();
+  let active=()=>false, schedule=()=>{}, token, editor, list, filter, notice, review;
+  const empty=()=>({text:'',base:''});
+  function load(id){
+    try{return JSON.parse(localStorage.getItem(prefix+id))||empty()}catch{return empty()}
+  }
+  for(const id of ids)notes.set(id,load(id));
+  const unsaved=new Set();
+  function store(id){
+    try{
+      localStorage.setItem(prefix+id,JSON.stringify(notes.get(id)));
+      unsaved.delete(id);
+    }catch{unsaved.add(id)}
+  }
+  function label(id){
+    const [,m,n,title]=id.match(/module-(\d+).*?-lesson-(\d+)-(.+)\.html$/);
+    return m+'.'+n+' · '+title.replaceAll('-',' ').replace(/\b\w/g,x=>x.toUpperCase());
+  }
+  function node(tag,text){
+    const item=document.createElement(tag);
+    item.textContent=text;
+    return item;
+  }
+  function status(msg){
+    if(!notice)return;
+    notice.textContent=unsaved.size?'Browser storage full or unavailable. Copy your text before leaving.':
+      !active()?'Saved locally · Enable note sync in My Study to share across devices.':
+      conflicts.size?'Two versions need review. Both copies are available below.':
+      msg||'Lesson notes waiting to sync…';
+  }
+  function render(){
+    if(!list)return;
+    list.replaceChildren();
+    const q=filter.value.trim().toLowerCase();
+    for(const id of ids){
+      const {text}=notes.get(id);
+      if(!text.trim()||!(label(id)+' '+text).toLowerCase().includes(q))continue;
+      const card=node('section',''),link=node('a',label(id)+' ↗');
+      link.href=id+'#lesson-notes';
+      card.append(link,node('p',text));
+      list.append(card);
+    }
+    if(!list.childElementCount)list.append(node('p',q?'No matching notes.':'Write a note in any lesson and it will appear here.'));
+  }
+  function reviewCopies(){
+    if(!review)return;
+    const drafts=new Map([...review.querySelectorAll('textarea')].map(t=>[t.dataset.id,t.value]));
+    review.replaceChildren();
+    for(const [id,remote] of conflicts){
+      const box=node('div','');
+      const local=notes.get(id).text;
+      const merged=node('textarea','');
+      merged.dataset.id=id;
+      merged.value=drafts.get(id)??local;
+      merged.setAttribute('aria-label','Combined note for '+label(id));
+      const accept=node('button','Save edited version');
+      const use=node('button','Use Drive copy');
+      function choose(text){
+        if(notes.get(id).text!==local)return reviewCopies();
+        if(!confirm('Keep this version on both devices?'))return;
+        notes.get(id).text=text;
+        choices.set(id,{remote,text});
+        store(id);
+        if(editor&&current===id)editor.value=text;
+        conflicts.delete(id);
+        reviewCopies();render();status();schedule();
+      }
+      accept.onclick=()=>choose(merged.value);
+      use.onclick=()=>choose(remote);
+      box.append(node('h3',label(id)),node('strong','Drive copy'),node('p',remote||'(cleared)'),
+        node('p','Your local copy is below. Add anything you want to keep from Drive before saving.'),merged,accept,use);
+      review.append(box);
+    }
+  }
+  if(current||dashboard){
+    const box=node('section','');
+    box.id='lesson-notes';
+    box.className='check';
+    const css=node('style','#lesson-notes p{white-space:pre-wrap;overflow-wrap:anywhere}#lesson-notes textarea{min-height:10rem;line-height:1.55;resize:vertical}#lesson-notes section{border-top:1px solid #444;margin-top:20px}#lesson-notes button{margin:8px 8px 0 0}#lesson-notes{scroll-margin-top:16px}');
+    document.head.append(css);
+    box.append(node('small',current?'MY STUDY · '+label(current).split(' · ')[0]:'MY STUDY'),node('h2','Lesson notes'));
+    notice=node('p','');notice.setAttribute('role','status');
+    review=node('div','');
+    if(current){
+      const jump=node('a','Notes ↓');jump.href='#lesson-notes';
+      document.querySelector('article nav').prepend(jump);
+      editor=node('textarea','');
+      editor.setAttribute('aria-label','Notes for this lesson');
+      editor.placeholder='What clicked? What do you want to try or revisit?';
+      editor.value=notes.get(current).text;
+      editor.oninput=()=>{
+        notes.get(current).text=editor.value;
+        store(current);status();
+        if(conflicts.has(current)){
+          const draft=review.querySelector('textarea');
+          if(draft)draft.value=editor.value;
+          reviewCopies();
+        }
+        if(active())schedule();
+      };
+      const all=node('a','Review all lesson notes →');all.href='study.html#lesson-notes';
+      box.append(editor,notice,all,review);
+      document.getElementById('quick-check').before(box);
+    }else{
+      filter=node('input','');filter.type='search';filter.placeholder='Search notes or lesson titles';
+      filter.setAttribute('aria-label',filter.placeholder);
+      filter.oninput=render;
+      list=node('div','');
+      box.append(node('p','Select a title to edit the note in its lesson.'),filter,notice,review,list);
+      dashboard.after(box);
+      render();
+    }
+    status();
+    if(location.hash==='#lesson-notes')box.scrollIntoView();
+  }
+  window.addEventListener('storage',e=>{
+    if(e.key==='ks-ml-journal-enabled'){status();return}
+    if(!e.key?.startsWith(prefix))return;
+    const id=e.key.slice(prefix.length);
+    if(!notes.has(id))return;
+    const updated=load(id);
+    if(editor&&current===id){
+      if(document.activeElement===editor&&editor.value!==updated.text)return;
+      editor.value=updated.text;
+    }
+    notes.set(id,updated);render();
+  });
+  async function pull(){
+    if(!active())return;
+    if(!dashboard&&!current&&!ids.some(id=>notes.get(id).text!==notes.get(id).base))return;
+    const file=makeDrive(token,'kennethsam-ai-ml-lesson-notes-v1.json');
+    const data=await file.read();
+    if(!active())return;
+    if(data&&(data.schema!==1||!data.entries||typeof data.entries!=='object'||Array.isArray(data.entries)))
+      throw Error('Unknown lesson notes format.');
+    if(!data&&ids.some(id=>notes.get(id).base))throw Error('Lesson notes file missing. Local copies kept.');
+    const entries={...data?.entries}, plan=[];
+    for(const id of ids){
+      const remote=entries[id]??'';
+      if(typeof remote!=='string')throw Error('Invalid lesson note.');
+      const {text,base}=notes.get(id);
+      const choice=choices.get(id);
+      if(remote!==base&&text!==base&&remote!==text&&!(choice?.remote===remote&&choice.text===text)){
+        conflicts.set(id,remote);continue;
+      }
+      conflicts.delete(id);
+      const next=choice?.remote===remote&&choice.text===text?text:text===base?remote:text;
+      if(next!==remote)entries[id]=next;
+      if(next!==base||next!==text||choice)plan.push({id,text,next});
+    }
+    if(JSON.stringify(entries)!==JSON.stringify(data?.entries||{}))await file.write({schema:1,entries});
+    if(!active())return;
+    for(const {id,text,next} of plan){
+      const item=notes.get(id);
+      item.base=next;
+      if(item.text===text){
+        item.text=next;
+        if(current===id&&editor.value!==next)editor.value=next;
+      }else schedule();
+      choices.delete(id);store(id);
+    }
+    render();reviewCopies();
+    status(ids.some(id=>notes.get(id).text!==notes.get(id).base)?'Lesson notes pending…':'Lesson notes saved to Drive');
+  }
+  return {attach(fn,request){active=fn;schedule=request;status()},authorize(t){token=t},pull,status,
+    pause(){status('Lesson note sync paused. Your edits remain on this device.')}};
 }
