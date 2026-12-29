@@ -27,4 +27,4 @@ if(f.id==='boss-form'){const i=Number(f.dataset.id),qs=bossQuestions(i);let corr
 if(f.id==='camp-form'){const q=LESSONS[Number(f.dataset.id)-1],ok=fd.get('answer')===q.answer;if(ok){recoverMana();state.camp++;save();render();toast(`Camp drill passed. Mana: ${state.mana} / ${maxMana()}. A new drill is ready.`);}else $('#camp-feedback').innerHTML=`<div class="feedback bad">${esc(q.explanation)} Try again; no resources lost.</div>`;}
 const hud=$('.rpg-status');if(hud)hud.outerHTML=rpgStatus();
 });
-render();
+if(!document.getElementById?.('cloud'))render();
