@@ -8,7 +8,7 @@
 .badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.badges span{background:#fff9ed;border-radius:12px;padding:9px;font-size:14px}.badges .won,.right{background:#d6efbc}.quiz button{display:block;width:100%;text-align:left;margin:7px 0;white-space:normal}.quiz button:disabled{opacity:1;cursor:default}.quiz .wrong{background:#ffe4ce}.feedback{font-size:16px;margin-bottom:8px}.quiz h3{margin:0 0 10px}.question{border-top:1px solid #d9ceb1;padding:8px 0}.quiz{margin-bottom:16px}#awards b{font-size:19px}
 #awardNote{margin:14px 0 0}#diploma{margin-top:12px}#awardForm{margin-top:15px}#student{display:block;width:100%;max-width:520px;padding:12px;font:inherit;border:1px solid #668477;border-radius:10px;margin:8px 0}#preview{display:block;width:100%;max-width:700px;height:auto;margin:18px auto}#awardStatus{font-size:15px;overflow-wrap:anywhere}
 dialog{border:1px solid #bdcdbf;border-radius:20px;color:inherit;max-width:min(92vw,410px);padding:24px}dialog::backdrop{background:#102d29a6}dialog input{display:block;width:100%;padding:10px;font:inherit;margin:5px 0 16px;border:1px solid #749288;border-radius:8px}#loginError{color:#993a19}@media print{dialog{display:none!important}}</style>
-<header><strong>✳ Everyday AI</strong><a href="advanced.html">Advanced course →</a><div class=row><button id=teach>Teacher mode</button><button onclick="window.print()">Print course</button></div></header><dialog id=access aria-labelledby=gateTitle><form id=signIn><h2 id=gateTitle>Teacher sign-in</h2><p>Learning on your own? Choose Cancel to continue your lesson.</p><label>Username<input id=loginName required autocomplete=username autocapitalize=none spellcheck=false></label><label>Password<input id=loginPass required type=password autocomplete=current-password></label><p role=alert id=loginError></p><div class=row><button type=button id=cancelGate>Cancel</button><button class=primary id=enterGate type=submit>Sign in</button></div></form></dialog>
+<header><strong>✳ Everyday AI</strong><a href="advanced.html">Advanced course →</a><div class=row><button hidden class=primary id=guide>Download teacher’s guide (PDF)</button><button id=teach>Teacher mode</button><button onclick="window.print()">Print course</button></div></header><dialog id=access aria-labelledby=gateTitle><form id=signIn><h2 id=gateTitle>Teacher sign-in</h2><p>Learning on your own? Choose Cancel to continue your lesson.</p><label>Username<input id=loginName required autocomplete=username autocapitalize=none spellcheck=false></label><label>Password<input id=loginPass required type=password autocomplete=current-password></label><p role=alert id=loginError></p><div class=row><button type=button id=cancelGate>Cancel</button><button class=primary id=enterGate type=submit>Sign in</button></div></form></dialog>
 <main><div class=hero><div><small>Beginner course · 4 weeks</small><h1>AI for everyday life</h1><p>One useful task a day. Learn to ask, check and improve an AI answer in 25 minutes.</p><button class=primary id=resume></button></div><div class=dial><div id=score></div></div></div>
 <details style="margin-top:18px" id=intro><summary>Before your first lesson</summary><p>You’ll need a sheet of paper and a pen. You can do this on a phone or computer. If you’re learning with someone, you can take turns on one screen.</p><ol><li>Open <a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a>. It opens on a new page. ChatGPT is a computer program you can talk to by typing. It uses artificial intelligence, or AI, to write a reply.</li><li>Find the box where you can type a message. Try typing “What can I make with one sheet of paper?” Tap or click the arrow to send it.</li><li>Read the answer. In the same box, type “Can you give me an easier idea?” Send it the same way. You can always ask again if something is unclear.</li><li>Come back to this page and choose <b>Start day 1</b>. In each lesson, type the example into ChatGPT. Or choose <b>Copy message</b>, then press and hold in the ChatGPT message box and choose <b>Paste</b>. On a computer, right-click in the box and choose <b>Paste</b>.</li></ol><p>Your answer may look different from ours. Check that it makes sense. AI can make mistakes even when it sounds sure. Use words like “a friend” and practise with made-up numbers. Leave out passwords, bank details and other people’s private information.</p><p>After each lesson, try two questions. Each correct answer earns a star. You can try again as often as you like. Collect ten stars in a week’s lessons to earn a badge. Once you have both stars for a lesson, choose <b>Mark complete</b>. Try one lesson each weekday. Weekends are yours to catch up or practise.</p><p>Teaching someone? Sign in through <b>Teacher mode</b> to see and print teaching notes.</p></details>
 <div id=awards></div><p id=awardNote role=status></p><div id=diploma hidden><button class=primary id=openAward>Make my certificate</button>
@@ -203,9 +203,89 @@ $('#paper').innerHTML='<section><h1>Everyday AI</h1><h2>Teacher guide</h2>'+$('#
 $('#paper').innerHTML='<section><h1>Everyday AI</h1><h2>Student workbook</h2>'+$('#intro').innerHTML+'</section>'+ids.map(i=>'<section>'+body(i,false).replace('id=copy','')+'</section>').join('')
 }
 }
+const levelName='Beginner'
+function guidePDF(){
+if(!teacher)throw Error()
+const widths=[[278, 278, 355, 556, 556, 889, 667, 191, 333, 333, 389, 584, 278, 333, 278, 278, 556, 556, 556, 556, 556, 556, 556, 556, 556, 556, 278, 278, 584, 584, 584, 556, 1015, 667, 667, 722, 722, 667, 611, 778, 722, 278, 500, 667, 556, 833, 722, 778, 667, 778, 722, 667, 611, 722, 667, 944, 667, 667, 611, 278, 278, 278, 469, 556, 333, 556, 556, 500, 556, 556, 278, 556, 556, 222, 222, 500, 222, 833, 556, 556, 556, 556, 333, 500, 278, 556, 500, 722, 500, 500, 500, 334, 260, 334, 584, 761, 556, 761, 222, 556, 333, 1000, 556, 556, 333, 1000, 667, 333, 1000, 761, 611, 761, 761, 222, 222, 333, 333, 350, 556, 1000, 333, 1000, 500, 333, 944, 761, 500, 667, 278, 333, 556, 556, 556, 556, 260, 556, 333, 737, 370, 556, 584, 333, 737, 333, 400, 584, 333, 333, 333, 556, 537, 278, 333, 333, 365, 556, 834, 834, 834, 611, 667, 667, 667, 667, 667, 667, 1000, 722, 667, 667, 667, 667, 278, 278, 278, 278, 722, 722, 778, 778, 778, 778, 778, 584, 778, 722, 722, 722, 722, 667, 667, 611, 556, 556, 556, 556, 556, 556, 889, 500, 556, 556, 556, 556, 278, 278, 278, 278, 556, 556, 556, 556, 556, 556, 556, 584, 611, 556, 556, 556, 556, 500, 556, 500], [278, 333, 474, 556, 556, 889, 722, 238, 333, 333, 389, 584, 278, 333, 278, 278, 556, 556, 556, 556, 556, 556, 556, 556, 556, 556, 333, 333, 584, 584, 584, 611, 975, 722, 722, 722, 722, 667, 611, 778, 722, 278, 556, 722, 611, 833, 722, 778, 667, 778, 722, 667, 611, 722, 667, 944, 667, 667, 611, 333, 278, 333, 584, 556, 333, 556, 611, 556, 611, 556, 333, 611, 611, 278, 278, 556, 278, 889, 611, 611, 611, 611, 389, 556, 333, 611, 556, 778, 556, 556, 500, 389, 280, 389, 584, 761, 556, 761, 278, 556, 500, 1000, 556, 556, 333, 1000, 667, 333, 1000, 761, 611, 761, 761, 278, 278, 500, 500, 350, 556, 1000, 333, 1000, 556, 333, 944, 761, 500, 667, 278, 333, 556, 556, 556, 556, 280, 556, 333, 737, 370, 556, 584, 333, 737, 333, 400, 584, 333, 333, 333, 611, 556, 278, 333, 333, 365, 556, 834, 834, 834, 611, 722, 722, 722, 722, 722, 722, 1000, 722, 667, 667, 667, 667, 278, 278, 278, 278, 722, 722, 778, 778, 778, 778, 778, 584, 778, 722, 722, 722, 722, 667, 667, 611, 556, 556, 556, 556, 556, 556, 889, 556, 556, 556, 556, 556, 278, 278, 278, 278, 611, 611, 611, 611, 611, 611, 611, 584, 611, 611, 611, 611, 611, 556, 611, 556]], green='0.07 0.28 0.23',gold='0.54 0.30 0.04',ink='0.12 0.18 0.18'
+const enc=s=>Array.from(s.replaceAll('−','-'),c=>({'‘':145,'’':146,'“':147,'”':148,'•':149,'–':150,'—':151,'…':133}[c]||c.charCodeAt(0)))
+let pages=[],ops,y,z
+function line(t,x,top,size=11,b=0,col=ink){
+ops+=col+' rg BT /F'+b+' '+size+' Tf '+x+' '+(842-top)+' Td <'+enc(t).map(n=>n.toString(16).padStart(2,'0')).join('')+'> Tj ET\n'
+}
+function para(t,b=0,col=ink,x=44,size=z){
+let s=''
+for(let w of t.split(/\s+/)){
+let next=s?s+' '+w:w
+if(enc(next).reduce((a,n)=>a+widths[b][n-32],0)*size>1000*(545-x)){line(s,x,y,size,b,col);y+=size*1.3;s=w}else s=next
+}
+line(s,x,y,size,b,col);y+=size*1.3
+}
+function start(i){
+ops='1 1 1 rg 0 0 595 842 re f ' + green+' rg 0 833 595 9 re f\n0.75 0.83 0.78 rg 44 46 507 1 re f\n'
+line('EVERYDAY AI    /    '+levelName.toUpperCase(),44,40,10,1,green)
+line('TEACHER’S GUIDE',451,40,10,1,green)
+line('Teaching notes and answer keys    /    '+levelName,44,818,9,0,green)
+line((i+1)+'  /  21',513,818,9,1,green)
+}
+start(0);z=11
+line('Teaching the '+levelName+' course',44,92,25,1,green)
+line('20 lessons     /     4 weeks     /     40 quiz answers',44,119,12,1,gold)
+y=151
+para(levelName==='Advanced'?'Run a fictional print shop. Keep each project for the final launch. Use sample data and sketches when tools are unavailable. Keep passwords and customer records private.':'Open an AI chat alongside the lesson. Show how to send a message and ask a follow-up. Use made-up details. Bring paper and a pen for the first exercise.')
+y+=9
+para('Allow five minutes to demonstrate, fifteen for practice and five for the learner to explain their work. Allow extra time for projects. Ask both questions before sharing the answers. Learners can retry freely. Each correct answer earns a star. All 40 stars unlock a certificate.')
+y=302
+weeks.forEach((w,k)=>{
+line('WEEK '+(k+1)+'   /   '+w,44,y,12,1,green);y+=21
+for(let i=k*5;i<k*5+5;i++){line('Day '+(i+1),44,y,10,1,gold);line(lessons[i][0],104,y);line(String(i+2),527,y,10,1);y+=18}
+y+=12})
+pages.push(ops)
+function label(t){y+=7;line(t,44,y,9.5,1,green);y+=z+4}
+lessons.forEach(([title,goal,msg,sample,a,b,c,check],i)=>{
+for(z=13.5;z>=8;z-=0.25){
+start(i+1)
+line('WEEK '+(1+Math.floor(i/5))+'    /    DAY '+(i+1)+'    /    '+weeks[Math.floor(i/5)],44,68,10,1,gold)
+y=97;para(title,1,green,44,21);para(goal)
+label('TEACHER NOTES   /   5 MIN');para(teacherNotes[i])
+label('MESSAGE TO TRY');para(msg)
+y+=4;para('Example: '+sample,0,gold)
+label('PRACTICE   /   15 MIN')
+;[a,b,c].forEach((v,j)=>para((j+1)+'.  '+v))
+label('CHECK UNDERSTANDING   /   5 MIN');para(check)
+y+=5;ops+='0.75 0.83 0.78 rg 44 '+(842-y)+' 507 1 re f\n';y+=9
+label('QUIZ AND ANSWER KEY')
+for(let n of [i*2,i*2+1]){
+let [q,a1,a2,h]=questions[n]
+para((n%2+1)+'.  '+q,1)
+para('A.  '+a1,0,ink,58);para('B.  '+a2,0,ink,58)
+para('Answer '+('AB'[answers[n]])+'   /   '+h,1,green,58);y+=5
+}
+if(y<798){pages.push(ops);break}
+}
+})
+if(pages.length!==21)throw Error()
+let objs=['<< /Type /Catalog /Pages 2 0 R >>','<< /Type /Pages /Count 21 /Kids ['+pages.map((_,i)=>(5+i*2)+' 0 R').join(' ')+'] >>',...['Helvetica','Helvetica-Bold'].map(f=>'<< /Type /Font /Subtype /Type1 /BaseFont /'+f+' /Encoding /WinAnsiEncoding >>')]
+pages.forEach((s,i)=>objs.push('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F0 3 0 R /F1 4 0 R >> >> /Contents '+(6+i*2)+' 0 R >>','<< /Length '+s.length+' >>\nstream\n'+s+'endstream'))
+let out='%PDF-1.4\n',refs='0000000000 65535 f \n'
+objs.forEach((o,i)=>{refs+=String(out.length).padStart(10,'0')+' 00000 n \n';out+=(i+1)+' 0 obj\n'+o+'\nendobj\n'})
+let offset=out.length
+return out+'xref\n0 '+(objs.length+1)+'\n'+refs+'trailer\n<< /Root 1 0 R /Size '+(objs.length+1)+' >>\nstartxref\n'+offset+'\n%%EOF\n'
+}
+$('#guide').onclick=()=>{
+if(!teacher)return
+try{
+const a=document.createElement('a')
+a.href=URL.createObjectURL(new Blob([guidePDF()],{type:'application/pdf'}))
+a.download='Everyday-AI-'+levelName+'-Teachers-Guide.pdf'
+document.body.appendChild(a);a.click();a.remove()
+setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+}catch{alert('Could not create the guide. Choose Print course and save as PDF.')}
+}
+
 function setMode(notes){
 teacherNotes=notes
 teacher=notes.length===20
+$('#guide').hidden=!teacher
 toggle.textContent=teacher?'Sign out of teacher mode':'Teacher mode'
 toggle.setAttribute('aria-pressed',teacher)
 showGuide()
