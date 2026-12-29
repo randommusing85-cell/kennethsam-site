@@ -1,0 +1,57 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Everyday AI · Free practical courses</title><meta name=description content="Learn AI through everyday projects. Eight free courses, short quizzes and personalised certificates.">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#143e36;background:#faf9f2;font:17px/1.55 system-ui,sans-serif}main,header,footer{max-width:1160px;margin:auto;padding:20px 30px}header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{border-bottom:1px solid #d6ded4}header strong{font-size:23px;letter-spacing:-1px}button,a{color:inherit;font:inherit;cursor:pointer}button,.cta{display:inline-block;background:white;border:1px solid #bccfc1;border-radius:12px;padding:10px 16px;font-size:15px;font-weight:650;text-decoration:none}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #a45118;outline-offset:4px}.cta{background:#f8e497;color:#183e36;border:0}.hero{background:#123f36;color:#f9f8ee;display:grid;grid-template-columns:1.6fr 1fr;padding:42px;border-radius:28px;gap:35px;align-items:center}h1,h2,h3{font-family:Georgia,serif;font-weight:400;line-height:1.08;letter-spacing:-.035em;margin:12px 0}h1{font-size:clamp(42px,5vw,67px)}h2{font-size:36px}h3{font-size:30px}.hero p{max-width:500px;color:#e1ede2;margin:15px 0 24px}small{font-size:12px;letter-spacing:.1em;font-weight:bold;text-transform:uppercase}.stats{background:#215349;border:1px solid #467568;border-radius:22px;padding:24px}.stats strong{color:#ffedab;font:32px Georgia;display:block;margin:9px 0}.stats p{margin:8px 0;font-size:15px}progress{display:block;width:100%;height:10px;border:0;border-radius:9px;overflow:hidden;background:#e7ede5;accent-color:#267456}progress::-webkit-progress-bar{background:#e7ede5}progress::-webkit-progress-value{background:#267456;border-radius:9px}.stats progress::-webkit-progress-bar{background:#467568}.stats progress::-webkit-progress-value{background:#ffdf7b}.heading{margin-top:32px}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.card{display:flex;flex-direction:column;background:#fff;border:1px solid #d7e1d7;border-radius:22px;text-decoration:none;padding:23px}.card:hover{border-color:#29644d}.card p{margin:0 0 22px;flex:1;color:#3f5952}.stamp{font:bold 26px Georgia;display:grid;place-items:center;border-radius:16px;width:55px;height:55px}.card .row:last-child{margin-top:12px;font-size:15px}details{border-bottom:1px solid #d6ded4;padding:18px 0}summary{cursor:pointer;font-weight:bold}footer{font-size:15px;padding-bottom:60px}#notice:empty{display:none}#notice{overflow-wrap:anywhere;margin:0 0 12px}#big[aria-pressed=true]{background:#e2efcc}body.large,body.large button,body.large .cta,body.large p,body.large .card .row:last-child{font-size:21px}body.large small{font-size:16px}
+@media(max-width:720px){header,main,footer{padding:14px}.hero,.cards{grid-template-columns:1fr}.hero{padding:24px;gap:20px}.stats,.card{padding:18px}header button{padding:9px}.heading{margin:20px 0 12px}h2{font-size:31px}.row{gap:8px}}
+</style>
+<header><strong>✳ Everyday AI</strong><div class=row><button id=big aria-pressed=false>Larger menu text</button><button id=share>Copy link to share</button></div></header>
+<main><p role=status id=notice></p>
+<section class=hero><div><small>Free lessons · No course sign-up</small><h1>What would you like to do with AI?</h1><p>Start with your first message or try a project. Each lesson gives you an example, a task to try and two questions to check what you’ve learnt.</p><a class=cta href="./" id=begin>Start with the basics →</a></div><div class=stats><small>Your progress on this device</small><strong id=rank>New learner</strong><p id=total></p><progress id=meter max=320 value=0 aria-label="Total stars"></progress><p id=next></p></div></section>
+<div class="row heading"><h2>Choose a course</h2><span>20 lessons each · About 25 min a day</span></div>
+<div class=cards id=cards></div>
+<noscript>Please enable JavaScript to open the interactive lessons.</noscript>
+<h2 style="margin-top:38px">Good to know</h2>
+<details><summary>How do I get started?</summary><p>Open Beginner and follow the first example. Keep your AI chat in another tab or practise with a teacher. You can type each example or use Copy message. Take one lesson at a time. No previous experience is needed.</p><p>Use made-up examples. Keep passwords and personal records out of your chat. Other AI services may require an account. You can practise with a partner or on paper instead.</p></details>
+<details><summary>How do stars and certificates work?</summary><p>Each correct answer earns one star. Get both stars, then choose Mark complete. Each group of five lessons earns a badge when all ten questions are correct. At 40 stars in a course you can make a personalised certificate for completing the quizzes.</p><p>Every 40 stars across courses earns a new rank. At 320 stars, complete the final project in AI Mastery and tick the project box to earn AI Master.</p></details>
+<details><summary>Where is my progress saved?</summary><p>It stays in this browser. Use separate browser profiles if several people share a device. Before changing devices or clearing saved website data, open each course and choose Save or move my progress. Load each copy in its matching course. The final project tick is local to this browser.</p></details>
+<details><summary>How can I teach a group?</summary><p>Share this page with learners. Choose a course and demonstrate the first example. Then let everyone try the exercise themselves. Teachers with sign-in details can use Teacher mode inside each course to download the full guide and answer key.</p></details>
+</main><footer>Everyday AI · Eight courses · 160 practical lessons</footer>
+<script>
+const menu=[
+["index","Beginner","Start with your first chat. Practise asking, checking and improving an answer.","First steps","✳","#deefc7"],
+["advanced","Advanced","Run a pretend print shop. Try pricing, social media, websites and AI tools.","Small business","▧","#cfe9e6"],
+["living","Everyday Living","Organise a room, compare prices, plan an outing and make a week that works.","Home and hobbies","⌂","#ffe1ba"],
+["business","Business and Income","Help a café improve its menu. Price a service, handle objections and pitch your work.","Freelance project","↗","#dfeec7"],
+["creative","Creative Production","Tell the story of a paper boat. Create a storyboard, direct a scene and make a poster.","Story and film","✦","#efdcf7"],
+["tech","Software and Technology","Design a reading tracker, test its calculations and show a working demo or paper model.","Build an app","{ }","#cee4fa"],
+["team","Managing Your AI Workforce","Plan a book swap. Give AI helpers jobs, check their work and decide when to stop.","Team practice","◎","#f8dbcf"],
+["mastery","AI Mastery","Build a welcome pack, test it with readers and teach someone how to adapt your method.","Final project","★","#f8e7ab"]]
+const el=id=>document.getElementById(id)
+function read(k){try{return localStorage.getItem(k)}catch{return null}}
+function render(){
+let total=0,badges=0,resume=null
+el('cards').innerHTML=menu.map(([id,title,about,tag,icon,color],i)=>{
+let key=id==='index'?'everyday-ai-v1':'everyday-ai-'+id+'-v1',record={}
+try{record=JSON.parse(read(key))||{}}catch{}
+function get(k,n){return new Set((record.course===key&&Array.isArray(record[k])?record[k]:[]).filter(x=>Number.isInteger(x)&&x>=0&&x<n))}
+let stars=get('stars',40),days=get('days',20),link=id==='index'?'./':id+'.html'
+for(let k=0;k<4;k++)if([...stars].filter(j=>Math.floor(j/10)===k).length===10)badges++
+total+=stars.size
+if(!resume&&(days.size||stars.size)&&days.size<20)resume=[link,title]
+return '<a class=card href="'+link+'"><div class=row><small>0'+(i+1)+' · '+tag+'</small><span aria-hidden=true class=stamp style="background:'+color+'">'+icon+'</span></div><h3>'+title+'</h3><p>'+about+'</p><progress aria-label="Stars" max=40 value="'+stars.size+'"></progress><div class=row><span>★ '+stars.size+'/40 · '+days.size+'/20 done</span><b>'+(stars.size===40?'Certificate ready':days.size||stars.size?'Continue':'Start')+' →</b></div></a>'
+}).join('')
+let final=total===320&&read('everyday-ai-project')==='done',level=final?8:Math.min(7,Math.floor(total/40)),names=['New learner','AI Explorer','AI Practitioner','AI Builder','AI Professional','AI Creator','AI Developer','AI Team Leader','AI Master']
+el('rank').textContent=names[level]
+el('meter').value=total
+el('total').textContent='★ '+total+' / 320 stars · '+badges+' badges'
+el('next').textContent=total===320?(final?'Final project complete. Well done!':'Finish your AI Mastery project for the last rank.'):(40-total%40)+' more stars to '+names[level+1]+(level===7?' plus the final project.':'.')
+el('begin').href=resume?resume[0]:total===320?'mastery.html':total?'#cards':'./'
+el('begin').textContent=resume?'Continue '+resume[1]+' →':total===320?'Open AI Mastery →':total?'Choose a course →':'Start with the basics →'
+}
+function scale(b){document.body.classList.toggle('large',b);el('big').setAttribute('aria-pressed',String(b))}
+scale(read('ea-large')==='1')
+el('big').onclick=()=>{let b=!document.body.classList.contains('large');scale(b);try{localStorage.setItem('ea-large',b?'1':'0')}catch{}}
+el('share').onclick=async()=>{let url=new URL('start.html',location.href).href;try{await navigator.clipboard.writeText(url);el('notice').textContent='Link copied. Paste it into a message to share the courses.'}catch{el('notice').textContent='Copy this link to share the courses: '+url}}
+window.addEventListener('pageshow',render)
+window.addEventListener('storage',render)
+render()
+</script></html>
