@@ -8,9 +8,12 @@ Personal site. Plain HTML and CSS — no build step, no dependencies, no framewo
 index.html      Home
 work.html       Projects, filterable by discipline
 now.html        What I'm currently building
+learn.html      Free courses: Everyday AI and Cybersecurity Academy
 about.html      Bio and skills
 resume.html     Experience and education
 contact.html    Contact details and form
+everyday-ai/    Everyday AI, eight courses (start.html is the way in)
+cybersecurity/  Cybersecurity Academy
 styles.css      Shared stylesheet
 assets/         Portrait, avatar, favicon
 og-image.jpg    1200x630 social preview

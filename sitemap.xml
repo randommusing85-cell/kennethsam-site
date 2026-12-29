@@ -2,13 +2,13 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://kennethsam.com/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>yearly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://kennethsam.com/work.html</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -36,6 +36,13 @@
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
+  <url>
+    <loc>https://kennethsam.com/learn.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url><loc>https://kennethsam.com/everyday-ai/start.html</loc></url>
   <url><loc>https://kennethsam.com/cybersecurity/</loc></url>
   <url><loc>https://kennethsam.com/ai-ml/</loc></url>
   <url><loc>https://kennethsam.com/ai-ml/lessons-module-01-foundations-lesson-01-what-is-machine-learning.html</loc></url>
