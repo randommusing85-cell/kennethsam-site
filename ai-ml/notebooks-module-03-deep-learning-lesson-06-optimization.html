@@ -1,0 +1,117 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>lesson-06-optimization · Kenneth Sam</title><meta name="description" content="lesson-06-optimization — practical AI and machine learning lessons, Python labs and exercises.">
+<link rel="canonical" href="https://kennethsam.com/ai-ml/notebooks-module-03-deep-learning-lesson-06-optimization.html"><link rel="stylesheet" href="course.css"><script defer src="course.js"></script>
+<header><a href="https://kennethsam.com/"><b>KS</b> Kenneth Sam</a><a href="index.html">AI/ML Academy</a><a href="study.html" id="total">My study</a></header>
+<main><article><h1>lesson-06-optimization</h1><nav><a download href="notebooks-module-03-deep-learning-lesson-06-optimization.ipynb">Download notebook ↓</a><a href="review.html">Run locally</a></nav><h2>Lesson 6 — Learning Rates, Batches, Epochs, and Optimizers</h2>
+<p>Distinguish batch/epoch/update counts, compare learning rates, and explain SGD, momentum, and Adam.</p>
+<p>Run from a fresh Python kernel, top to bottom. All data is local and synthetic, and all PyTorch computation uses CPU. The module index has setup instructions. Helpers are included here for independent execution.</p>
+<h2>Predict first</h2>
+<p>Write what you expect to observe and why.</p><pre>import numpy as np
+import matplotlib.pyplot as plt
+np.set_printoptions(precision=4, suppress=True)
+def binary_data(n=800, seed=42):
+    rng = np.random.default_rng(seed)
+    X = rng.uniform(-2, 2, size=(n, 2))
+    y = (X[:, 0] * X[:, 1] &gt; 0).astype(float).reshape(-1, 1)
+    flip = rng.random(n) &lt; .04
+    y[flip] = 1 - y[flip]
+    order = rng.permutation(n)
+    a, b = int(.6*n), int(.8*n)
+    train, valid, test = order[:a], order[a:b], order[b:]
+    mean, scale = X[train].mean(0), X[train].std(0)
+    scale = np.where(scale == 0, 1, scale)
+    X = (X-mean)/scale  # only training rows define normalization
+    return (X[train], y[train], X[valid], y[valid], X[test], y[test], mean, scale)
+
+def sigmoid(z):
+    out = np.empty_like(z, dtype=float)
+    pos = z &gt;= 0
+    out[pos] = 1/(1+np.exp(-z[pos]))
+    ez = np.exp(z[~pos])
+    out[~pos] = ez/(1+ez)
+    return out
+
+def bce_logits(z, y):
+    assert z.shape == y.shape, (z.shape, y.shape)
+    return float(np.mean(np.logaddexp(0, z)-y*z))
+def init_params(width=8, seed=7, weight_scale=1.0):
+    rng = np.random.default_rng(seed)
+    return {&quot;W1&quot;: rng.normal(size=(2,width))*np.sqrt(1/2)*weight_scale,
+            &quot;b1&quot;: np.zeros((1,width)),
+            &quot;W2&quot;: rng.normal(size=(width,1))*np.sqrt(1/width)*weight_scale,
+            &quot;b2&quot;: np.zeros((1,1))}
+
+def forward(X, p):
+    h = np.tanh(X @ p[&quot;W1&quot;] + p[&quot;b1&quot;])
+    z = h @ p[&quot;W2&quot;] + p[&quot;b2&quot;]
+    return z, h
+
+def loss_grad(X, y, p):
+    z, h = forward(X,p)
+    dz = (sigmoid(z)-y)/len(X)
+    dh = (dz @ p[&quot;W2&quot;].T)*(1-h*h)
+    grads = {&quot;W1&quot;: X.T @ dh, &quot;b1&quot;: dh.sum(0,keepdims=True),
+             &quot;W2&quot;: h.T @ dz, &quot;b2&quot;: dz.sum(0,keepdims=True)}
+    return bce_logits(z,y), grads
+
+def copy_params(p):
+    return {k:v.copy() for k,v in p.items()}
+
+def train_numpy(X, y, Xv, yv, initial, lr=.3, epochs=600, batch_size=None, seed=11):
+    p = copy_params(initial)
+    rng = np.random.default_rng(seed)
+    batch_size = len(X) if batch_size is None else batch_size
+    best, best_loss, best_epoch = copy_params(p), float(&quot;inf&quot;), 0
+    history = []
+    for epoch in range(1,epochs+1):
+        order = np.arange(len(X)) if batch_size &gt;= len(X) else rng.permutation(len(X))
+        for start in range(0,len(X),batch_size):
+            ix = order[start:start+batch_size]
+            _, grads = loss_grad(X[ix],y[ix],p)
+            for k in p:
+                p[k] -= lr*grads[k]
+        train_loss = bce_logits(forward(X,p)[0],y)
+        valid_loss = bce_logits(forward(Xv,p)[0],yv)
+        if not (np.isfinite(train_loss) and np.isfinite(valid_loss)):
+            raise FloatingPointError(&quot;Nonfinite loss; inspect learning rate and data&quot;)
+        history.append((train_loss,valid_loss))
+        if valid_loss &lt; best_loss:
+            best, best_loss, best_epoch = copy_params(p), valid_loss, epoch
+    return best, np.array(history), best_epoch
+
+def binary_metrics(z,y):
+    pred = z&gt;=0  # sigmoid(z)&gt;=0.5
+    actual = y==1
+    tp=int((pred&amp;actual).sum()); fp=int((pred&amp;~actual).sum())
+    fn=int((~pred&amp;actual).sum()); tn=int((~pred&amp;~actual).sum())
+    return {&quot;loss&quot;:round(bce_logits(z,y),4),&quot;accuracy&quot;:round(float((pred==actual).mean()),4),
+            &quot;precision&quot;:round(tp/max(1,tp+fp),4),&quot;recall&quot;:round(tp/max(1,tp+fn),4),
+            &quot;confusion_TN_FP_FN_TP&quot;:[tn,fp,fn,tp]}
+
+def plot_history(history, title=&quot;Loss by epoch&quot;):
+    fig,ax=plt.subplots(figsize=(6,3))
+    ax.plot(np.arange(1,len(history)+1),history[:,0],label=&quot;train&quot;)
+    ax.plot(np.arange(1,len(history)+1),history[:,1],label=&quot;validation&quot;)
+    ax.set(xlabel=&quot;Epoch&quot;,ylabel=&quot;Mean binary cross entropy&quot;,title=title)
+    ax.legend(); fig.tight_layout(); plt.show()
+</pre><h2>Experiment</h2><pre>X,y,Xv,yv,*_=binary_data(n=500)
+initial=init_params()
+for lr in [.01,.3,3.]:
+    p,h,epoch=train_numpy(X,y,Xv,yv,initial,lr=lr,epochs=180)
+    print(&quot;LR&quot;,lr,&quot;best epoch&quot;,epoch,&quot;validation&quot;,binary_metrics(forward(Xv,p)[0],yv))
+    plot_history(h,title=f&quot;Full-batch learning rate {lr}&quot;)
+for batch in [32,len(X)]:
+    p,h,epoch=train_numpy(X,y,Xv,yv,initial,lr=.1,epochs=80,batch_size=batch)
+    updates=80*int(np.ceil(len(X)/batch))
+    print(&quot;batch&quot;,batch,&quot;updates&quot;,updates,&quot;validation loss&quot;,bce_logits(forward(Xv,p)[0],yv))</pre><h2>Your experiment</h2>
+<p>Compare learning rates .01, .3, and 3 with full batches. Then compare batch sizes 32 and full at lr=.1. Record both update counts and validation loss; explain the comparison’s limits.</p>
+<h2>Record evidence</h2>
+<ul>
+<li>Prediction:</li>
+<li>Settings and parameter/update counts:</li>
+<li>Observed metrics:</li>
+<li>Explanation and alternative explanation:</li>
+<li>Limitations:</li>
+<li>Unresolved question:</li>
+</ul>
+<p>Complete the written lesson’s exercises and quiz.</p></article></main><footer><a href="index.html">All lessons ↑</a> · <a href="review.html">Course notes &amp; versions</a> · <a href="https://kennethsam.com/">kennethsam.com</a></footer></html>

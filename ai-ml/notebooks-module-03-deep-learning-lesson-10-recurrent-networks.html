@@ -1,0 +1,106 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>lesson-10-recurrent-networks · Kenneth Sam</title><meta name="description" content="lesson-10-recurrent-networks — practical AI and machine learning lessons, Python labs and exercises.">
+<link rel="canonical" href="https://kennethsam.com/ai-ml/notebooks-module-03-deep-learning-lesson-10-recurrent-networks.html"><link rel="stylesheet" href="course.css"><script defer src="course.js"></script>
+<header><a href="https://kennethsam.com/"><b>KS</b> Kenneth Sam</a><a href="index.html">AI/ML Academy</a><a href="study.html" id="total">My study</a></header>
+<main><article><h1>lesson-10-recurrent-networks</h1><nav><a download href="notebooks-module-03-deep-learning-lesson-10-recurrent-networks.ipynb">Download notebook ↓</a><a href="review.html">Run locally</a></nav><h2>Lesson 10 — Recurrent Networks and Sequence Boundaries</h2>
+<p>Track recurrent states, distinguish sequence axes, and explain temporal leakage and backpropagation through time.</p>
+<p>Run from a fresh Python kernel, top to bottom. All data is local and synthetic, and all PyTorch computation uses CPU. The module index has setup instructions. Helpers are included here for independent execution.</p>
+<h2>Predict first</h2>
+<p>Write what you expect to observe and why.</p><pre>import numpy as np
+import matplotlib.pyplot as plt
+np.set_printoptions(precision=4, suppress=True)
+import torch
+from torch import nn
+from torch.utils.data import TensorDataset, DataLoader
+from copy import deepcopy
+torch.set_num_threads(1)
+torch.manual_seed(7)
+device = torch.device(&quot;cpu&quot;)  # portable reference; no GPU required
+
+def tensor(x, dtype=torch.float32):
+    return torch.as_tensor(x,dtype=dtype,device=device)
+
+def torch_mlp_from_numpy(p):
+    model = nn.Sequential(nn.Linear(2,p[&quot;W1&quot;].shape[1]),nn.Tanh(),nn.Linear(p[&quot;W1&quot;].shape[1],1)).double().to(device)
+    with torch.no_grad():
+        model[0].weight.copy_(tensor(p[&quot;W1&quot;].T,torch.float64))
+        model[0].bias.copy_(tensor(p[&quot;b1&quot;].ravel(),torch.float64))
+        model[2].weight.copy_(tensor(p[&quot;W2&quot;].T,torch.float64))
+        model[2].bias.copy_(tensor(p[&quot;b2&quot;].ravel(),torch.float64))
+    return model
+
+def torch_grads_as_numpy(model):
+    return {&quot;W1&quot;:model[0].weight.grad.detach().numpy().T,
+            &quot;b1&quot;:model[0].bias.grad.detach().numpy().reshape(1,-1),
+            &quot;W2&quot;:model[2].weight.grad.detach().numpy().T,
+            &quot;b2&quot;:model[2].bias.grad.detach().numpy().reshape(1,-1)}
+
+def fit_torch(model,X,y,Xv,yv,epochs=100,lr=.01,batch_size=64,optimizer_name=&quot;adam&quot;,weight_decay=0):
+    dtype=next(model.parameters()).dtype
+    Xt,yt,Xvt,yvt=[tensor(a,dtype) for a in (X,y,Xv,yv)]
+    generator=torch.Generator().manual_seed(11)
+    loader=DataLoader(TensorDataset(Xt,yt),batch_size=batch_size,shuffle=True,generator=generator)
+    opt = (torch.optim.AdamW(model.parameters(),lr=lr,weight_decay=weight_decay)
+           if optimizer_name==&quot;adam&quot; else torch.optim.SGD(model.parameters(),lr=lr,weight_decay=weight_decay))
+    criterion=nn.BCEWithLogitsLoss()
+    history=[]; best_state=None; best_loss=float(&quot;inf&quot;); best_epoch=0
+    for epoch in range(1,epochs+1):
+        model.train()
+        for xb,yb in loader:
+            opt.zero_grad(set_to_none=True)
+            loss=criterion(model(xb),yb)
+            loss.backward()
+            opt.step()
+        model.eval()
+        with torch.no_grad():
+            tr=float(criterion(model(Xt),yt)); va=float(criterion(model(Xvt),yvt))
+        if not (np.isfinite(tr) and np.isfinite(va)): raise FloatingPointError(&quot;Nonfinite loss&quot;)
+        history.append((tr,va))
+        if va&lt;best_loss:
+            best_loss=va; best_state=deepcopy(model.state_dict()); best_epoch=epoch
+    model.load_state_dict(best_state); model.eval()
+    return np.array(history),best_epoch
+</pre><h2>Experiment</h2><pre>rng=np.random.default_rng(42)
+X=rng.normal(size=(600,8,1)).astype(np.float32)
+y=X[:,-1,:]-X[:,0,:]
+tr=np.arange(400); va=np.arange(400,500)
+class EndpointRNN(nn.Module):
+    def __init__(self):
+        super().__init__(); self.rnn=nn.RNN(1,16,batch_first=True); self.head=nn.Linear(16,1)
+    def forward(self,x):
+        outputs,hidden=self.rnn(x)
+        return self.head(hidden[-1])
+model=EndpointRNN()
+Xt,yt,Xv,yv=[tensor(a) for a in (X[tr],y[tr],X[va],y[va])]
+optimizer=torch.optim.Adam(model.parameters(),lr=.01)
+criterion=nn.MSELoss(); best_loss=float(&quot;inf&quot;); best_state=None
+history=[]
+for epoch in range(1,121):
+    model.train(); optimizer.zero_grad(set_to_none=True)
+    loss=criterion(model(Xt),yt); loss.backward()
+    torch.nn.utils.clip_grad_norm_(model.parameters(),1.)
+    optimizer.step(); model.eval()
+    with torch.no_grad():
+        train_loss=float(criterion(model(Xt),yt)); valid_loss=float(criterion(model(Xv),yv))
+    history.append((train_loss,valid_loss))
+    if valid_loss&lt;best_loss: best_loss=valid_loss; best_state=deepcopy(model.state_dict())
+model.load_state_dict(best_state)
+print(&quot;Best validation MSE:&quot;,best_loss,&quot;zero baseline:&quot;,float((yv*yv).mean()))
+with torch.no_grad():
+    outputs,hidden=model.rnn(Xv[:5])
+print(&quot;Output/hidden shapes:&quot;,tuple(outputs.shape),tuple(hidden.shape))
+fig,ax=plt.subplots(figsize=(6,3)); ax.plot(history); ax.legend([&quot;train&quot;,&quot;validation&quot;])
+ax.set(xlabel=&quot;Epoch&quot;,ylabel=&quot;MSE&quot;); fig.tight_layout(); plt.show()
+print(&quot;Exact endpoint rule MSE:&quot;,float(np.mean((X[va,-1,:]-X[va,0,:]-y[va])**2)))
+print(&quot;Test sequences reserved:&quot;,len(X)-500)</pre><h2>Your experiment</h2>
+<p>Increase sequence length from 8 to 20. Compare validation MSE and zero baseline, keeping the generator and split policy fixed. Explain why this is not a forecasting test.</p>
+<h2>Record evidence</h2>
+<ul>
+<li>Prediction:</li>
+<li>Settings and parameter/update counts:</li>
+<li>Observed metrics:</li>
+<li>Explanation and alternative explanation:</li>
+<li>Limitations:</li>
+<li>Unresolved question:</li>
+</ul>
+<p>Complete the written lesson’s exercises and quiz.</p></article></main><footer><a href="index.html">All lessons ↑</a> · <a href="review.html">Course notes &amp; versions</a> · <a href="https://kennethsam.com/">kennethsam.com</a></footer></html>

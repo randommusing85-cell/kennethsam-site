@@ -1,0 +1,53 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>lesson-02-model-anatomy · Kenneth Sam</title><meta name="description" content="lesson-02-model-anatomy — practical AI and machine learning lessons, Python labs and exercises.">
+<link rel="canonical" href="https://kennethsam.com/ai-ml/notebooks-module-01-foundations-lesson-02-model-anatomy.html"><link rel="stylesheet" href="course.css"><script defer src="course.js"></script>
+<header><a href="https://kennethsam.com/"><b>KS</b> Kenneth Sam</a><a href="index.html">AI/ML Academy</a><a href="study.html" id="total">My study</a></header>
+<main><article><h1>lesson-02-model-anatomy</h1><nav><a download href="notebooks-module-01-foundations-lesson-02-model-anatomy.ipynb">Download notebook ↓</a><a href="review.html">Run locally</a></nav><h2>Lesson 2 Lab — Features, Targets, Parameters, and Hyperparameters</h2>
+<p>This standard-library experiment separates the data we supply from the values learned inside a simple model.</p><h2>Observations, features, and targets</h2>
+<p>Each dictionary is one observation. <code>experience_years</code> is a feature and <code>salary_score</code> is the target.</p><pre>observations = [
+    {&quot;experience_years&quot;: 1, &quot;salary_score&quot;: 3},
+    {&quot;experience_years&quot;: 2, &quot;salary_score&quot;: 5},
+    {&quot;experience_years&quot;: 3, &quot;salary_score&quot;: 7},
+    {&quot;experience_years&quot;: 4, &quot;salary_score&quot;: 9},
+]
+
+feature_name = &quot;experience_years&quot;
+target_name = &quot;salary_score&quot;
+observations</pre><h2>Model and objective</h2>
+<p>The model is <code>prediction = w × x + b</code>. The parameters <code>w</code> and <code>b</code> will be fitted.</p><pre>def predict(x, w, b):
+    return w * x + b
+
+def mean_squared_error(rows, w, b):
+    squared_errors = []
+    for row in rows:
+        x = row[feature_name]
+        y = row[target_name]
+        squared_errors.append((predict(x, w, b) - y) ** 2)
+    return sum(squared_errors) / len(squared_errors)</pre><h2>A hyperparameter controls the search</h2>
+<p>Here <code>search_step</code> is a deliberately simple hyperparameter. We choose it; the fitting procedure uses it while searching for the parameter values <code>w</code> and <code>b</code>.</p><pre>def fit_line(rows, search_step=0.5, search_limit=5):
+    candidate_count = int((2 * search_limit) / search_step) + 1
+    values = [-search_limit + i * search_step for i in range(candidate_count)]
+    candidates = [
+        (mean_squared_error(rows, w, b), w, b)
+        for w in values
+        for b in values
+    ]
+    return min(candidates)
+
+search_step = 0.5  # hyperparameter: selected before the inner fit
+error, learned_w, learned_b = fit_line(observations, search_step=search_step)
+print(f&quot;Feature: {feature_name}&quot;)
+print(f&quot;Target: {target_name}&quot;)
+print(f&quot;Hyperparameter search_step: {search_step}&quot;)
+print(f&quot;Learned parameters: w={learned_w}, b={learned_b}&quot;)
+print(f&quot;Training error: {error}&quot;)</pre><h2>Inference keeps the learned parameters fixed</h2><pre>new_observation = {&quot;experience_years&quot;: 5}
+prediction = predict(new_observation[feature_name], learned_w, learned_b)
+print(f&quot;Prediction for {new_observation}: {prediction}&quot;)</pre><h2>Experiments</h2>
+<ol>
+<li>Try <code>search_step</code> values of <code>1.0</code>, <code>0.5</code>, and <code>0.1</code>. Which values are chosen and how many candidates must be examined?</li>
+<li>Add a noisy observation such as <code>{"experience_years": 4, "salary_score": 12}</code>. Which parameters change?</li>
+<li>Set <code>search_limit=1</code>. Can a hyperparameter prevent the procedure from finding the best parameters?</li>
+<li>Point to the exact feature, target, parameters, and hyperparameters in the notebook.</li>
+<li>Explain why <code>new_observation</code> intentionally has no known target during inference.</li>
+</ol>
+<p>Record the most useful result in <code>progress/LEARNING_LOG.md</code>.</p></article></main><footer><a href="index.html">All lessons ↑</a> · <a href="review.html">Course notes &amp; versions</a> · <a href="https://kennethsam.com/">kennethsam.com</a></footer></html>

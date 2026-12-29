@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logistic Regression · Kenneth Sam</title><meta name="description" content="Logistic Regression — practical AI and machine learning lessons, Python labs and exercises.">
+<link rel="canonical" href="https://kennethsam.com/ai-ml/lessons-module-02-classical-ml-lesson-02-logistic-regression.html"><link rel="stylesheet" href="course.css"><script defer src="course.js"></script>
+<header><a href="https://kennethsam.com/"><b>KS</b> Kenneth Sam</a><a href="index.html">AI/ML Academy</a><a href="study.html" id="total">My study</a></header>
+<main><article><a href="index.html#m2">← Classical Machine Learning</a><nav><a href="notebooks-module-02-classical-ml-lesson-02-logistic-regression.html">Notebook ↗</a><a href="exercises-module-02-classical-ml-lesson-02-exercises.html">Practice ↗</a><a href="quizzes-module-02-classical-ml-lesson-02-quiz.html">Quiz ↗</a></nav><h1>Lesson 2 — Logistic Regression</h1>
+<p><strong>Estimated time:</strong> 60–90 minutes plus practice</p>
+<h2>Learning objectives</h2>
+<p>Explain the mechanism, work through a small example, run the notebook experiment, and justify when the method is useful or misleading.</p>
+<h2>Concept and intuition</h2>
+<p>Logistic regression is a classifier despite its name. It learns a linear score z = b + w dot x and transforms that score with the sigmoid p = 1/(1+exp(-z)). The output lies between zero and one and estimates the probability of the positive class under the fitted model.</p>
+<p>The model optimizes log loss, not the number of correct classifications. Log loss penalizes confidently wrong probabilities strongly. Converting probabilities into decisions is a separate step: predict positive when p is at least a chosen threshold. A threshold of 0.5 is a default, not a business requirement.</p>
+<p>A coefficient changes log odds while the other included features stay fixed; exp(w) is the corresponding odds multiplier for a one-unit feature increase. If inputs are standardized, that unit is one training standard deviation. Odds and probability are different: p=0.8 corresponds to odds of 4 to 1.</p>
+<p>Regularization restrains coefficients. In scikit-learn LogisticRegression, larger alpha means stronger regularization in 1.10 (alpha = 1/C in the older convention). Scaling is important for comparable penalties and stable optimization. A linear boundary can underfit nonlinear patterns unless you create useful features.</p>
+<p>A probability-looking number is not necessarily calibrated. Examine calibration on independent development data when probabilities drive expected-cost decisions. Choose thresholds with validation data or out-of-fold predictions; keep final test labels out of that choice.</p>
+<h2>Worked example</h2>
+<p>At z=0, p=0.5. At z≈1.386, p≈0.8. With a threshold of 0.9, that 0.8 prediction is negative. The estimated probability did not change; the action rule did.</p>
+<h2>Inspectable code</h2>
+<p>The notebook includes imports, deterministic data, and a complete runnable experiment. Its core is:</p>
+<pre><code class="language-python">from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import precision_score, recall_score
+X, y = make_classification(n_samples=700, n_features=8, n_informative=5, weights=[.8,.2], random_state=42)
+X_train, X_valid, y_train, y_valid = train_test_split(X, y, stratify=y, test_size=.25, random_state=42)
+model = make_pipeline(StandardScaler(), LogisticRegression(max_iter=2000))
+model.fit(X_train, y_train)
+p = model.predict_proba(X_valid)[:,1]
+for threshold in [.3,.5,.7]:
+    pred = p &gt;= threshold
+    print(threshold, "precision", round(precision_score(y_valid,pred,zero_division=0),3), "recall", round(recall_score(y_valid,pred),3), "flagged", int(pred.sum()))
+</code></pre>
+<h2>Experiment</h2>
+<p>Compare thresholds 0.3, 0.5, and 0.7 on the validation partition. Record precision, recall, and number flagged. State which decision capacity each threshold suits.</p>
+<p>Before running, predict the result. Afterwards, record the observed numbers, whether your prediction was supported, and one alternative explanation. Synthetic examples teach mechanisms; their scores are not claims about real deployments.</p>
+<h2>Practical connection</h2>
+<p>Relate this lesson to a churn model, a Databricks workflow, or an AutoML comparison you have encountered. Identify which decision an automated tool makes for you and what evidence you would need to defend that decision.</p>
+<h2>Questions to record</h2>
+<p>Which assumption would fail first on your own data? What would you change about the data boundary or evaluation before using this method?</p>
+<h2>Practice</h2>
+<ol>
+<li>Complete the <a href="exercises-module-02-classical-ml-lesson-02-exercises.html">exercises</a>.</li>
+<li>Run the <a href="notebooks-module-02-classical-ml-lesson-02-logistic-regression.html">notebook</a> from top to bottom.</li>
+<li>Take the <a href="quizzes-module-02-classical-ml-lesson-02-quiz.html">quiz</a> before checking answers.</li>
+<li>Record results and unresolved questions in the <a href="study.html">learning log</a>.</li>
+</ol>
+<p><a href="lessons-module-02-classical-ml-readme.html">Module index</a></p>
+<p><a href="lessons-module-02-classical-ml-lesson-09-class-imbalance.html">Module extension · Threshold tuning inside validation</a></p><nav><button id="done">Mark complete</button><a href="lessons-module-02-classical-ml-lesson-01-linear-regression.html">← Previous</a><a href="lessons-module-02-classical-ml-lesson-03-feature-engineering-pipelines.html">Next lesson →</a></nav></article></main><footer><a href="index.html">All lessons ↑</a> · <a href="review.html">Course notes &amp; versions</a> · <a href="https://kennethsam.com/">kennethsam.com</a></footer></html>

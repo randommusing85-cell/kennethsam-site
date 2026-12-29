@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Regularization and the Bias–Variance Trade-off · Kenneth Sam</title><meta name="description" content="Regularization and the Bias–Variance Trade-off — practical AI and machine learning lessons, Python labs and exercises.">
+<link rel="canonical" href="https://kennethsam.com/ai-ml/lessons-module-02-classical-ml-lesson-04-regularization.html"><link rel="stylesheet" href="course.css"><script defer src="course.js"></script>
+<header><a href="https://kennethsam.com/"><b>KS</b> Kenneth Sam</a><a href="index.html">AI/ML Academy</a><a href="study.html" id="total">My study</a></header>
+<main><article><a href="index.html#m2">← Classical Machine Learning</a><nav><a href="notebooks-module-02-classical-ml-lesson-04-regularization.html">Notebook ↗</a><a href="exercises-module-02-classical-ml-lesson-04-exercises.html">Practice ↗</a><a href="quizzes-module-02-classical-ml-lesson-04-quiz.html">Quiz ↗</a></nav><h1>Lesson 4 — Regularization and the Bias–Variance Trade-off</h1>
+<p><strong>Estimated time:</strong> 60–90 minutes plus practice</p>
+<h2>Learning objectives</h2>
+<p>Explain the mechanism, work through a small example, run the notebook experiment, and justify when the method is useful or misleading.</p>
+<h2>Concept and intuition</h2>
+<p>A flexible model may learn accidental patterns. Regularization makes some solutions less attractive even if their training loss is lower. Ridge adds an L2 penalty proportional to the sum of squared coefficients; Lasso adds an L1 penalty proportional to the sum of absolute coefficients.</p>
+<p>A useful schematic objective is mean squared error + alpha * penalty. Exact scaling conventions differ across estimators, so alpha values cannot be compared blindly across implementations. In Ridge and Lasso, larger alpha means a stronger penalty. The intercept is normally treated separately from penalized feature coefficients.</p>
+<p>Ridge shrinks coefficients toward zero and can stabilize fits with correlated predictors. Lasso can set some coefficients exactly to zero, which gives a sparse model. With strongly correlated features, its selection may be unstable; a selected feature is not necessarily the uniquely important one. Elastic net combines L1 and L2 penalties.</p>
+<p>Standardize features inside the pipeline before applying coefficient penalties. Otherwise a feature measured in tiny units may need a large coefficient and incur a larger penalty than an equivalent feature in different units.</p>
+<p>Increasing regularization commonly raises training error while reducing overfitting, until excessive regularization underfits. Validation selects the useful region. Bias and variance are properties of learning behavior across datasets, not merely two numbers you read from one train/validation score. Learning curves and repeated evaluations provide evidence.</p>
+<h2>Worked example</h2>
+<p>Coefficients [3,4] have L1 penalty 7 and squared L2 penalty 25. Doubling both makes L1 14 and squared L2 100. The two penalties therefore constrain weights differently.</p>
+<h2>Inspectable code</h2>
+<p>The notebook includes imports, deterministic data, and a complete runnable experiment. Its core is:</p>
+<pre><code class="language-python">from sklearn.datasets import make_regression
+from sklearn.linear_model import Ridge
+from sklearn.metrics import mean_absolute_error
+X,y = make_regression(n_samples=160,n_features=35,n_informative=7,noise=30,random_state=42)
+X_train,X_valid,y_train,y_valid = train_test_split(X,y,test_size=.35,random_state=42)
+for alpha in [.01,1,100,10000]:
+    model = make_pipeline(StandardScaler(),Ridge(alpha=alpha)).fit(X_train,y_train)
+    print(alpha, "train MAE",round(mean_absolute_error(y_train,model.predict(X_train)),2),"valid MAE",round(mean_absolute_error(y_valid,model.predict(X_valid)),2),"weight norm",round(np.linalg.norm(model[-1].coef_),2))
+</code></pre>
+<h2>Experiment</h2>
+<p>Compare alpha values 0.01, 1, 100, and 10000. Track training and validation MAE, plus coefficient magnitude. Identify underfitting from evidence.</p>
+<p>Before running, predict the result. Afterwards, record the observed numbers, whether your prediction was supported, and one alternative explanation. Synthetic examples teach mechanisms; their scores are not claims about real deployments.</p>
+<h2>Practical connection</h2>
+<p>Relate this lesson to a churn model, a Databricks workflow, or an AutoML comparison you have encountered. Identify which decision an automated tool makes for you and what evidence you would need to defend that decision.</p>
+<h2>Questions to record</h2>
+<p>Which assumption would fail first on your own data? What would you change about the data boundary or evaluation before using this method?</p>
+<h2>Practice</h2>
+<ol>
+<li>Complete the <a href="exercises-module-02-classical-ml-lesson-04-exercises.html">exercises</a>.</li>
+<li>Run the <a href="notebooks-module-02-classical-ml-lesson-04-regularization.html">notebook</a> from top to bottom.</li>
+<li>Take the <a href="quizzes-module-02-classical-ml-lesson-04-quiz.html">quiz</a> before checking answers.</li>
+<li>Record results and unresolved questions in the <a href="study.html">learning log</a>.</li>
+</ol>
+<p><a href="lessons-module-02-classical-ml-readme.html">Module index</a></p>
+<p><a href="lessons-module-02-classical-ml-lesson-09-class-imbalance.html">Module extension · Threshold tuning inside validation</a></p><nav><button id="done">Mark complete</button><a href="lessons-module-02-classical-ml-lesson-03-feature-engineering-pipelines.html">← Previous</a><a href="lessons-module-02-classical-ml-lesson-05-trees-random-forests.html">Next lesson →</a></nav></article></main><footer><a href="index.html">All lessons ↑</a> · <a href="review.html">Course notes &amp; versions</a> · <a href="https://kennethsam.com/">kennethsam.com</a></footer></html>

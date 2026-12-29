@@ -1,0 +1,52 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loss Functions · Kenneth Sam</title><meta name="description" content="Loss Functions — practical AI and machine learning lessons, Python labs and exercises.">
+<link rel="canonical" href="https://kennethsam.com/ai-ml/lessons-module-01-foundations-lesson-07-loss-functions.html"><link rel="stylesheet" href="course.css"><script defer src="course.js"></script>
+<header><a href="https://kennethsam.com/"><b>KS</b> Kenneth Sam</a><a href="index.html">AI/ML Academy</a><a href="study.html" id="total">My study</a></header>
+<main><article><a href="index.html#m1">← Machine Learning Foundations</a><nav><a href="notebooks-module-01-foundations-lesson-07-loss-functions.html">Notebook ↗</a><a href="exercises-module-01-foundations-lesson-07-exercises.html">Practice ↗</a><a href="quizzes-module-01-foundations-lesson-07-quiz.html">Quiz ↗</a></nav><h1>Lesson 7 — Loss Functions</h1>
+<p><strong>Estimated time:</strong> 75–100 minutes</p>
+<h2>Learning objectives</h2>
+<p>Explain why training needs a numerical objective, compare common regression and classification losses, and distinguish training loss from business value and evaluation metrics.</p>
+<h2>1. Loss tells training what “wrong” means</h2>
+<p>A loss function converts a prediction and target into a penalty. Training tries to reduce the average loss across examples.</p>
+<pre><code class="language-text">prediction + target → loss
+</code></pre>
+<p>The chosen loss shapes what the model values. It is not a neutral technical detail.</p>
+<h2>2. Regression losses</h2>
+<p>For error <code>e = prediction - target</code>:</p>
+<ul>
+<li><strong>Mean absolute error (MAE):</strong> averages <code>|e|</code>; every unit of error contributes linearly.</li>
+<li><strong>Mean squared error (MSE):</strong> averages <code>e²</code>; large errors receive disproportionate weight.</li>
+</ul>
+<p>MSE is smooth and convenient for optimization but sensitive to outliers. MAE is more robust to large errors but behaves differently around zero. Choose based on the problem, not habit.</p>
+<h2>3. Classification loss</h2>
+<p>Accuracy cannot tell an optimizer how confident predictions should change. <strong>Log loss</strong> (binary cross-entropy) rewards probability assigned to the correct class and heavily penalizes confident wrong predictions.</p>
+<p>For target <code>y</code> and predicted probability <code>p</code>:</p>
+<pre><code class="language-text">loss = -(y log(p) + (1-y) log(1-p))
+</code></pre>
+<p>You do not need to memorize the equation yet. Understand its behaviour: saying 99% churn when the customer does not churn is penalized far more than saying 55%.</p>
+<h2>4. Loss versus metric</h2>
+<p>The training loss must support parameter optimization. The evaluation metric should reflect the decision. They may differ:</p>
+<pre><code class="language-text">train with log loss
+evaluate precision, recall, cost, and calibration
+</code></pre>
+<p>A lower loss does not automatically mean higher profit, greater fairness, or safer decisions.</p>
+<h2>5. Regularisation adds a preference</h2>
+<p>Training objectives often combine prediction loss with a penalty on complexity:</p>
+<pre><code class="language-text">objective = prediction loss + regularisation penalty
+</code></pre>
+<p>This accepts a slightly worse training fit in exchange for simpler parameters that may generalise better.</p>
+<h2>6. Asymmetric costs</h2>
+<p>Some errors matter more than others. Missing fraud may cost more than investigating a false alarm. The response might be class weights, a decision threshold, a custom objective, or a separate decision layer. Translate real consequences carefully; an extreme cost ratio can produce unintended behaviour.</p>
+<h2>Check your understanding</h2>
+<ol>
+<li>Why does MSE emphasize large errors?</li>
+<li>Why is accuracy usually unsuitable as a differentiable training loss?</li>
+<li>Can loss improve while a business outcome worsens?</li>
+<li>What does regularisation add to the objective?</li>
+</ol>
+<h2>Next steps</h2>
+<ul>
+<li>Complete the <a href="exercises-module-01-foundations-lesson-07-exercises.html">exercises</a>, run the <a href="notebooks-module-01-foundations-lesson-07-loss-functions.html">notebook</a>, and take the <a href="quizzes-module-01-foundations-lesson-07-quiz.html">quiz</a>.</li>
+<li>Continue to <a href="lessons-module-01-foundations-lesson-08-gradient-descent.html">Lesson 8</a>.</li>
+</ul>
+<p><a href="lessons-module-01-foundations-lesson-09-evaluation-metrics.html">Module extension · Decision cost and calibration</a></p><nav><button id="done">Mark complete</button><a href="lessons-module-01-foundations-lesson-06-how-models-learn.html">← Previous</a><a href="lessons-module-01-foundations-lesson-08-gradient-descent.html">Next lesson →</a></nav></article></main><footer><a href="index.html">All lessons ↑</a> · <a href="review.html">Course notes &amp; versions</a> · <a href="https://kennethsam.com/">kennethsam.com</a></footer></html>

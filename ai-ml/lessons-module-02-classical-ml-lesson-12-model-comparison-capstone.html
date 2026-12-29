@@ -1,0 +1,66 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capstone: Compare Models and Defend a Choice · Kenneth Sam</title><meta name="description" content="Capstone: Compare Models and Defend a Choice — practical AI and machine learning lessons, Python labs and exercises.">
+<link rel="canonical" href="https://kennethsam.com/ai-ml/lessons-module-02-classical-ml-lesson-12-model-comparison-capstone.html"><link rel="stylesheet" href="course.css"><script defer src="course.js"></script>
+<header><a href="https://kennethsam.com/"><b>KS</b> Kenneth Sam</a><a href="index.html">AI/ML Academy</a><a href="study.html" id="total">My study</a></header>
+<main><article><a href="index.html#m2">← Classical Machine Learning</a><nav><a href="notebooks-module-02-classical-ml-lesson-12-model-comparison-capstone.html">Notebook ↗</a><a href="exercises-module-02-classical-ml-lesson-12-exercises.html">Practice ↗</a><a href="quizzes-module-02-classical-ml-lesson-12-quiz.html">Quiz ↗</a></nav><h1>Lesson 12 — Capstone: Compare Models and Defend a Choice</h1>
+<p><strong>Estimated time:</strong> 2–3 hours</p>
+<h2>Learning objectives</h2>
+<p>Explain the mechanism, work through a small example, run the notebook experiment, and justify when the method is useful or misleading.</p>
+<h2>Concept and intuition</h2>
+<p>Build a reproducible comparison on one classification task. Our synthetic binary dataset is a churn-like teaching problem: one independent row per hypothetical customer, features known at a snapshot, and a future binary outcome. It does not represent real customer behavior or justify a production retention intervention.</p>
+<p>Declare a primary metric before fitting. We use average precision to compare ranking under class imbalance, then fix a 0.5 decision threshold for supporting metrics. A real limited-capacity review might instead optimize precision or recall at K using development predictions. The notebook's threshold is deliberately fixed, not optimized on test data.</p>
+<p>Reserve a stratified 20% test set once. Compare a dummy baseline, scaled logistic regression, a constrained tree, a forest, and gradient boosting on the same development folds. Search a small, declared hyperparameter grid within each family. Choose the highest development CV average precision; for operational use, consider simplicity, latency, and fold variability alongside the metric.</p>
+<p>The winning candidate's CV score is a selection score, not an unbiased final estimate. Refit its complete pipeline on development data. Evaluate only that selected model and the baseline on the held-out test set; do not score every candidate on test data and choose again. Record precision, recall, confusion matrix, and prevalence alongside average precision.</p>
+<p>Complete a model card and decision record. Explain prediction time, target horizon, leakage controls, splitter, search budget, selected settings, limitations, and a monitoring plan. Synthetic validation cannot measure fairness, changing customer behavior, intervention effectiveness, or deployment drift. To move toward deployment, obtain an appropriate real dataset and repeat the workflow with temporal or grouped boundaries as needed.</p>
+<h2>Worked example</h2>
+<p>If model A has CV AP .62 and B .625 with similar fold variation, the tiny advantage may not justify B’s extra serving cost. Our executable selection rule uses AP only; your decision record must discuss this limitation explicitly.</p>
+<h2>Inspectable code</h2>
+<p>The notebook includes imports, deterministic data, and a complete runnable experiment. Its core is:</p>
+<pre><code class="language-python">from sklearn.dummy import DummyClassifier
+from sklearn.linear_model import LogisticRegression
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.ensemble import RandomForestClassifier, GradientBoostingClassifier
+from sklearn.model_selection import GridSearchCV
+from sklearn.metrics import average_precision_score, precision_score, recall_score, confusion_matrix
+X,y = make_classification(n_samples=1000,n_features=10,n_informative=5,n_redundant=2,weights=[.85,.15],flip_y=.03,random_state=42)
+X_dev,X_test,y_dev,y_test = train_test_split(X,y,stratify=y,test_size=.2,random_state=42)
+cv = list(StratifiedKFold(n_splits=4,shuffle=True,random_state=42).split(X_dev,y_dev))
+candidates = {
+    "baseline": (make_pipeline(DummyClassifier(strategy="prior")), {}),
+    "logistic": (make_pipeline(StandardScaler(),LogisticRegression(max_iter=2000)), {"logisticregression__alpha":[10,1,.1]}),
+    "tree": (make_pipeline(DecisionTreeClassifier(random_state=42)), {"decisiontreeclassifier__max_depth":[3,6],"decisiontreeclassifier__min_samples_leaf":[5,15]}),
+    "forest": (make_pipeline(RandomForestClassifier(n_estimators=100,random_state=42,n_jobs=1)), {"randomforestclassifier__min_samples_leaf":[2,8]}),
+    "boosting": (make_pipeline(GradientBoostingClassifier(max_depth=2,random_state=42)), {"gradientboostingclassifier__n_estimators":[50,100],"gradientboostingclassifier__learning_rate":[.05,.1]})
+}
+results = {}
+for name,(pipeline,grid) in candidates.items():
+    search = GridSearchCV(pipeline,grid,cv=cv,scoring="average_precision",n_jobs=1).fit(X_dev,y_dev)
+    results[name] = search
+    print(name,"CV AP",round(search.best_score_,3),"fold std",round(search.cv_results_["std_test_score"][search.best_index_],3),search.best_params_)
+selected = max(results,key=lambda name:results[name].best_score_)
+print("Frozen selection:",selected,"threshold: 0.5")
+# Final evaluation: run after selection is frozen. Never select again from these results.
+for name in dict.fromkeys(["baseline",selected]):
+    model = results[name].best_estimator_
+    p = model.predict_proba(X_test)[:,1]
+    pred = p&gt;=.5
+    print(name,"TEST AP",round(average_precision_score(y_test,p),3),"precision",round(precision_score(y_test,pred,zero_division=0),3),"recall",round(recall_score(y_test,pred),3))
+    print(confusion_matrix(y_test,pred))
+print("Test prevalence:",y_test.mean())
+</code></pre>
+<h2>Experiment</h2>
+<p>Complete the first run and record the frozen test result. For further tuning, return to development comparisons and treat the already-inspected test set as spent for final certification.</p>
+<p>Before running, predict the result. Afterwards, record the observed numbers, whether your prediction was supported, and one alternative explanation. Synthetic examples teach mechanisms; their scores are not claims about real deployments.</p>
+<h2>Practical connection</h2>
+<p>Relate this lesson to a churn model, a Databricks workflow, or an AutoML comparison you have encountered. Identify which decision an automated tool makes for you and what evidence you would need to defend that decision.</p>
+<h2>Questions to record</h2>
+<p>Which assumption would fail first on your own data? What would you change about the data boundary or evaluation before using this method?</p>
+<h2>Practice</h2>
+<ol>
+<li>Complete the <a href="exercises-module-02-classical-ml-lesson-12-exercises.html">exercises</a>.</li>
+<li>Run the <a href="notebooks-module-02-classical-ml-lesson-12-model-comparison-capstone.html">notebook</a> from top to bottom.</li>
+<li>Take the <a href="quizzes-module-02-classical-ml-lesson-12-quiz.html">quiz</a> before checking answers.</li>
+<li>Record results and unresolved questions in the <a href="study.html">learning log</a>.</li>
+</ol>
+<p><a href="lessons-module-02-classical-ml-readme.html">Module index</a></p>
+<p><a href="lessons-module-02-classical-ml-lesson-09-class-imbalance.html">Module extension · Threshold tuning inside validation</a></p><nav><button id="done">Mark complete</button><a href="lessons-module-02-classical-ml-lesson-11-explainability.html">← Previous</a><a href="lessons-module-03-deep-learning-lesson-01-neurons-tensor-shapes.html">Next lesson →</a></nav></article></main><footer><a href="index.html">All lessons ↑</a> · <a href="review.html">Course notes &amp; versions</a> · <a href="https://kennethsam.com/">kennethsam.com</a></footer></html>

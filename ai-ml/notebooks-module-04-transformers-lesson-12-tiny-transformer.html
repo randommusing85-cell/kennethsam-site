@@ -1,0 +1,76 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>lesson-12-tiny-transformer · Kenneth Sam</title><meta name="description" content="lesson-12-tiny-transformer — practical AI and machine learning lessons, Python labs and exercises.">
+<link rel="canonical" href="https://kennethsam.com/ai-ml/notebooks-module-04-transformers-lesson-12-tiny-transformer.html"><link rel="stylesheet" href="course.css"><script defer src="course.js"></script>
+<header><a href="https://kennethsam.com/"><b>KS</b> Kenneth Sam</a><a href="index.html">AI/ML Academy</a><a href="study.html" id="total">My study</a></header>
+<main><article><h1>lesson-12-tiny-transformer</h1><nav><a download href="notebooks-module-04-transformers-lesson-12-tiny-transformer.ipynb">Download notebook ↓</a><a href="review.html">Run locally</a></nav><h2>Lesson 12 — Project 2 — Train a tiny causal transformer</h2>
+<p>Give the model three symbols, a separator and the same three symbols again. For [2,0,1,4,2,0,1] the first prediction after separator 4 must recover 2. A model that sees only 4 has no clue which symbol came first. Attention can use the earlier positions.</p><pre>import torch
+from torch import nn
+import torch.nn.functional as F
+torch.manual_seed(42)
+torch.set_num_threads(1)
+</pre><h2>Experiment</h2>
+<p>Before final evaluation, compare validation accuracy with and without position embeddings by zeroing the position contribution in a separate training run. Keep the original split. Explain why a causal mask still conveys some order information.</p><pre>class Tiny(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.tokens=nn.Embedding(5,16)
+        self.pos=nn.Embedding(8,16)
+        self.norm1=nn.LayerNorm(16)
+        self.attn=nn.MultiheadAttention(16,2,batch_first=True,dropout=0.)
+        self.norm2=nn.LayerNorm(16)
+        self.ff=nn.Sequential(nn.Linear(16,32),nn.GELU(),nn.Linear(32,16))
+        self.readout=nn.Linear(16,5)
+    def forward(self,ids):
+        t=ids.shape[1]
+        assert 0&lt;t&lt;=8
+        h=self.tokens(ids)+self.pos(torch.arange(t))
+        u=self.norm1(h)
+        mask=torch.ones(t,t,dtype=torch.bool).triu(1)
+        h=h+self.attn(u,u,u,attn_mask=mask,need_weights=False)[0]
+        return self.readout(h+self.ff(self.norm2(h)))
+from copy import deepcopy
+all_rows=torch.cartesian_prod(*[torch.arange(4)]*3)
+rows=all_rows[torch.randperm(64)]
+train,val,test=rows.split([44,10,10])
+def prefix(a):
+    return torch.cat([a,torch.full((len(a),1),4)],1)
+def objective(net,a):
+    packed=torch.cat([prefix(a),a],1)
+    logits=net(packed[:,:-1])[:,3:]
+    return F.cross_entropy(logits.reshape(-1,5),a.reshape(-1))
+counts=torch.zeros(5,5)
+for a,b,c in train.tolist():
+    for i,j in [(4,a),(a,b),(b,c)]:
+        counts[i,j]+=1
+@torch.no_grad()
+def generate(a,net=None):
+    x=prefix(a)
+    for _ in range(3):
+        scores=counts[x[:,-1]] if net is None else net(x)[:,-1]
+        x=torch.cat([x,scores.argmax(-1,keepdim=True)],1)
+    return x[:,4:]
+def exact(a,net=None):
+    return int((generate(a,net)==a).all(1).sum())
+net=Tiny()
+opt=torch.optim.AdamW(net.parameters(),lr=.01)
+best=float(&#x27;inf&#x27;)
+for epoch in range(1,151):
+    net.train()
+    opt.zero_grad()
+    loss=objective(net,train)
+    loss.backward()
+    opt.step()
+    net.eval()
+    with torch.no_grad():
+        score=objective(net,val).item()
+    if score&lt;best:
+        best,state,chosen=score,deepcopy(net.state_dict()),epoch
+net.load_state_dict(state)
+x=torch.cat([prefix(val),val[:,:2]],1)
+alt=x.clone()
+alt[:,4:]=(alt[:,4:]+1)%4
+torch.testing.assert_close(net(x)[:,:4],net(alt)[:,:4])
+print(&#x27;epoch&#x27;,chosen,&#x27;validation loss&#x27;,best,&#x27;validation exact&#x27;,exact(val,net),&#x27;of&#x27;,len(val))
+print(&#x27;example&#x27;,val[0],generate(val,net)[0])</pre><h2>Final evaluation</h2>
+<p>Record the chosen settings and validation evidence before running this cell. Use fresh final cases for future revisions.</p><pre>print(&#x27;Test exact matches out of&#x27;,len(test),&#x27;transition&#x27;,exact(test),&#x27;transformer&#x27;,exact(test,net))
+print(&#x27;Teacher-forced test loss&#x27;,objective(net,test).item())</pre><h2>Reflection</h2>
+<p>Record your prediction, actual output and one limitation.</p></article></main><footer><a href="index.html">All lessons ↑</a> · <a href="review.html">Course notes &amp; versions</a> · <a href="https://kennethsam.com/">kennethsam.com</a></footer></html>

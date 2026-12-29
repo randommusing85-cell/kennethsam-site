@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learning Rates, Batches, Epochs, and Optimizers · Kenneth Sam</title><meta name="description" content="Learning Rates, Batches, Epochs, and Optimizers — practical AI and machine learning lessons, Python labs and exercises.">
+<link rel="canonical" href="https://kennethsam.com/ai-ml/lessons-module-03-deep-learning-lesson-06-optimization.html"><link rel="stylesheet" href="course.css"><script defer src="course.js"></script>
+<header><a href="https://kennethsam.com/"><b>KS</b> Kenneth Sam</a><a href="index.html">AI/ML Academy</a><a href="study.html" id="total">My study</a></header>
+<main><article><a href="index.html#m3">← Deep Learning</a><nav><a href="notebooks-module-03-deep-learning-lesson-06-optimization.html">Notebook ↗</a><a href="exercises-module-03-deep-learning-lesson-06-exercises.html">Practice ↗</a><a href="quizzes-module-03-deep-learning-lesson-06-quiz.html">Quiz ↗</a></nav><h1>Lesson 6 — Learning Rates, Batches, Epochs, and Optimizers</h1>
+<p><strong>Estimated time:</strong> 60–90 minutes plus practice</p>
+<h2>Learning objectives</h2>
+<p>Distinguish batch/epoch/update counts, compare learning rates, and explain SGD, momentum, and Adam.</p>
+<h2>Three clocks in training</h2>
+<p>A batch is the set of examples used for one gradient estimate. An optimizer step changes parameters once. An epoch is one pass through the training data. With N rows and batch size B, keeping the last partial batch yields ceil(N/B) steps per epoch. Full-batch gradient descent makes one step per epoch; minibatch SGD usually makes many.</p>
+<p>Comparing 100 epochs with batch size 16 against 100 epochs with full batches does not compare the same number of updates. Report both epochs and update counts, and consider examples processed and wall-clock time. Shuffling independent training rows each epoch changes the mini-batches; sequential data may require a different sampling design.</p>
+<h2>Learning-rate behavior</h2>
+<p>A very small learning rate may make useful progress slowly. A large rate may overshoot and oscillate or diverge. The toy loss surface is not a guarantee for every network. Inspect finite values and training curves rather than assuming any single rate is universally safe.</p>
+<p>The gradient of a mean loss averages contributions within the current batch. Smaller batches yield noisier gradient estimates and may create a different optimization path. They are not automatically more accurate or more regularized in a useful way.</p>
+<h2>Optimizer intuition</h2>
+<p>SGD updates directly along the negative current gradient. Momentum maintains a moving direction that can smooth some oscillations. Adam tracks moving averages of gradients and squared gradients to adapt update scales per parameter; it still requires a learning rate and can overfit. AdamW decouples weight decay from the adaptive gradient update. Identical weight-decay numbers do not necessarily mean equivalent behavior across SGD, AdamW, and custom L2 objectives.</p>
+<p>Schedules change learning rate during training. A validation-driven schedule is another development choice, so the final test set cannot drive it. This notebook isolates full-batch learning-rate behavior and then changes batch size using the same architecture and data.</p>
+<h2>Practical connection</h2>
+<p>When AutoML or a neural-network framework reports epochs, ask about batch count, optimizer, loss reduction, shuffling, and stopping policy. A faster training loss decrease is not sufficient evidence of better generalization.</p>
+<h2>Worked example</h2>
+<p>With N=103 and B=32, batches are 32,32,32,7: four updates per epoch. Twenty epochs make 80 updates. A full batch gives only 20 updates.</p>
+<h2>Code and experiment</h2>
+<p>Run the <a href="notebooks-module-03-deep-learning-lesson-06-optimization.html">notebook</a> top to bottom. It contains the full implementation, seeded data, and checks. Each notebook runs independently; helper functions are repeated so there is no hidden dependency on an earlier notebook’s state.</p>
+<p>Compare learning rates .01, .3, and 3 with full batches. Then compare batch sizes 32 and full at lr=.1. Record both update counts and validation loss; explain the comparison’s limits.</p>
+<p>Predict the result first, then record actual metrics, the settings changed, an explanation, and one limitation. Compare development results fairly rather than choosing a story from a single favorable run.</p>
+<h2>Questions and practical connection</h2>
+<p>What part of this mechanism was hidden when you previously used a neural-network library, CNN, or AutoML tool? Which tensor, parameter, or evaluation choice can you now inspect directly? Record unresolved questions in the learning log.</p>
+<h2>Practice</h2>
+<ol>
+<li>Complete the <a href="exercises-module-03-deep-learning-lesson-06-exercises.html">exercises</a> before viewing solutions.</li>
+<li>Run the notebook experiment and save your own observations.</li>
+<li>Take the <a href="quizzes-module-03-deep-learning-lesson-06-quiz.html">quiz</a> from memory.</li>
+<li>Update the <a href="study.html">progress tracker</a> and <a href="study.html">learning log</a>.</li>
+</ol>
+<p><a href="lessons-module-03-deep-learning-readme.html">Module index</a> · <a href="https://docs.pytorch.org/tutorials/beginner/basics/">Primary PyTorch reference</a></p>
+<p><a href="lessons-module-03-deep-learning-lesson-07-pytorch-training.html">Module extension · Mixed precision and reproducible comparisons</a></p><nav><button id="done">Mark complete</button><a href="lessons-module-03-deep-learning-lesson-05-numpy-network.html">← Previous</a><a href="lessons-module-03-deep-learning-lesson-07-pytorch-training.html">Next lesson →</a></nav></article></main><footer><a href="index.html">All lessons ↑</a> · <a href="review.html">Course notes &amp; versions</a> · <a href="https://kennethsam.com/">kennethsam.com</a></footer></html>

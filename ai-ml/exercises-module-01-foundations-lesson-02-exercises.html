@@ -1,0 +1,50 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 2 Exercises — Model Anatomy · Kenneth Sam</title><meta name="description" content="Lesson 2 Exercises — Model Anatomy — practical AI and machine learning lessons, Python labs and exercises.">
+<link rel="canonical" href="https://kennethsam.com/ai-ml/exercises-module-01-foundations-lesson-02-exercises.html"><link rel="stylesheet" href="course.css"><script defer src="course.js"></script>
+<header><a href="https://kennethsam.com/"><b>KS</b> Kenneth Sam</a><a href="index.html">AI/ML Academy</a><a href="study.html" id="total">My study</a></header>
+<main><article><h1>Lesson 2 Exercises — Model Anatomy</h1>
+<p>Complete these before opening the answer key.</p>
+<h2>Exercise 1 — Sort the concepts</h2>
+<p>For a house-price model, classify each item as a <strong>feature</strong>, <strong>target</strong>, <strong>parameter</strong>, or <strong>hyperparameter</strong>. Add one sentence explaining your choice.</p>
+<ol>
+<li>Floor area recorded for each house</li>
+<li>Final sale price in the historical dataset</li>
+<li>A fitted coefficient multiplying floor area</li>
+<li>The maximum depth allowed for a decision tree</li>
+<li>Distance to the nearest train station, calculated from the address</li>
+<li>The number of trees requested for a random forest</li>
+</ol>
+<h2>Exercise 2 — Find the leakage</h2>
+<p>A team wants to predict at the start of each month whether a customer will cancel within 30 days. It proposes these features:</p>
+<ul>
+<li>current contract type;</li>
+<li>support calls during the previous 90 days;</li>
+<li>current monthly charge;</li>
+<li>cancellation date;</li>
+<li>refunds issued during the following 30 days;</li>
+<li>total usage through the end of the previous day.</li>
+</ul>
+<p>For each feature, mark it <strong>usable</strong>, <strong>leakage</strong>, or <strong>needs investigation</strong>. Explain what additional timing or collection detail you would ask for.</p>
+<h2>Exercise 3 — Frame familiar problems</h2>
+<p>Complete the five-line framing template for two problems:</p>
+<ol>
+<li>a churn or customer-retention problem you know; and</li>
+<li>a non-ML decision that should use a fixed rule.</li>
+</ol>
+<p>For the rule-based case, explain why model training would add unnecessary risk or complexity.</p>
+<h2>Exercise 4 — Parameters versus hyperparameters</h2>
+<p>Imagine a decision tree whose maximum depth is set to 4 before training.</p>
+<ol>
+<li>Is maximum depth a parameter or hyperparameter?</li>
+<li>What does training learn inside the tree?</li>
+<li>If a validation experiment selects depth 6 instead, did the inner tree-fitting algorithm learn that value directly?</li>
+<li>Why should the final test set not be repeatedly used to choose the depth?</li>
+</ol>
+<h2>Exercise 5 — Explain it simply</h2>
+<p>Write a five-sentence explanation for a colleague using this exact sequence:</p>
+<pre><code class="language-text">observation → features → model parameters → prediction → target comparison
+</code></pre>
+<p>Then add one sentence explaining where a hyperparameter fits.</p>
+<h2>Reflection</h2>
+<p>Name one feature you have used in a past project. Was it available at prediction time, and could it have acted as a proxy or leaked future information?</p>
+<p><a href="exercises-module-01-foundations-solutions-lesson-02-solutions.html">Open the answer guide</a> only after completing the exercises.</p></article></main><footer><a href="index.html">All lessons ↑</a> · <a href="review.html">Course notes &amp; versions</a> · <a href="https://kennethsam.com/">kennethsam.com</a></footer></html>

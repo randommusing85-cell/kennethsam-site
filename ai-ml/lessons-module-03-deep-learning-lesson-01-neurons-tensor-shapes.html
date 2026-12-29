@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neurons, Layers, and Tensor Shapes · Kenneth Sam</title><meta name="description" content="Neurons, Layers, and Tensor Shapes — practical AI and machine learning lessons, Python labs and exercises.">
+<link rel="canonical" href="https://kennethsam.com/ai-ml/lessons-module-03-deep-learning-lesson-01-neurons-tensor-shapes.html"><link rel="stylesheet" href="course.css"><script defer src="course.js"></script>
+<header><a href="https://kennethsam.com/"><b>KS</b> Kenneth Sam</a><a href="index.html">AI/ML Academy</a><a href="study.html" id="total">My study</a></header>
+<main><article><a href="index.html#m3">← Deep Learning</a><nav><a href="notebooks-module-03-deep-learning-lesson-01-neurons-tensor-shapes.html">Notebook ↗</a><a href="exercises-module-03-deep-learning-lesson-01-exercises.html">Practice ↗</a><a href="quizzes-module-03-deep-learning-lesson-01-quiz.html">Quiz ↗</a></nav><h1>Lesson 1 — Neurons, Layers, and Tensor Shapes</h1>
+<p><strong>Estimated time:</strong> 60–90 minutes plus practice</p>
+<h2>Learning objectives</h2>
+<p>Compute a neuron output, track batch/layer dimensions, and count trainable parameters.</p>
+<h2>A neuron is a weighted computation</h2>
+<p>A neuron computes z = x dot w + b, then may apply an activation a = g(z). It is a useful mathematical building block, not a detailed biological simulation. A layer computes many such units in parallel. A network composes layers to learn intermediate representations; its depth counts successive learned transformations, while width is the number of units in a layer.</p>
+<h2>From one example to a batch</h2>
+<p>Use row-major examples throughout the NumPy lessons. If X has shape (B,D) and W has shape (D,H), then Z = X @ W + b has shape (B,H), with b shaped (1,H). B is batch size, D is input features, and H is hidden width. Broadcasting repeats the bias across rows without adding independent bias parameters per example.</p>
+<p>The symbol @ performs matrix multiplication; * multiplies corresponding elements. Mixing them up can silently compute the wrong function if broadcasting happens to permit the operation. Check shapes at the data boundary and at each layer before debugging optimization.</p>
+<h2>Parameters and architecture choices</h2>
+<p>A dense layer has D*H weight parameters plus H bias parameters. The same parameters apply to every row in the batch. Increasing batch size changes the computation size, not the parameter count. Width and depth are hyperparameters, while weights and biases are fitted parameters.</p>
+<p>PyTorch Linear stores weights as (out_features,in_features), so its forward computation corresponds to X @ weight.T + bias. The NumPy convention stores (in_features,out_features). This transpose is central when copying a network between implementations.</p>
+<h2>Representations and limitations</h2>
+<p>For tabular data, columns represent features. Images and sequences add spatial or time dimensions; flattening loses their explicit structure, although a dense model may still learn some relationships. Architecture is a choice about useful structure, not evidence that a model will generalize. Keep the split and prediction-time discipline from Modules 1 and 2.</p>
+<h2>Worked example</h2>
+<p>For x=[2,-1], w=[.5,2], and b=1, z=2<em>.5+(-1)</em>2+1=0. A 3→4→1 network has 3<em>4+4 + 4</em>1+1 = 21 parameters.</p>
+<h2>Code and experiment</h2>
+<p>Run the <a href="notebooks-module-03-deep-learning-lesson-01-neurons-tensor-shapes.html">notebook</a> top to bottom. It contains the full implementation, seeded data, and checks. Each notebook runs independently; helper functions are repeated so there is no hidden dependency on an earlier notebook’s state.</p>
+<p>Change batch size from 5 to 20 and width from 4 to 8 separately. Predict all output shapes and parameter counts before running.</p>
+<p>Predict the result first, then record actual metrics, the settings changed, an explanation, and one limitation. Compare development results fairly rather than choosing a story from a single favorable run.</p>
+<h2>Questions and practical connection</h2>
+<p>What part of this mechanism was hidden when you previously used a neural-network library, CNN, or AutoML tool? Which tensor, parameter, or evaluation choice can you now inspect directly? Record unresolved questions in the learning log.</p>
+<h2>Practice</h2>
+<ol>
+<li>Complete the <a href="exercises-module-03-deep-learning-lesson-01-exercises.html">exercises</a> before viewing solutions.</li>
+<li>Run the notebook experiment and save your own observations.</li>
+<li>Take the <a href="quizzes-module-03-deep-learning-lesson-01-quiz.html">quiz</a> from memory.</li>
+<li>Update the <a href="study.html">progress tracker</a> and <a href="study.html">learning log</a>.</li>
+</ol>
+<p><a href="lessons-module-03-deep-learning-readme.html">Module index</a> · <a href="https://docs.pytorch.org/tutorials/beginner/basics/">Primary PyTorch reference</a></p>
+<p><a href="lessons-module-03-deep-learning-lesson-07-pytorch-training.html">Module extension · Mixed precision and reproducible comparisons</a></p><nav><button id="done">Mark complete</button><a href="lessons-module-02-classical-ml-lesson-12-model-comparison-capstone.html">← Previous</a><a href="lessons-module-03-deep-learning-lesson-02-activations.html">Next lesson →</a></nav></article></main><footer><a href="index.html">All lessons ↑</a> · <a href="review.html">Course notes &amp; versions</a> · <a href="https://kennethsam.com/">kennethsam.com</a></footer></html>

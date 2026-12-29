@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vector indexes and retrieval · Kenneth Sam</title><meta name="description" content="Vector indexes and retrieval — practical AI and machine learning lessons, Python labs and exercises.">
+<link rel="canonical" href="https://kennethsam.com/ai-ml/lessons-module-05-ai-engineering-lesson-04-retrieval.html"><link rel="stylesheet" href="course.css"><script defer src="course.js"></script>
+<header><a href="https://kennethsam.com/"><b>KS</b> Kenneth Sam</a><a href="index.html">AI/ML Academy</a><a href="study.html" id="total">My study</a></header>
+<main><article><a href="index.html#m5">← AI Engineering</a><nav><a href="notebooks-module-05-ai-engineering-lesson-04-retrieval.html">Notebook ↗</a><a href="exercises-module-05-ai-engineering-lesson-04-exercises.html">Practice ↗</a><a href="quizzes-module-05-ai-engineering-lesson-04-quiz.html">Quiz ↗</a></nav><h1>Lesson 4 — Vector indexes and retrieval</h1>
+<p>Reuse Module 4 cosine similarity. Here each word is a coordinate and its count is the weight. A query matching one of four distinct words scores 0.5 when the query has one term. A synonym with no shared coordinates scores zero. Dense embeddings can address some vocabulary gaps.</p>
+<h2>Worked reasoning</h2>
+<p>The lab scans an in-memory collection exactly. A vector database persists vectors and metadata and may use approximate nearest neighbours to reduce latency. Compare approximate top-k against exact neighbours and separately measure relevance to humans. Filter to authorized records before exposing results. Re-embed the collection when changing incompatible encoders.</p>
+<h2>Experiment</h2>
+<p>Restrict scope to public records and try the synonym automobile.</p>
+<p><a href="notebooks-module-05-ai-engineering-lesson-04-retrieval.html">Notebook</a> · <a href="exercises-module-05-ai-engineering-lesson-04-exercises.html">Practice</a> · <a href="quizzes-module-05-ai-engineering-lesson-04-quiz.html">Quiz</a></p>
+<p><a href="lessons-module-05-ai-engineering-readme.html">Module index</a> · <a href="study.html">Learning log</a></p>
+<p><a href="lessons-module-05-ai-engineering-lesson-12-agent.html">Module extension · Hybrid retrieval and resumable agents</a></p><nav><button id="done">Mark complete</button><a href="lessons-module-05-ai-engineering-lesson-03-chunks.html">← Previous</a><a href="lessons-module-05-ai-engineering-lesson-05-rerank.html">Next lesson →</a></nav></article></main><footer><a href="index.html">All lessons ↑</a> · <a href="review.html">Course notes &amp; versions</a> · <a href="https://kennethsam.com/">kennethsam.com</a></footer></html>

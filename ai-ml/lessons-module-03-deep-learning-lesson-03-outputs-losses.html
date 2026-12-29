@@ -1,0 +1,34 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Outputs, Losses, and Numerical Stability · Kenneth Sam</title><meta name="description" content="Outputs, Losses, and Numerical Stability — practical AI and machine learning lessons, Python labs and exercises.">
+<link rel="canonical" href="https://kennethsam.com/ai-ml/lessons-module-03-deep-learning-lesson-03-outputs-losses.html"><link rel="stylesheet" href="course.css"><script defer src="course.js"></script>
+<header><a href="https://kennethsam.com/"><b>KS</b> Kenneth Sam</a><a href="index.html">AI/ML Academy</a><a href="study.html" id="total">My study</a></header>
+<main><article><a href="index.html#m3">← Deep Learning</a><nav><a href="notebooks-module-03-deep-learning-lesson-03-outputs-losses.html">Notebook ↗</a><a href="exercises-module-03-deep-learning-lesson-03-exercises.html">Practice ↗</a><a href="quizzes-module-03-deep-learning-lesson-03-quiz.html">Quiz ↗</a></nav><h1>Lesson 3 — Outputs, Losses, and Numerical Stability</h1>
+<p><strong>Estimated time:</strong> 60–90 minutes plus practice</p>
+<h2>Learning objectives</h2>
+<p>Match output shapes and losses to tasks, compute binary cross entropy, and use stable logit-based formulas.</p>
+<h2>The output and target form a contract</h2>
+<p>For one numeric target, an output shaped (B,1) and a target of the same shape can use mean squared error. For binary classification, one logit per example pairs with a floating target 0 or 1. Our binary targets remain (B,1); a target of shape (B,) could trigger unintended broadcasting in handwritten code.</p>
+<p>For mutually exclusive C-class classification in PyTorch, CrossEntropyLoss commonly takes raw logits (B,C) and integer class indices (B,) of dtype long. Its probability-target mode is a separate API option; this module uses integer indices. For multiple independent labels per row, use one binary logit and floating target per label rather than treating all labels as mutually exclusive.</p>
+<h2>Binary cross entropy</h2>
+<p>A binary probability p and target y have loss -[y<em>log(p)+(1-y)</em>log(1-p)]. A confident wrong answer is penalized heavily. Average the per-row loss so ordinary batch-size changes do not mechanically scale gradients by the batch count.</p>
+<p>For a logit z, an equivalent stable form is log(1+exp(z))-y*z. Direct exp(z) can overflow for large positive z. NumPy logaddexp(0,z) evaluates the softplus term stably; PyTorch BCEWithLogitsLoss combines the same conceptual operations. Clip probabilities only when a probability-space calculation requires it, and recognize that clipping changes the implemented function near the endpoints.</p>
+<h2>Loss and metric answer different questions</h2>
+<p>The gradient of mean binary cross entropy with respect to logits is (sigmoid(z)-y)/B. This smooth objective supplies a direction for learning. Accuracy evaluates thresholded predictions and is not the differentiable training objective. A lower loss can reflect more useful probabilities even if the thresholded classes remain unchanged.</p>
+<p>For multiclass probabilities, subtract the row maximum before exponentiating softmax inputs. This leaves probabilities unchanged while avoiding avoidable overflow. Probabilities produced by a network still require calibration checks if they drive expected-cost decisions. Match evaluation to prevalence, workload, and error costs rather than judging a network only by its training loss.</p>
+<h2>Worked example</h2>
+<p>For y=1, p=.8 gives -log(.8)≈.223; p=.1 gives about 2.303. Logits [1000,-1000] with targets [1,0] have a finite stable loss near zero.</p>
+<h2>Code and experiment</h2>
+<p>Run the <a href="notebooks-module-03-deep-learning-lesson-03-outputs-losses.html">notebook</a> top to bottom. It contains the full implementation, seeded data, and checks. Each notebook runs independently; helper functions are repeated so there is no hidden dependency on an earlier notebook’s state.</p>
+<p>Compare a naïve exponential loss with logaddexp at logits ±1000. Record warnings only in the deliberately unstable demonstration. Then change probabilities without crossing .5 and observe that loss changes while accuracy does not.</p>
+<p>Predict the result first, then record actual metrics, the settings changed, an explanation, and one limitation. Compare development results fairly rather than choosing a story from a single favorable run.</p>
+<h2>Questions and practical connection</h2>
+<p>What part of this mechanism was hidden when you previously used a neural-network library, CNN, or AutoML tool? Which tensor, parameter, or evaluation choice can you now inspect directly? Record unresolved questions in the learning log.</p>
+<h2>Practice</h2>
+<ol>
+<li>Complete the <a href="exercises-module-03-deep-learning-lesson-03-exercises.html">exercises</a> before viewing solutions.</li>
+<li>Run the notebook experiment and save your own observations.</li>
+<li>Take the <a href="quizzes-module-03-deep-learning-lesson-03-quiz.html">quiz</a> from memory.</li>
+<li>Update the <a href="study.html">progress tracker</a> and <a href="study.html">learning log</a>.</li>
+</ol>
+<p><a href="lessons-module-03-deep-learning-readme.html">Module index</a> · <a href="https://docs.pytorch.org/tutorials/beginner/basics/">Primary PyTorch reference</a></p>
+<p><a href="lessons-module-03-deep-learning-lesson-07-pytorch-training.html">Module extension · Mixed precision and reproducible comparisons</a></p><nav><button id="done">Mark complete</button><a href="lessons-module-03-deep-learning-lesson-02-activations.html">← Previous</a><a href="lessons-module-03-deep-learning-lesson-04-backpropagation.html">Next lesson →</a></nav></article></main><footer><a href="index.html">All lessons ↑</a> · <a href="review.html">Course notes &amp; versions</a> · <a href="https://kennethsam.com/">kennethsam.com</a></footer></html>

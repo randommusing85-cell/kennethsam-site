@@ -1,0 +1,39 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Convolutional Neural Networks · Kenneth Sam</title><meta name="description" content="Convolutional Neural Networks — practical AI and machine learning lessons, Python labs and exercises.">
+<link rel="canonical" href="https://kennethsam.com/ai-ml/lessons-module-03-deep-learning-lesson-09-convolutional-networks.html"><link rel="stylesheet" href="course.css"><script defer src="course.js"></script>
+<header><a href="https://kennethsam.com/"><b>KS</b> Kenneth Sam</a><a href="index.html">AI/ML Academy</a><a href="study.html" id="total">My study</a></header>
+<main><article><a href="index.html#m3">← Deep Learning</a><nav><a href="notebooks-module-03-deep-learning-lesson-09-convolutional-networks.html">Notebook ↗</a><a href="exercises-module-03-deep-learning-lesson-09-exercises.html">Practice ↗</a><a href="quizzes-module-03-deep-learning-lesson-09-quiz.html">Quiz ↗</a></nav><h1>Lesson 9 — Convolutional Neural Networks</h1>
+<p><strong>Estimated time:</strong> 60–90 minutes plus practice</p>
+<h2>Learning objectives</h2>
+<p>Explain local filters and weight sharing, calculate convolution shapes, and train a small CNN.</p>
+<h2>Use spatial structure</h2>
+<p>A dense layer connects every input element to each output. A convolutional layer applies a small learned filter across spatial positions, reusing its parameters. Local connectivity and weight sharing make useful assumptions when nearby image pixels form recurring patterns. Filters are learned by backpropagation; they are not necessarily interpretable edge detectors.</p>
+<p>PyTorch Conv2d uses input order (batch,channels,height,width). It computes the operation commonly called convolution in neural networks, technically cross-correlation because the kernel is not flipped. One output channel sums filter responses across the input channels and adds a bias.</p>
+<h2>Shapes and parameter counts</h2>
+<p>With dilation 1, output size along one axis is floor((input+2<em>padding-kernel)/stride)+1. For an 8×8 image, a 3×3 filter, stride 1, and padding 1 retain 8×8 spatial size. One grayscale input channel and four output channels require 4</em>(1<em>3</em>3)+4=40 parameters, independent of image width and height.</p>
+<p>The receptive field is the region of the original input that can influence an output. Stacking layers grows it. Pooling or stride reduces spatial resolution and can trade location detail for compactness. Convolutions are approximately translation-equivariant under appropriate conditions; padding and boundaries complicate exact behavior. Pooling does not guarantee complete translation invariance.</p>
+<h2>Build a teaching image task</h2>
+<p>Generate noisy 8×8 images containing a horizontal or vertical line at varying positions. Split independent generated images into training and validation partitions; reserve the remaining rows. No external image downloads are needed. A Conv2d/ReLU block followed by adaptive average pooling and a classifier trains on raw generated pixel values.</p>
+<p>A global mean-intensity baseline cannot distinguish line orientation reliably because both classes contain similar total brightness. This makes it useful to compare learned spatial behavior with a simple feature. The exercise is deliberately simple and does not demonstrate performance on photographs or medical images.</p>
+<h2>Evaluation discipline</h2>
+<p>Use augmentation only in training unless a specific evaluation protocol says otherwise. Real near-duplicate images and patient/source identities must be grouped across splits. Increasing training images through augmentation does not create independent test evidence. Inspect both error examples and aggregate metrics before claiming the learned feature generalizes.</p>
+<h2>Worked example</h2>
+<p>For input 12, kernel 3, padding 0, stride 2, output size is floor((12-3)/2)+1=5. A 3-channel input with 8 filters of size 3×3 has 8<em>3</em>9+8=224 parameters.</p>
+<h2>Code and experiment</h2>
+<p>Run the <a href="notebooks-module-03-deep-learning-lesson-09-convolutional-networks.html">notebook</a> top to bottom. It contains the full implementation, seeded data, and checks. Each notebook runs independently; helper functions are repeated so there is no hidden dependency on an earlier notebook’s state.</p>
+<p>Increase image noise, then change padding or filter count separately. Predict output shapes and compare validation loss. Explain why an image-level random split may be invalid for repeated real sources.</p>
+<p>Predict the result first, then record actual metrics, the settings changed, an explanation, and one limitation. Compare development results fairly rather than choosing a story from a single favorable run.</p>
+<h2>Example visual</h2>
+<p><img alt="Examples from the synthetic validation images. Orientation is the target, and position varies." src="lessons-module-03-deep-learning-verification-plots-lesson-09-convolutional-networks-01.png"/></p>
+<p>Examples from the synthetic validation images. Orientation is the target, and position varies.</p>
+<h2>Questions and practical connection</h2>
+<p>What part of this mechanism was hidden when you previously used a neural-network library, CNN, or AutoML tool? Which tensor, parameter, or evaluation choice can you now inspect directly? Record unresolved questions in the learning log.</p>
+<h2>Practice</h2>
+<ol>
+<li>Complete the <a href="exercises-module-03-deep-learning-lesson-09-exercises.html">exercises</a> before viewing solutions.</li>
+<li>Run the notebook experiment and save your own observations.</li>
+<li>Take the <a href="quizzes-module-03-deep-learning-lesson-09-quiz.html">quiz</a> from memory.</li>
+<li>Update the <a href="study.html">progress tracker</a> and <a href="study.html">learning log</a>.</li>
+</ol>
+<p><a href="lessons-module-03-deep-learning-readme.html">Module index</a> · <a href="https://docs.pytorch.org/docs/2.6/generated/torch.nn.Conv2d.html">Primary PyTorch reference</a></p>
+<p><a href="lessons-module-03-deep-learning-lesson-07-pytorch-training.html">Module extension · Mixed precision and reproducible comparisons</a></p><nav><button id="done">Mark complete</button><a href="lessons-module-03-deep-learning-lesson-08-regularization-diagnostics.html">← Previous</a><a href="lessons-module-03-deep-learning-lesson-10-recurrent-networks.html">Next lesson →</a></nav></article></main><footer><a href="index.html">All lessons ↑</a> · <a href="review.html">Course notes &amp; versions</a> · <a href="https://kennethsam.com/">kennethsam.com</a></footer></html>

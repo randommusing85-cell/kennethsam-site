@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Backpropagation and Gradient Checking · Kenneth Sam</title><meta name="description" content="Backpropagation and Gradient Checking — practical AI and machine learning lessons, Python labs and exercises.">
+<link rel="canonical" href="https://kennethsam.com/ai-ml/lessons-module-03-deep-learning-lesson-04-backpropagation.html"><link rel="stylesheet" href="course.css"><script defer src="course.js"></script>
+<header><a href="https://kennethsam.com/"><b>KS</b> Kenneth Sam</a><a href="index.html">AI/ML Academy</a><a href="study.html" id="total">My study</a></header>
+<main><article><a href="index.html#m3">← Deep Learning</a><nav><a href="notebooks-module-03-deep-learning-lesson-04-backpropagation.html">Notebook ↗</a><a href="exercises-module-03-deep-learning-lesson-04-exercises.html">Practice ↗</a><a href="quizzes-module-03-deep-learning-lesson-04-quiz.html">Quiz ↗</a></nav><h1>Lesson 4 — Backpropagation and Gradient Checking</h1>
+<p><strong>Estimated time:</strong> 60–90 minutes plus practice</p>
+<h2>Learning objectives</h2>
+<p>Derive gradients for a two-layer tanh network and verify them with central finite differences.</p>
+<h2>Backpropagation is the chain rule</h2>
+<p>The forward pass computes intermediate values and the loss. The backward pass propagates how a small change at each intermediate value affects that loss. Backpropagation computes gradients; the optimizer subsequently uses them to change parameters. It is not a separate prediction model.</p>
+<p>Our network is H=tanh(XW1+b1), Z=HW2+b2, and L=mean binary cross entropy from logits. Save H during the forward pass because its values are needed for the tanh derivative.</p>
+<h2>Work backward through the graph</h2>
+<p>For B rows, define Gz=(sigmoid(Z)-Y)/B, shaped (B,1). Then dW2=H.T@Gz and db2=sum_rows(Gz). The gradient arriving at H is Gz@W2.T. Through tanh, multiply elementwise by (1-H^2), giving Gh. Finally dW1=X.T@Gh and db1=sum_rows(Gh).</p>
+<p>The sum over rows for biases reverses the forward broadcast. Mean reduction appears once in Gz; averaging again later would shrink gradients incorrectly. Compute all gradients using the same forward parameters before making any updates. Updating W2 before calculating Gh would mix two different parameter states.</p>
+<h2>Numerical verification</h2>
+<p>For one parameter theta, central finite difference approximates the derivative as [L(theta+epsilon)-L(theta-epsilon)]/(2*epsilon). Compare every parameter on a small batch in float64. Tiny epsilon magnifies floating-point cancellation; large epsilon gives approximation error. Values around 1e-5 to 1e-6 are useful starting points for this smooth toy network.</p>
+<p>At ReLU kinks the derivative is undefined, so a numerical check can disagree with an implementation’s chosen subgradient. We use tanh to avoid this complication in the first check. A successful check verifies agreement for the sampled inputs and parameters, not every possible execution path.</p>
+<h2>Debugging sequence</h2>
+<p>Check shapes, loss reduction, forward values, gradient signs, and finite differences before changing the learning rate. A loss that decreases does not prove the gradients are correct: an incorrect implementation might still make partial progress. The capstone also compares our gradients against PyTorch autograd.</p>
+<h2>Worked example</h2>
+<p>For L=(w<em>x-y)^2/2, x=2, y=1, w=.5 gives gradient zero. At w=1 the gradient is (2-1)</em>2=2; a learning rate .1 updates w to .8.</p>
+<h2>Code and experiment</h2>
+<p>Run the <a href="notebooks-module-03-deep-learning-lesson-04-backpropagation.html">notebook</a> top to bottom. It contains the full implementation, seeded data, and checks. Each notebook runs independently; helper functions are repeated so there is no hidden dependency on an earlier notebook’s state.</p>
+<p>Check every weight and bias with epsilon 1e-4, 1e-6, and 1e-8. Then deliberately remove the mean-loss division from a copied gradient formula and explain the mismatch factor.</p>
+<p>Predict the result first, then record actual metrics, the settings changed, an explanation, and one limitation. Compare development results fairly rather than choosing a story from a single favorable run.</p>
+<h2>Questions and practical connection</h2>
+<p>What part of this mechanism was hidden when you previously used a neural-network library, CNN, or AutoML tool? Which tensor, parameter, or evaluation choice can you now inspect directly? Record unresolved questions in the learning log.</p>
+<h2>Practice</h2>
+<ol>
+<li>Complete the <a href="exercises-module-03-deep-learning-lesson-04-exercises.html">exercises</a> before viewing solutions.</li>
+<li>Run the notebook experiment and save your own observations.</li>
+<li>Take the <a href="quizzes-module-03-deep-learning-lesson-04-quiz.html">quiz</a> from memory.</li>
+<li>Update the <a href="study.html">progress tracker</a> and <a href="study.html">learning log</a>.</li>
+</ol>
+<p><a href="lessons-module-03-deep-learning-readme.html">Module index</a> · <a href="https://docs.pytorch.org/tutorials/beginner/basics/">Primary PyTorch reference</a></p>
+<p><a href="lessons-module-03-deep-learning-lesson-07-pytorch-training.html">Module extension · Mixed precision and reproducible comparisons</a></p><nav><button id="done">Mark complete</button><a href="lessons-module-03-deep-learning-lesson-03-outputs-losses.html">← Previous</a><a href="lessons-module-03-deep-learning-lesson-05-numpy-network.html">Next lesson →</a></nav></article></main><footer><a href="index.html">All lessons ↑</a> · <a href="review.html">Course notes &amp; versions</a> · <a href="https://kennethsam.com/">kennethsam.com</a></footer></html>

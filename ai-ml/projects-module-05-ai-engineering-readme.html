@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Course tutor and tool agent · Kenneth Sam</title><meta name="description" content="Course tutor and tool agent — practical AI and machine learning lessons, Python labs and exercises.">
+<link rel="canonical" href="https://kennethsam.com/ai-ml/projects-module-05-ai-engineering-readme.html"><link rel="stylesheet" href="course.css"><script defer src="course.js"></script>
+<header><a href="https://kennethsam.com/"><b>KS</b> Kenneth Sam</a><a href="index.html">AI/ML Academy</a><a href="study.html" id="total">My study</a></header>
+<main><article><h1>Course tutor and tool agent</h1>
+<p>Run these from the course root with Python 3.10 or later. Both projects share <a href="projects-module-05-ai-engineering-course.py">course.py</a>. They read the written lessons in Modules 1–4. No package installation is needed for offline operation.</p>
+<h2>Lesson 6 · Knowledge assistant</h2>
+<pre><code class="language-sh">python3 projects/module-05-ai-engineering/course.py ask "gradient descent"
+python3 projects/module-05-ai-engineering/course.py ask "orchid pruning"
+</code></pre>
+<p>Inspect the returned lines in the source. Search uses sparse word counts and a phrase bonus. The answer is an extract by default. Try a synonym, a negated claim and an unrelated subject. Record the expected lesson before each run. Report the fraction with a relevant first quote and the fraction of unsupported questions correctly declined.</p>
+<h2>Lesson 12 · Tool agent</h2>
+<pre><code class="language-sh">python3 projects/module-05-ai-engineering/course.py agent "gradient descent"
+</code></pre>
+<p>Inspect the lookup and count arguments. Recount the first 200 characters of the top passage using the same word rule. Try a miss and compare the trace. In the notebook reduce the budget to one. Explain why that trace cannot support a count.</p>
+<h2>Optional model experiment</h2>
+<p>With Ollama running and a local model installed, append <code>--model MODEL_NAME</code> using its installed name. For the agent ask “Look up gradient descent and count the words in the first sentence”. The model proposes actions or a draft. The Python host validates requests and runs only lookup and count. A model can still misreport an observation. Compare the draft with its trace.</p>
+<p>The optional path sends the query and selected text or trace to the local endpoint. Use a local model for private material. The examples assume one trusted learner. They omit multi-user authentication and persistent memory.</p>
+<h2>Submission</h2>
+<p>For each project document the configuration, inputs, expected result, actual evidence and failure cases. Freeze settings before trying five fresh questions. Report the number of supported answers, incorrect answers and abstentions. Explain one change you would test next.</p></article></main><footer><a href="index.html">All lessons ↑</a> · <a href="review.html">Course notes &amp; versions</a> · <a href="https://kennethsam.com/">kennethsam.com</a></footer></html>

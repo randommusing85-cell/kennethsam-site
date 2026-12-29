@@ -1,0 +1,181 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>lesson-11-lstm-memory · Kenneth Sam</title><meta name="description" content="lesson-11-lstm-memory — practical AI and machine learning lessons, Python labs and exercises.">
+<link rel="canonical" href="https://kennethsam.com/ai-ml/notebooks-module-03-deep-learning-lesson-11-lstm-memory.html"><link rel="stylesheet" href="course.css"><script defer src="course.js"></script>
+<header><a href="https://kennethsam.com/"><b>KS</b> Kenneth Sam</a><a href="index.html">AI/ML Academy</a><a href="study.html" id="total">My study</a></header>
+<main><article><h1>lesson-11-lstm-memory</h1><nav><a download href="notebooks-module-03-deep-learning-lesson-11-lstm-memory.ipynb">Download notebook ↓</a><a href="review.html">Run locally</a></nav><h2>Lesson 11 — LSTMs, Gates, and Long-range Dependencies</h2>
+<p>Explain LSTM gates and cell state, count recurrent parameters, and compare an RNN with an LSTM under a declared budget.</p>
+<p>Run from a fresh Python kernel, top to bottom. All data is local and synthetic, and all PyTorch computation uses CPU. The module index has setup instructions. Helpers are included here for independent execution.</p>
+<h2>Predict first</h2>
+<p>Write what you expect to observe and why.</p><pre>import numpy as np
+import matplotlib.pyplot as plt
+np.set_printoptions(precision=4, suppress=True)
+def binary_data(n=800, seed=42):
+    rng = np.random.default_rng(seed)
+    X = rng.uniform(-2, 2, size=(n, 2))
+    y = (X[:, 0] * X[:, 1] &gt; 0).astype(float).reshape(-1, 1)
+    flip = rng.random(n) &lt; .04
+    y[flip] = 1 - y[flip]
+    order = rng.permutation(n)
+    a, b = int(.6*n), int(.8*n)
+    train, valid, test = order[:a], order[a:b], order[b:]
+    mean, scale = X[train].mean(0), X[train].std(0)
+    scale = np.where(scale == 0, 1, scale)
+    X = (X-mean)/scale  # only training rows define normalization
+    return (X[train], y[train], X[valid], y[valid], X[test], y[test], mean, scale)
+
+def sigmoid(z):
+    out = np.empty_like(z, dtype=float)
+    pos = z &gt;= 0
+    out[pos] = 1/(1+np.exp(-z[pos]))
+    ez = np.exp(z[~pos])
+    out[~pos] = ez/(1+ez)
+    return out
+
+def bce_logits(z, y):
+    assert z.shape == y.shape, (z.shape, y.shape)
+    return float(np.mean(np.logaddexp(0, z)-y*z))
+def init_params(width=8, seed=7, weight_scale=1.0):
+    rng = np.random.default_rng(seed)
+    return {&quot;W1&quot;: rng.normal(size=(2,width))*np.sqrt(1/2)*weight_scale,
+            &quot;b1&quot;: np.zeros((1,width)),
+            &quot;W2&quot;: rng.normal(size=(width,1))*np.sqrt(1/width)*weight_scale,
+            &quot;b2&quot;: np.zeros((1,1))}
+
+def forward(X, p):
+    h = np.tanh(X @ p[&quot;W1&quot;] + p[&quot;b1&quot;])
+    z = h @ p[&quot;W2&quot;] + p[&quot;b2&quot;]
+    return z, h
+
+def loss_grad(X, y, p):
+    z, h = forward(X,p)
+    dz = (sigmoid(z)-y)/len(X)
+    dh = (dz @ p[&quot;W2&quot;].T)*(1-h*h)
+    grads = {&quot;W1&quot;: X.T @ dh, &quot;b1&quot;: dh.sum(0,keepdims=True),
+             &quot;W2&quot;: h.T @ dz, &quot;b2&quot;: dz.sum(0,keepdims=True)}
+    return bce_logits(z,y), grads
+
+def copy_params(p):
+    return {k:v.copy() for k,v in p.items()}
+
+def train_numpy(X, y, Xv, yv, initial, lr=.3, epochs=600, batch_size=None, seed=11):
+    p = copy_params(initial)
+    rng = np.random.default_rng(seed)
+    batch_size = len(X) if batch_size is None else batch_size
+    best, best_loss, best_epoch = copy_params(p), float(&quot;inf&quot;), 0
+    history = []
+    for epoch in range(1,epochs+1):
+        order = np.arange(len(X)) if batch_size &gt;= len(X) else rng.permutation(len(X))
+        for start in range(0,len(X),batch_size):
+            ix = order[start:start+batch_size]
+            _, grads = loss_grad(X[ix],y[ix],p)
+            for k in p:
+                p[k] -= lr*grads[k]
+        train_loss = bce_logits(forward(X,p)[0],y)
+        valid_loss = bce_logits(forward(Xv,p)[0],yv)
+        if not (np.isfinite(train_loss) and np.isfinite(valid_loss)):
+            raise FloatingPointError(&quot;Nonfinite loss; inspect learning rate and data&quot;)
+        history.append((train_loss,valid_loss))
+        if valid_loss &lt; best_loss:
+            best, best_loss, best_epoch = copy_params(p), valid_loss, epoch
+    return best, np.array(history), best_epoch
+
+def binary_metrics(z,y):
+    pred = z&gt;=0  # sigmoid(z)&gt;=0.5
+    actual = y==1
+    tp=int((pred&amp;actual).sum()); fp=int((pred&amp;~actual).sum())
+    fn=int((~pred&amp;actual).sum()); tn=int((~pred&amp;~actual).sum())
+    return {&quot;loss&quot;:round(bce_logits(z,y),4),&quot;accuracy&quot;:round(float((pred==actual).mean()),4),
+            &quot;precision&quot;:round(tp/max(1,tp+fp),4),&quot;recall&quot;:round(tp/max(1,tp+fn),4),
+            &quot;confusion_TN_FP_FN_TP&quot;:[tn,fp,fn,tp]}
+
+def plot_history(history, title=&quot;Loss by epoch&quot;):
+    fig,ax=plt.subplots(figsize=(6,3))
+    ax.plot(np.arange(1,len(history)+1),history[:,0],label=&quot;train&quot;)
+    ax.plot(np.arange(1,len(history)+1),history[:,1],label=&quot;validation&quot;)
+    ax.set(xlabel=&quot;Epoch&quot;,ylabel=&quot;Mean binary cross entropy&quot;,title=title)
+    ax.legend(); fig.tight_layout(); plt.show()
+import torch
+from torch import nn
+from torch.utils.data import TensorDataset, DataLoader
+from copy import deepcopy
+torch.set_num_threads(1)
+torch.manual_seed(7)
+device = torch.device(&quot;cpu&quot;)  # portable reference; no GPU required
+
+def tensor(x, dtype=torch.float32):
+    return torch.as_tensor(x,dtype=dtype,device=device)
+
+def torch_mlp_from_numpy(p):
+    model = nn.Sequential(nn.Linear(2,p[&quot;W1&quot;].shape[1]),nn.Tanh(),nn.Linear(p[&quot;W1&quot;].shape[1],1)).double().to(device)
+    with torch.no_grad():
+        model[0].weight.copy_(tensor(p[&quot;W1&quot;].T,torch.float64))
+        model[0].bias.copy_(tensor(p[&quot;b1&quot;].ravel(),torch.float64))
+        model[2].weight.copy_(tensor(p[&quot;W2&quot;].T,torch.float64))
+        model[2].bias.copy_(tensor(p[&quot;b2&quot;].ravel(),torch.float64))
+    return model
+
+def torch_grads_as_numpy(model):
+    return {&quot;W1&quot;:model[0].weight.grad.detach().numpy().T,
+            &quot;b1&quot;:model[0].bias.grad.detach().numpy().reshape(1,-1),
+            &quot;W2&quot;:model[2].weight.grad.detach().numpy().T,
+            &quot;b2&quot;:model[2].bias.grad.detach().numpy().reshape(1,-1)}
+
+def fit_torch(model,X,y,Xv,yv,epochs=100,lr=.01,batch_size=64,optimizer_name=&quot;adam&quot;,weight_decay=0):
+    dtype=next(model.parameters()).dtype
+    Xt,yt,Xvt,yvt=[tensor(a,dtype) for a in (X,y,Xv,yv)]
+    generator=torch.Generator().manual_seed(11)
+    loader=DataLoader(TensorDataset(Xt,yt),batch_size=batch_size,shuffle=True,generator=generator)
+    opt = (torch.optim.AdamW(model.parameters(),lr=lr,weight_decay=weight_decay)
+           if optimizer_name==&quot;adam&quot; else torch.optim.SGD(model.parameters(),lr=lr,weight_decay=weight_decay))
+    criterion=nn.BCEWithLogitsLoss()
+    history=[]; best_state=None; best_loss=float(&quot;inf&quot;); best_epoch=0
+    for epoch in range(1,epochs+1):
+        model.train()
+        for xb,yb in loader:
+            opt.zero_grad(set_to_none=True)
+            loss=criterion(model(xb),yb)
+            loss.backward()
+            opt.step()
+        model.eval()
+        with torch.no_grad():
+            tr=float(criterion(model(Xt),yt)); va=float(criterion(model(Xvt),yvt))
+        if not (np.isfinite(tr) and np.isfinite(va)): raise FloatingPointError(&quot;Nonfinite loss&quot;)
+        history.append((tr,va))
+        if va&lt;best_loss:
+            best_loss=va; best_state=deepcopy(model.state_dict()); best_epoch=epoch
+    model.load_state_dict(best_state); model.eval()
+    return np.array(history),best_epoch
+</pre><h2>Experiment</h2><pre>rng=np.random.default_rng(42)
+X=rng.normal(size=(700,12,1)).astype(np.float32)
+y=(X[:,0,0]&gt;0).astype(np.float32).reshape(-1,1)
+tr=np.arange(450); va=np.arange(450,575)
+class MemoryModel(nn.Module):
+    def __init__(self,kind):
+        super().__init__()
+        cls=nn.RNN if kind==&quot;RNN&quot; else nn.LSTM
+        self.recurrent=cls(1,16,batch_first=True); self.head=nn.Linear(16,1)
+    def forward(self,x):
+        outputs,state=self.recurrent(x)
+        hidden=state[0] if isinstance(state,tuple) else state
+        return self.head(hidden[-1])
+for kind in [&quot;RNN&quot;,&quot;LSTM&quot;]:
+    torch.manual_seed(7)
+    model=MemoryModel(kind)
+    history,epoch=fit_torch(model,X[tr],y[tr],X[va],y[va],epochs=100,lr=.01,batch_size=64)
+    with torch.no_grad(): z=model(tensor(X[va])).numpy()
+    print(kind,&quot;parameters&quot;,sum(p.numel() for p in model.parameters()),&quot;best epoch&quot;,epoch,&quot;validation&quot;,binary_metrics(z,y[va]))
+    plot_history(history,title=kind+&quot; delayed first-value task&quot;)
+print(&quot;Majority baseline accuracy:&quot;,float((y[va]==int(y[tr].mean()&gt;=.5)).mean()))
+print(&quot;Explicit first-value rule accuracy:&quot;,float(((X[va,0,0]&gt;0)==y[va].ravel()).mean()))
+print(&quot;Test sequences reserved:&quot;,len(X)-575)</pre><h2>Your experiment</h2>
+<p>Compare sequence lengths 6, 12, and 24 using a declared training budget. Record parameter count and multiple-seed validation results. Explain the oracle rule and avoid claiming a universal LSTM advantage.</p>
+<h2>Record evidence</h2>
+<ul>
+<li>Prediction:</li>
+<li>Settings and parameter/update counts:</li>
+<li>Observed metrics:</li>
+<li>Explanation and alternative explanation:</li>
+<li>Limitations:</li>
+<li>Unresolved question:</li>
+</ul>
+<p>Complete the written lesson’s exercises and quiz.</p></article></main><footer><a href="index.html">All lessons ↑</a> · <a href="review.html">Course notes &amp; versions</a> · <a href="https://kennethsam.com/">kennethsam.com</a></footer></html>

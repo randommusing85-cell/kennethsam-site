@@ -1,0 +1,237 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>lesson-12-numpy-pytorch-capstone · Kenneth Sam</title><meta name="description" content="lesson-12-numpy-pytorch-capstone — practical AI and machine learning lessons, Python labs and exercises.">
+<link rel="canonical" href="https://kennethsam.com/ai-ml/notebooks-module-03-deep-learning-lesson-12-numpy-pytorch-capstone.html"><link rel="stylesheet" href="course.css"><script defer src="course.js"></script>
+<header><a href="https://kennethsam.com/"><b>KS</b> Kenneth Sam</a><a href="index.html">AI/ML Academy</a><a href="study.html" id="total">My study</a></header>
+<main><article><h1>lesson-12-numpy-pytorch-capstone</h1><nav><a download href="notebooks-module-03-deep-learning-lesson-12-numpy-pytorch-capstone.ipynb">Download notebook ↓</a><a href="review.html">Run locally</a></nav><h2>Lesson 12 — Capstone: From NumPy to PyTorch</h2>
+<p>Verify equivalent implementations, freeze development choices, evaluate once, and restore a reproducible inference checkpoint.</p>
+<p>Run from a fresh Python kernel, top to bottom. All data is local and synthetic, and all PyTorch computation uses CPU. The module index has setup instructions. Helpers are included here for independent execution.</p>
+<h2>Predict first</h2>
+<p>Write what you expect to observe and why.</p><pre>import numpy as np
+import matplotlib.pyplot as plt
+np.set_printoptions(precision=4, suppress=True)
+def binary_data(n=800, seed=42):
+    rng = np.random.default_rng(seed)
+    X = rng.uniform(-2, 2, size=(n, 2))
+    y = (X[:, 0] * X[:, 1] &gt; 0).astype(float).reshape(-1, 1)
+    flip = rng.random(n) &lt; .04
+    y[flip] = 1 - y[flip]
+    order = rng.permutation(n)
+    a, b = int(.6*n), int(.8*n)
+    train, valid, test = order[:a], order[a:b], order[b:]
+    mean, scale = X[train].mean(0), X[train].std(0)
+    scale = np.where(scale == 0, 1, scale)
+    X = (X-mean)/scale  # only training rows define normalization
+    return (X[train], y[train], X[valid], y[valid], X[test], y[test], mean, scale)
+
+def sigmoid(z):
+    out = np.empty_like(z, dtype=float)
+    pos = z &gt;= 0
+    out[pos] = 1/(1+np.exp(-z[pos]))
+    ez = np.exp(z[~pos])
+    out[~pos] = ez/(1+ez)
+    return out
+
+def bce_logits(z, y):
+    assert z.shape == y.shape, (z.shape, y.shape)
+    return float(np.mean(np.logaddexp(0, z)-y*z))
+def init_params(width=8, seed=7, weight_scale=1.0):
+    rng = np.random.default_rng(seed)
+    return {&quot;W1&quot;: rng.normal(size=(2,width))*np.sqrt(1/2)*weight_scale,
+            &quot;b1&quot;: np.zeros((1,width)),
+            &quot;W2&quot;: rng.normal(size=(width,1))*np.sqrt(1/width)*weight_scale,
+            &quot;b2&quot;: np.zeros((1,1))}
+
+def forward(X, p):
+    h = np.tanh(X @ p[&quot;W1&quot;] + p[&quot;b1&quot;])
+    z = h @ p[&quot;W2&quot;] + p[&quot;b2&quot;]
+    return z, h
+
+def loss_grad(X, y, p):
+    z, h = forward(X,p)
+    dz = (sigmoid(z)-y)/len(X)
+    dh = (dz @ p[&quot;W2&quot;].T)*(1-h*h)
+    grads = {&quot;W1&quot;: X.T @ dh, &quot;b1&quot;: dh.sum(0,keepdims=True),
+             &quot;W2&quot;: h.T @ dz, &quot;b2&quot;: dz.sum(0,keepdims=True)}
+    return bce_logits(z,y), grads
+
+def copy_params(p):
+    return {k:v.copy() for k,v in p.items()}
+
+def train_numpy(X, y, Xv, yv, initial, lr=.3, epochs=600, batch_size=None, seed=11):
+    p = copy_params(initial)
+    rng = np.random.default_rng(seed)
+    batch_size = len(X) if batch_size is None else batch_size
+    best, best_loss, best_epoch = copy_params(p), float(&quot;inf&quot;), 0
+    history = []
+    for epoch in range(1,epochs+1):
+        order = np.arange(len(X)) if batch_size &gt;= len(X) else rng.permutation(len(X))
+        for start in range(0,len(X),batch_size):
+            ix = order[start:start+batch_size]
+            _, grads = loss_grad(X[ix],y[ix],p)
+            for k in p:
+                p[k] -= lr*grads[k]
+        train_loss = bce_logits(forward(X,p)[0],y)
+        valid_loss = bce_logits(forward(Xv,p)[0],yv)
+        if not (np.isfinite(train_loss) and np.isfinite(valid_loss)):
+            raise FloatingPointError(&quot;Nonfinite loss; inspect learning rate and data&quot;)
+        history.append((train_loss,valid_loss))
+        if valid_loss &lt; best_loss:
+            best, best_loss, best_epoch = copy_params(p), valid_loss, epoch
+    return best, np.array(history), best_epoch
+
+def binary_metrics(z,y):
+    pred = z&gt;=0  # sigmoid(z)&gt;=0.5
+    actual = y==1
+    tp=int((pred&amp;actual).sum()); fp=int((pred&amp;~actual).sum())
+    fn=int((~pred&amp;actual).sum()); tn=int((~pred&amp;~actual).sum())
+    return {&quot;loss&quot;:round(bce_logits(z,y),4),&quot;accuracy&quot;:round(float((pred==actual).mean()),4),
+            &quot;precision&quot;:round(tp/max(1,tp+fp),4),&quot;recall&quot;:round(tp/max(1,tp+fn),4),
+            &quot;confusion_TN_FP_FN_TP&quot;:[tn,fp,fn,tp]}
+
+def plot_history(history, title=&quot;Loss by epoch&quot;):
+    fig,ax=plt.subplots(figsize=(6,3))
+    ax.plot(np.arange(1,len(history)+1),history[:,0],label=&quot;train&quot;)
+    ax.plot(np.arange(1,len(history)+1),history[:,1],label=&quot;validation&quot;)
+    ax.set(xlabel=&quot;Epoch&quot;,ylabel=&quot;Mean binary cross entropy&quot;,title=title)
+    ax.legend(); fig.tight_layout(); plt.show()
+import torch
+from torch import nn
+from torch.utils.data import TensorDataset, DataLoader
+from copy import deepcopy
+torch.set_num_threads(1)
+torch.manual_seed(7)
+device = torch.device(&quot;cpu&quot;)  # portable reference; no GPU required
+
+def tensor(x, dtype=torch.float32):
+    return torch.as_tensor(x,dtype=dtype,device=device)
+
+def torch_mlp_from_numpy(p):
+    model = nn.Sequential(nn.Linear(2,p[&quot;W1&quot;].shape[1]),nn.Tanh(),nn.Linear(p[&quot;W1&quot;].shape[1],1)).double().to(device)
+    with torch.no_grad():
+        model[0].weight.copy_(tensor(p[&quot;W1&quot;].T,torch.float64))
+        model[0].bias.copy_(tensor(p[&quot;b1&quot;].ravel(),torch.float64))
+        model[2].weight.copy_(tensor(p[&quot;W2&quot;].T,torch.float64))
+        model[2].bias.copy_(tensor(p[&quot;b2&quot;].ravel(),torch.float64))
+    return model
+
+def torch_grads_as_numpy(model):
+    return {&quot;W1&quot;:model[0].weight.grad.detach().numpy().T,
+            &quot;b1&quot;:model[0].bias.grad.detach().numpy().reshape(1,-1),
+            &quot;W2&quot;:model[2].weight.grad.detach().numpy().T,
+            &quot;b2&quot;:model[2].bias.grad.detach().numpy().reshape(1,-1)}
+
+def fit_torch(model,X,y,Xv,yv,epochs=100,lr=.01,batch_size=64,optimizer_name=&quot;adam&quot;,weight_decay=0):
+    dtype=next(model.parameters()).dtype
+    Xt,yt,Xvt,yvt=[tensor(a,dtype) for a in (X,y,Xv,yv)]
+    generator=torch.Generator().manual_seed(11)
+    loader=DataLoader(TensorDataset(Xt,yt),batch_size=batch_size,shuffle=True,generator=generator)
+    opt = (torch.optim.AdamW(model.parameters(),lr=lr,weight_decay=weight_decay)
+           if optimizer_name==&quot;adam&quot; else torch.optim.SGD(model.parameters(),lr=lr,weight_decay=weight_decay))
+    criterion=nn.BCEWithLogitsLoss()
+    history=[]; best_state=None; best_loss=float(&quot;inf&quot;); best_epoch=0
+    for epoch in range(1,epochs+1):
+        model.train()
+        for xb,yb in loader:
+            opt.zero_grad(set_to_none=True)
+            loss=criterion(model(xb),yb)
+            loss.backward()
+            opt.step()
+        model.eval()
+        with torch.no_grad():
+            tr=float(criterion(model(Xt),yt)); va=float(criterion(model(Xvt),yvt))
+        if not (np.isfinite(tr) and np.isfinite(va)): raise FloatingPointError(&quot;Nonfinite loss&quot;)
+        history.append((tr,va))
+        if va&lt;best_loss:
+            best_loss=va; best_state=deepcopy(model.state_dict()); best_epoch=epoch
+    model.load_state_dict(best_state); model.eval()
+    return np.array(history),best_epoch
+</pre><h2>Experiment</h2><pre># Development-only selection
+X,y,Xv,yv,Xtest,ytest,mean,scale=binary_data(n=1000)
+candidates=[]
+for width in [4,16]:
+    for lr in [.1,.3]:
+        initial=init_params(width=width,seed=7)
+        fitted,history,epoch=train_numpy(X,y,Xv,yv,initial,lr=lr,epochs=600)
+        score=bce_logits(forward(Xv,fitted)[0],yv)
+        candidates.append((score,width,lr,epoch,fitted,initial,history))
+        print(&quot;width&quot;,width,&quot;lr&quot;,lr,&quot;best epoch&quot;,epoch,&quot;validation loss&quot;,round(score,4))
+score,width,lr,epoch,p,initial,history=min(candidates,key=lambda row:row[0])
+print(&quot;Selected:&quot;,{&quot;width&quot;:width,&quot;lr&quot;:lr,&quot;epoch&quot;:epoch,&quot;threshold&quot;:.5})
+plot_history(history,title=&quot;Selected NumPy candidate&quot;)
+# Baseline: linear logistic classifier with development checkpoint selection
+# No hidden nonlinearity; same train/validation partition and mean loss.
+torch.manual_seed(7)
+baseline=nn.Linear(2,1).double()
+_,baseline_epoch=fit_torch(baseline,X,y,Xv,yv,epochs=600,lr=.3,batch_size=len(X),optimizer_name=&quot;sgd&quot;)
+print(&quot;Linear baseline epoch:&quot;,baseline_epoch)
+prior_logit=np.log(y.mean()/(1-y.mean()))</pre><h2>Inspect implementation agreement</h2><pre># Forward/loss/gradient and one-step agreement on training rows
+check_np=copy_params(initial)
+check_t=torch_mlp_from_numpy(initial)
+xb,yb=X[:12],y[:12]
+np_loss,np_grad=loss_grad(xb,yb,check_np)
+t_loss=nn.BCEWithLogitsLoss()(check_t(tensor(xb,torch.float64)),tensor(yb,torch.float64))
+t_loss.backward()
+assert abs(float(t_loss.detach())-np_loss)&lt;1e-10
+assert np.allclose(check_t(tensor(xb,torch.float64)).detach().numpy(),forward(xb,check_np)[0],atol=1e-10,rtol=1e-10)
+for k,g in torch_grads_as_numpy(check_t).items():
+    assert np.max(np.abs(g-np_grad[k]))&lt;1e-10
+    check_np[k]-=lr*np_grad[k]
+check_opt=torch.optim.SGD(check_t.parameters(),lr=lr)
+check_opt.step()
+assert np.allclose(check_t(tensor(xb,torch.float64)).detach().numpy(),forward(xb,check_np)[0],atol=1e-10,rtol=1e-10)
+print(&quot;PASS logits, loss, all gradients, and one SGD update&quot;)
+# Reproduce selected NumPy training from the identical initial state
+model=torch_mlp_from_numpy(initial)
+opt=torch.optim.SGD(model.parameters(),lr=lr)
+Xt,yt=tensor(X,torch.float64),tensor(y,torch.float64)
+for step in range(epoch):
+    opt.zero_grad(set_to_none=True)
+    loss=nn.BCEWithLogitsLoss()(model(Xt),yt)
+    loss.backward(); opt.step()
+model.eval()
+with torch.no_grad(): validation_logits=model(tensor(Xv,torch.float64)).numpy()
+np_validation_logits=forward(Xv,p)[0]
+parity_error=float(np.max(np.abs(validation_logits-np_validation_logits)))
+assert parity_error&lt;1e-8
+for actual,expected in [(model[0].weight.detach().numpy().T,p[&quot;W1&quot;]),(model[0].bias.detach().numpy().reshape(1,-1),p[&quot;b1&quot;]),(model[2].weight.detach().numpy().T,p[&quot;W2&quot;]),(model[2].bias.detach().numpy().reshape(1,-1),p[&quot;b2&quot;])]:
+    assert np.max(np.abs(actual-expected))&lt;1e-8
+print(&quot;PASS selected-epoch parameter/logit parity; max logit error:&quot;,parity_error)
+# Serialize inference configuration without creating files as a side effect
+import io
+buffer=io.BytesIO()
+checkpoint={&quot;state_dict&quot;:model.state_dict(),&quot;width&quot;:width,&quot;threshold&quot;:.5,
+            &quot;mean&quot;:tensor(mean,torch.float64),&quot;scale&quot;:tensor(scale,torch.float64)}
+torch.save(checkpoint,buffer); buffer.seek(0)
+loaded=torch.load(buffer,map_location=&quot;cpu&quot;,weights_only=True)
+restored=nn.Sequential(nn.Linear(2,loaded[&quot;width&quot;]),nn.Tanh(),nn.Linear(loaded[&quot;width&quot;],1)).double()
+restored.load_state_dict(loaded[&quot;state_dict&quot;]); restored.eval()
+# Round-trip a raw-input inference path, including stored normalization.
+raw_validation=Xv*scale+mean
+normalized=(tensor(raw_validation,torch.float64)-loaded[&quot;mean&quot;])/loaded[&quot;scale&quot;]
+with torch.no_grad(): reloaded_logits=restored(normalized).numpy()
+assert np.allclose(reloaded_logits,validation_logits,atol=1e-10,rtol=1e-10)
+print(&quot;PASS checkpoint reload and preprocessing round trip&quot;)
+print(&quot;FREEZE before the next cell: selected configuration and threshold above.&quot;)</pre><h2>Final evaluation boundary</h2>
+<p>Stop and record the selected width, learning rate, epoch, preprocessing, and fixed threshold. Then run this cell once. Further tuning uses development data and requires a fresh final evaluation set.</p><pre># FINAL TEST EVALUATION — run after recording frozen development decisions.
+# This cell does not select a model, threshold, architecture, or epoch.
+model.eval(); baseline.eval(); restored.eval()
+with torch.no_grad():
+    torch_test_logits=model(tensor(Xtest,torch.float64)).numpy()
+    baseline_logits=baseline(tensor(Xtest,torch.float64)).numpy()
+numpy_test_logits=forward(Xtest,p)[0]
+assert np.allclose(torch_test_logits,numpy_test_logits,atol=1e-8,rtol=1e-8)
+for name,z in [(&quot;training-prior&quot;,np.full_like(ytest,prior_logit)),(&quot;linear-logistic&quot;,baseline_logits),(&quot;NumPy MLP&quot;,numpy_test_logits),(&quot;PyTorch MLP&quot;,torch_test_logits)]:
+    print(name,binary_metrics(z,ytest))
+print(&quot;Test count/prevalence:&quot;,len(ytest),float(ytest.mean()))
+print(&quot;Further changes begin a new development cycle with a fresh final evaluation set.&quot;)</pre><h2>Your experiment</h2>
+<p>Finish the controlled run and record the frozen test report. Afterwards, vary optimizer, dtype, or batch schedule on development data and explain why step-by-step equality may no longer hold. Do not use the spent test set to select changes.</p>
+<h2>Record evidence</h2>
+<ul>
+<li>Prediction:</li>
+<li>Settings and parameter/update counts:</li>
+<li>Observed metrics:</li>
+<li>Explanation and alternative explanation:</li>
+<li>Limitations:</li>
+<li>Unresolved question:</li>
+</ul>
+<p>Complete the written lesson’s exercises and quiz.</p></article></main><footer><a href="index.html">All lessons ↑</a> · <a href="review.html">Course notes &amp; versions</a> · <a href="https://kennethsam.com/">kennethsam.com</a></footer></html>

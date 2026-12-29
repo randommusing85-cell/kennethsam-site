@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>lesson-03-chunks · Kenneth Sam</title><meta name="description" content="lesson-03-chunks — practical AI and machine learning lessons, Python labs and exercises.">
+<link rel="canonical" href="https://kennethsam.com/ai-ml/notebooks-module-05-ai-engineering-lesson-03-chunks.html"><link rel="stylesheet" href="course.css"><script defer src="course.js"></script>
+<header><a href="https://kennethsam.com/"><b>KS</b> Kenneth Sam</a><a href="index.html">AI/ML Academy</a><a href="study.html" id="total">My study</a></header>
+<main><article><h1>lesson-03-chunks</h1><nav><a download href="notebooks-module-05-ai-engineering-lesson-03-chunks.ipynb">Download notebook ↓</a><a href="review.html">Run locally</a></nav><h2>Lesson 3 — Chunking and provenance</h2>
+<p>A retriever returns units of text. Very short chunks may separate an equation from its assumptions. Very long chunks spend the prompt budget on unrelated details. Compare a sentence, a heading with its paragraph and overlapping token windows on the same questions.</p><pre>import re, math, json, argparse
+from collections import Counter
+from pathlib import Path
+from urllib.request import Request, urlopen
+
+def read_course(root):
+    return {str(p.relative_to(root)):p.read_text(encoding=&quot;utf8&quot;)
+            for p in sorted(root.glob(&quot;module-0[1-4]-*/lesson-*.md&quot;)) if not p.is_symlink()}
+
+def chunks(docs):
+    rows=[]
+    for file,text in docs.items():
+        fenced=False
+        for i,line in enumerate(text.splitlines(),1):
+            line=line.strip()
+            if line.startswith(&quot;```&quot;):
+                fenced=not fenced
+            elif not fenced and &#x27;](&#x27; not in line and len(line)&gt;35 and not line.startswith((&quot;#&quot;,&quot;|&quot;,&quot;[&quot;)):
+                rows.append((file,i,line[:600]))
+    return rows
+
+def words(s):
+    return re.findall(r&quot;[a-z0-9]+&quot;,s.lower())
+
+</pre><p>Split a definition across two short lines. Inspect what survives and propose a repair.</p><pre>print(chunks({&#x27;guide&#x27;:&#x27;# Heading\\nA gradient gives directional information.\\nTiny.&#x27;}))</pre><p>Keep document identity, version and location with every chunk. The course example stores a path and one-based line number and skips fenced code. Its 600-character cap can cut a sentence. Editing a source shifts line numbers, so rebuild the index when the source changes. In a persistent index remove obsolete chunks too.</p></article></main><footer><a href="index.html">All lessons ↑</a> · <a href="review.html">Course notes &amp; versions</a> · <a href="https://kennethsam.com/">kennethsam.com</a></footer></html>

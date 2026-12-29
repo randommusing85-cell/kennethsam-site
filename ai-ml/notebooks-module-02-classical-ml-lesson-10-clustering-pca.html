@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>lesson-10-clustering-pca · Kenneth Sam</title><meta name="description" content="lesson-10-clustering-pca — practical AI and machine learning lessons, Python labs and exercises.">
+<link rel="canonical" href="https://kennethsam.com/ai-ml/notebooks-module-02-classical-ml-lesson-10-clustering-pca.html"><link rel="stylesheet" href="course.css"><script defer src="course.js"></script>
+<header><a href="https://kennethsam.com/"><b>KS</b> Kenneth Sam</a><a href="index.html">AI/ML Academy</a><a href="study.html" id="total">My study</a></header>
+<main><article><h1>lesson-10-clustering-pca</h1><nav><a download href="notebooks-module-02-classical-ml-lesson-10-clustering-pca.ipynb">Download notebook ↓</a><a href="review.html">Run locally</a></nav><h2>Lesson 10 — Clustering and Principal Component Analysis</h2>
+<p>Run cells in order. Requires NumPy and scikit-learn; see the module index for setup. All data is generated locally; no dataset downloads.</p>
+<h2>Prediction before execution</h2>
+<p>Write down what you expect and why.</p><pre>import numpy as np
+from sklearn.datasets import make_classification
+from sklearn.model_selection import train_test_split, StratifiedKFold, cross_val_score
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+</pre><h2>Worked experiment</h2>
+<p>These are development experiments, except for the explicitly marked final evaluation in Lesson 12.</p><pre>from sklearn.datasets import make_blobs
+from sklearn.cluster import KMeans, AgglomerativeClustering
+from sklearn.decomposition import PCA
+from sklearn.metrics import silhouette_score
+X,_ = make_blobs(n_samples=400,centers=3,n_features=4,cluster_std=1.5,random_state=42)
+Z = StandardScaler().fit_transform(X)  # descriptive exploration only
+for k in [2,3,4,6]:
+    model = KMeans(n_clusters=k,n_init=10,random_state=42).fit(Z)
+    print(k,&quot;inertia&quot;,round(model.inertia_,2),&quot;silhouette&quot;,round(silhouette_score(Z,model.labels_),3))
+labels = AgglomerativeClustering(n_clusters=3,linkage=&quot;ward&quot;).fit_predict(Z)
+print(&quot;Ward silhouette:&quot;,round(silhouette_score(Z,labels),3))
+pca = PCA(n_components=2).fit(Z)
+print(&quot;PCA ratios:&quot;,pca.explained_variance_ratio_,&quot;total:&quot;,pca.explained_variance_ratio_.sum())</pre><h2>Your experiment</h2>
+<p>Compare k=2, 3, 4, and 6 using inertia and silhouette. Compare a Ward partition, then inspect PCA variance. Explain why no single number proves true customer segments.</p>
+<h2>Record evidence</h2>
+<ul>
+<li>Parameters changed:</li>
+<li>Expected outcome:</li>
+<li>Observed metrics:</li>
+<li>Explanation and limitation:</li>
+<li>Connection to your previous projects:</li>
+</ul>
+<p>Return to the written lesson for exercises and quiz.</p></article></main><footer><a href="index.html">All lessons ↑</a> · <a href="review.html">Course notes &amp; versions</a> · <a href="https://kennethsam.com/">kennethsam.com</a></footer></html>

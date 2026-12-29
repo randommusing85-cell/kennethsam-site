@@ -1,0 +1,108 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 3 — Deep Learning · Kenneth Sam</title><meta name="description" content="Module 3 — Deep Learning — practical AI and machine learning lessons, Python labs and exercises.">
+<link rel="canonical" href="https://kennethsam.com/ai-ml/lessons-module-03-deep-learning-readme.html"><link rel="stylesheet" href="course.css"><script defer src="course.js"></script>
+<header><a href="https://kennethsam.com/"><b>KS</b> Kenneth Sam</a><a href="index.html">AI/ML Academy</a><a href="study.html" id="total">My study</a></header>
+<main><article><h1>Module 3 — Deep Learning</h1>
+<p>This module follows Phase 3 of the roadmap: understand neural-network mechanisms, build one in NumPy, reproduce it in PyTorch, then explore image and sequence architectures. Allow approximately 6–8 weeks; progress when you can explain the computations and evaluation choices.</p>
+<h2>Prerequisites</h2>
+<p>Complete the <a href="lessons-module-01-foundations-lesson-10-first-model-properly.html">Module 1 mastery check</a>, and be comfortable with <a href="lessons-module-02-classical-ml-readme.html">Module 2</a> concepts: classification, log loss, preprocessing, regularization, validation, and baselines. Ordinary Python and basic array indexing are assumed; tensor shapes and chain-rule gradients are introduced here.</p>
+<h2>Outcomes</h2>
+<ul>
+<li>Track tensor shapes and distinguish architecture settings from fitted parameters.</li>
+<li>Explain nonlinear activations, stable loss calculations, and backpropagation.</li>
+<li>Write and numerically check a small NumPy MLP.</li>
+<li>Control learning rate, batches, epochs, optimizer, checkpoints, and evaluation modes.</li>
+<li>Reproduce outputs, gradients, and controlled SGD training in PyTorch.</li>
+<li>Describe CNNs, RNNs, LSTMs, and their spatial/temporal assumptions.</li>
+<li>Evaluate the frozen network against simple baselines and preserve inference behavior.</li>
+</ul>
+<h2>Lessons</h2>
+<table>
+<thead>
+<tr>
+<th>Lesson</th>
+<th>Topic</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="lessons-module-03-deep-learning-lesson-01-neurons-tensor-shapes.html">Neurons, Layers, and Tensor Shapes</a></td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="lessons-module-03-deep-learning-lesson-02-activations.html">Activations and Nonlinear Representations</a></td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="lessons-module-03-deep-learning-lesson-03-outputs-losses.html">Outputs, Losses, and Numerical Stability</a></td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="lessons-module-03-deep-learning-lesson-04-backpropagation.html">Backpropagation and Gradient Checking</a></td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="lessons-module-03-deep-learning-lesson-05-numpy-network.html">Build a Neural Network in NumPy</a></td>
+</tr>
+<tr>
+<td>6</td>
+<td><a href="lessons-module-03-deep-learning-lesson-06-optimization.html">Learning Rates, Batches, Epochs, and Optimizers</a></td>
+</tr>
+<tr>
+<td>7</td>
+<td><a href="lessons-module-03-deep-learning-lesson-07-pytorch-training.html">PyTorch Tensors, Autograd, and the Training Loop</a></td>
+</tr>
+<tr>
+<td>8</td>
+<td><a href="lessons-module-03-deep-learning-lesson-08-regularization-diagnostics.html">Regularization, Checkpoints, and Training Diagnostics</a></td>
+</tr>
+<tr>
+<td>9</td>
+<td><a href="lessons-module-03-deep-learning-lesson-09-convolutional-networks.html">Convolutional Neural Networks</a></td>
+</tr>
+<tr>
+<td>10</td>
+<td><a href="lessons-module-03-deep-learning-lesson-10-recurrent-networks.html">Recurrent Networks and Sequence Boundaries</a></td>
+</tr>
+<tr>
+<td>11</td>
+<td><a href="lessons-module-03-deep-learning-lesson-11-lstm-memory.html">LSTMs, Gates, and Long-range Dependencies</a></td>
+</tr>
+<tr>
+<td>12</td>
+<td><a href="lessons-module-03-deep-learning-lesson-12-numpy-pytorch-capstone.html">Capstone: From NumPy to PyTorch</a></td>
+</tr>
+</tbody>
+</table>
+<p>Each package includes a written lesson, independent notebook, exercises with solutions, and a distinct six-question quiz with answers. Availability does not mark learner completion.</p>
+<h2>Setup</h2>
+<p>Use Python 3.12. The numerical libraries are pinned to the verification environment; this course uses CPU and needs no GPU, cloud account, torchvision, or downloaded dataset. From the repository root:</p>
+<pre><code class="language-sh">python3 -m venv .venv-module-03
+source .venv-module-03/bin/activate
+python -m pip install -r requirements-module-03.txt
+python -m ipykernel install --user --name ken-module-03 --display-name "Ken Module 3"
+jupyter lab
+</code></pre>
+<p>Choose the <strong>Ken Module 3</strong> kernel and open <code>notebooks/module-03-deep-learning/</code>. Lessons 1–6 use NumPy and Matplotlib. Lessons 7–12 additionally use PyTorch. All generated datasets are intentionally small and local. The capstone uses float64 for parity checks; ordinary network exercises use float32 where appropriate.</p>
+<h2>Study loop</h2>
+<p>Read the mechanism, calculate the example, predict notebook behavior, run it, and change one declared setting on development data. Record actual evidence in the <a href="study.html">learning log</a>. Complete exercises before checking solutions and answer the quiz without notes. Update the <a href="study.html">progress tracker</a> yourself when the work is complete.</p>
+<h2>Module milestone</h2>
+<p><a href="lessons-module-03-deep-learning-lesson-12-numpy-pytorch-capstone.html">Lesson 12</a> proves NumPy/PyTorch implementation agreement, selects architecture and epoch on validation, evaluates frozen models once against a linear logistic and a training-prior baseline, and checks checkpoint/preprocessing restoration. Complete the <a href="projects-module-03-numpy-to-pytorch-readme.html">project decision record</a>.</p>
+<h2>Primary references</h2>
+<ul>
+<li><a href="https://docs.pytorch.org/tutorials/beginner/basics/">PyTorch basics</a></li>
+<li><a href="https://docs.pytorch.org/tutorials/beginner/basics/autogradqs_tutorial.html">Autograd</a></li>
+<li><a href="https://docs.pytorch.org/tutorials/beginner/basics/optimization_tutorial.html">Optimization loop</a></li>
+<li><a href="https://pytorch.org/docs/stable/generated/torch.nn.BCEWithLogitsLoss.html">BCEWithLogitsLoss</a></li>
+<li><a href="https://pytorch.org/docs/stable/generated/torch.nn.CrossEntropyLoss.html">CrossEntropyLoss</a></li>
+<li><a href="https://docs.pytorch.org/docs/2.6/generated/torch.nn.Conv2d.html">Conv2d</a></li>
+<li><a href="https://pytorch.org/docs/stable/generated/torch.nn.RNN.html">RNN</a></li>
+<li><a href="https://pytorch.org/docs/stable/generated/torch.nn.LSTM.html">LSTM</a></li>
+<li><a href="https://docs.pytorch.org/tutorials/beginner/basics/saveloadrun_tutorial.html">Saving and loading</a></li>
+</ul>
+<p>Stable documentation links may describe newer releases than the pinned teaching version. The notebooks use the explicitly tested API subset; optional extensions should check their installed version’s documentation.</p>
+<h2>Verification</h2>
+<p>The <a href="lessons-module-03-deep-learning-validation.html">original run</a> records historical outputs. See the module requirements for the refreshed environment.</p>
+<h2>Further study</h2>
+<p><a href="lessons-module-03-deep-learning-lesson-07-pytorch-training.html">Mixed precision and reproducible comparisons</a></p></article></main><footer><a href="index.html">All lessons ↑</a> · <a href="review.html">Course notes &amp; versions</a> · <a href="https://kennethsam.com/">kennethsam.com</a></footer></html>

@@ -1,0 +1,5 @@
+# Python 3.12
+numpy==2.6.0
+torch==2.16.0
+jupyterlab>=4,<5
+ipykernel>=6

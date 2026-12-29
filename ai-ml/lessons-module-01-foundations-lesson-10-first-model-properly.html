@@ -1,0 +1,70 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build Our First Model Properly · Kenneth Sam</title><meta name="description" content="Build Our First Model Properly — practical AI and machine learning lessons, Python labs and exercises.">
+<link rel="canonical" href="https://kennethsam.com/ai-ml/lessons-module-01-foundations-lesson-10-first-model-properly.html"><link rel="stylesheet" href="course.css"><script defer src="course.js"></script>
+<header><a href="https://kennethsam.com/"><b>KS</b> Kenneth Sam</a><a href="index.html">AI/ML Academy</a><a href="study.html" id="total">My study</a></header>
+<main><article><a href="index.html#m1">← Machine Learning Foundations</a><nav><a href="notebooks-module-01-foundations-lesson-10-first-model-properly.html">Notebook ↗</a><a href="exercises-module-01-foundations-lesson-10-exercises.html">Practice ↗</a><a href="quizzes-module-01-foundations-lesson-10-quiz.html">Quiz ↗</a></nav><h1>Lesson 10 — Build Our First Model Properly</h1>
+<p><strong>Estimated time:</strong> 2–3 hours</p>
+<h2>Learning objectives</h2>
+<p>Combine Module 1 into a reproducible workflow, establish a baseline, tune without touching test data, evaluate honestly, and document limitations.</p>
+<h2>1. Define before building</h2>
+<p>Our toy problem predicts whether a customer will churn in the next 30 days.</p>
+<pre><code class="language-text">Observation:       one active customer at a monthly snapshot
+Prediction moment: start of the month
+Features:          tenure, recent support calls, monthly charge
+Target:            churn within 30 days
+Action:            prioritize a limited retention review
+</code></pre>
+<p>Real work would additionally address consent, intervention design, fairness, and whether retention is appropriate for the customer.</p>
+<h2>2. Audit the data boundary</h2>
+<p>Confirm that every feature is available at prediction time. Remove identifiers, post-outcome fields, and duplicate entities across splits. Record how missing values and labels were created.</p>
+<h2>3. Split before fitting choices</h2>
+<p>Create training, validation, and test partitions. Fit model parameters on training data. Use validation data for feature, model, hyperparameter, and threshold decisions. Touch the test set once after the pipeline is frozen.</p>
+<h2>4. Establish a baseline</h2>
+<p>For classification, start with the majority class or a transparent rule. A model must improve something meaningful—not merely look more sophisticated.</p>
+<h2>5. Train and validate</h2>
+<p>The notebook uses a transparent score rule with a tunable decision threshold. This keeps the mechanics visible:</p>
+<ul>
+<li>fixed score weights behave like model parameters;</li>
+<li>threshold is selected on validation data;</li>
+<li>recall, precision, and F1 expose trade-offs;</li>
+<li>test data is used only after selecting the threshold.</li>
+</ul>
+<p>Later modules will replace the hand-built scorer with fitted scikit-learn models and cross-validation.</p>
+<h2>6. Evaluate once</h2>
+<p>Report the chosen metric and supporting metrics, compare with baseline, inspect errors, and resist changing the model after seeing test results. If a new development cycle begins, obtain or define a genuinely new final evaluation set.</p>
+<h2>7. Write a model card</h2>
+<p>Document:</p>
+<ul>
+<li>intended use and prohibited use;</li>
+<li>training and evaluation periods;</li>
+<li>features and target definition;</li>
+<li>split strategy and leakage controls;</li>
+<li>metrics and threshold;</li>
+<li>subgroup or slice behaviour;</li>
+<li>known limitations;</li>
+<li>monitoring and retraining triggers; and</li>
+<li>a responsible owner.</li>
+</ul>
+<h2>8. Definition of “properly”</h2>
+<p>A properly built first model is not the one with the fanciest algorithm. It is the one whose problem, data boundary, baseline, validation choices, final evaluation, and limitations can be inspected and defended.</p>
+<h2>Module 1 mastery check</h2>
+<p>You are ready to continue when you can explain:</p>
+<ol>
+<li>AI versus ML and training versus inference;</li>
+<li>features, targets, parameters, and hyperparameters;</li>
+<li>regression versus classification;</li>
+<li>train/validation/test roles;</li>
+<li>underfitting and overfitting;</li>
+<li>model, loss, and optimizer;</li>
+<li>gradient descent; and</li>
+<li>why the chosen metric matches the decision.</li>
+</ol>
+<h2>Capstone tasks</h2>
+<ul>
+<li>Complete the <a href="exercises-module-01-foundations-lesson-10-exercises.html">exercises</a>.</li>
+<li>Run the <a href="notebooks-module-01-foundations-lesson-10-first-model-properly.html">capstone notebook</a>.</li>
+<li>Take the <a href="quizzes-module-01-foundations-lesson-10-quiz.html">final quiz</a>.</li>
+<li>Update the <a href="study.html">progress tracker</a> and <a href="study.html">learning log</a>.</li>
+<li>Review the <a href="lessons-module-01-foundations-readme.html">Module 1 index</a> before beginning Phase 2.</li>
+</ul>
+<p><a href="lessons-module-01-foundations-lesson-09-evaluation-metrics.html">Module extension · Decision cost and calibration</a></p><nav><button id="done">Mark complete</button><a href="lessons-module-01-foundations-lesson-09-evaluation-metrics.html">← Previous</a><a href="lessons-module-02-classical-ml-lesson-01-linear-regression.html">Next lesson →</a></nav></article></main><footer><a href="index.html">All lessons ↑</a> · <a href="review.html">Course notes &amp; versions</a> · <a href="https://kennethsam.com/">kennethsam.com</a></footer></html>

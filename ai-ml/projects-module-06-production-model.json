@@ -1,0 +1,8 @@
+{
+  "version": "queue-v1",
+  "slope": 2.0,
+  "intercept": 5.0,
+  "train_max": 10,
+  "baseline": 15,
+  "schema": 1
+}

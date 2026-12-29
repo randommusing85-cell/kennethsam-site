@@ -1,0 +1,44 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Decision Trees and Random Forests · Kenneth Sam</title><meta name="description" content="Decision Trees and Random Forests — practical AI and machine learning lessons, Python labs and exercises.">
+<link rel="canonical" href="https://kennethsam.com/ai-ml/lessons-module-02-classical-ml-lesson-05-trees-random-forests.html"><link rel="stylesheet" href="course.css"><script defer src="course.js"></script>
+<header><a href="https://kennethsam.com/"><b>KS</b> Kenneth Sam</a><a href="index.html">AI/ML Academy</a><a href="study.html" id="total">My study</a></header>
+<main><article><a href="index.html#m2">← Classical Machine Learning</a><nav><a href="notebooks-module-02-classical-ml-lesson-05-trees-random-forests.html">Notebook ↗</a><a href="exercises-module-02-classical-ml-lesson-05-exercises.html">Practice ↗</a><a href="quizzes-module-02-classical-ml-lesson-05-quiz.html">Quiz ↗</a></nav><h1>Lesson 5 — Decision Trees and Random Forests</h1>
+<p><strong>Estimated time:</strong> 60–90 minutes plus practice</p>
+<h2>Learning objectives</h2>
+<p>Explain the mechanism, work through a small example, run the notebook experiment, and justify when the method is useful or misleading.</p>
+<h2>Concept and intuition</h2>
+<p>A decision tree repeatedly asks feature-based questions and partitions the input space. A classification leaf stores a class distribution; a regression leaf usually predicts a target average. The tree greedily selects splits that reduce impurity or error at each node. Greedy choices do not guarantee a globally optimal tree.</p>
+<p>For classification, Gini impurity is 1 - sum(p_k squared). A pure leaf has impurity zero. A balanced binary leaf has impurity 0.5. A split's benefit is the parent impurity minus the sample-weighted child impurities. Trees capture interactions without manually adding products of features.</p>
+<p>Unrestricted trees can fit tiny, noisy regions. max_depth and min_samples_leaf constrain complexity. Deeper trees usually fit training data better, but may generalize worse. Trees typically do not require standardization because splits depend on feature ordering, although encoding and missing-value policies still matter.</p>
+<p>A random forest averages many trees trained with randomness in sampled rows and candidate features. Averaging partially decorrelated trees reduces variance. More trees can stabilize the ensemble but do not remove leakage or guarantee a better fit to future populations.</p>
+<p>Impurity-based feature importance can favor high-cardinality features. Correlated predictors can divide importance among themselves. Inspect held-out permutation importance as supporting evidence, and remember that predictive importance is not causal influence. A small tree can be easier to inspect than a forest; compare that advantage against validation performance.</p>
+<h2>Worked example</h2>
+<p>A leaf containing 8 positives and 2 negatives has Gini 1-(.8²+.2²)=.32. Splitting into two pure leaves would reduce weighted impurity to zero.</p>
+<h2>Inspectable code</h2>
+<p>The notebook includes imports, deterministic data, and a complete runnable experiment. Its core is:</p>
+<pre><code class="language-python">from sklearn.tree import DecisionTreeClassifier
+from sklearn.ensemble import RandomForestClassifier
+X,y = make_classification(n_samples=700,n_features=10,n_informative=5,flip_y=.12,random_state=42)
+X_train,X_valid,y_train,y_valid = train_test_split(X,y,stratify=y,test_size=.3,random_state=42)
+models = [DecisionTreeClassifier(max_depth=d,random_state=42) for d in [2,5,None]]
+models += [RandomForestClassifier(n_estimators=100,min_samples_leaf=5,random_state=42,n_jobs=1)]
+for model in models:
+    model.fit(X_train,y_train)
+    print(model, "train",round(model.score(X_train,y_train),3),"validation",round(model.score(X_valid,y_valid),3))
+</code></pre>
+<h2>Experiment</h2>
+<p>Compare depths 2, 5, and unrestricted, then a forest with min_samples_leaf=5. Record both training and validation accuracy. Explain whether the forest helped.</p>
+<p>Before running, predict the result. Afterwards, record the observed numbers, whether your prediction was supported, and one alternative explanation. Synthetic examples teach mechanisms; their scores are not claims about real deployments.</p>
+<h2>Practical connection</h2>
+<p>Relate this lesson to a churn model, a Databricks workflow, or an AutoML comparison you have encountered. Identify which decision an automated tool makes for you and what evidence you would need to defend that decision.</p>
+<h2>Questions to record</h2>
+<p>Which assumption would fail first on your own data? What would you change about the data boundary or evaluation before using this method?</p>
+<h2>Practice</h2>
+<ol>
+<li>Complete the <a href="exercises-module-02-classical-ml-lesson-05-exercises.html">exercises</a>.</li>
+<li>Run the <a href="notebooks-module-02-classical-ml-lesson-05-trees-random-forests.html">notebook</a> from top to bottom.</li>
+<li>Take the <a href="quizzes-module-02-classical-ml-lesson-05-quiz.html">quiz</a> before checking answers.</li>
+<li>Record results and unresolved questions in the <a href="study.html">learning log</a>.</li>
+</ol>
+<p><a href="lessons-module-02-classical-ml-readme.html">Module index</a></p>
+<p><a href="lessons-module-02-classical-ml-lesson-09-class-imbalance.html">Module extension · Threshold tuning inside validation</a></p><nav><button id="done">Mark complete</button><a href="lessons-module-02-classical-ml-lesson-04-regularization.html">← Previous</a><a href="lessons-module-02-classical-ml-lesson-06-gradient-boosting.html">Next lesson →</a></nav></article></main><footer><a href="index.html">All lessons ↑</a> · <a href="review.html">Course notes &amp; versions</a> · <a href="https://kennethsam.com/">kennethsam.com</a></footer></html>
