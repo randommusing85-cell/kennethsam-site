@@ -3,11 +3,14 @@
 *{box-sizing:border-box}body{margin:0;background:#f8f7ef;color:#163f37;font:17px/1.55 system-ui}header,main{max-width:1120px;margin:auto;padding:22px}header,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{border-bottom:1px solid #ccd6c9}strong{font-size:21px}button,select{font:inherit;font-size:15px;font-weight:600;color:inherit;cursor:pointer;background:white;border:1px solid #cbd6cc;padding:10px 15px;border-radius:12px}button:hover,button.active{background:#dff0cb}button:disabled{opacity:.5}button.primary{background:#174939;color:white}button.primary:hover{background:#28684e}h1,h2{font:normal clamp(34px,5vw,62px)/1.06 Georgia;margin:12px 0;letter-spacing:-.035em}h2{font-size:32px}small,h3{font:bold 12px system-ui;letter-spacing:.12em;text-transform:uppercase}h3{margin:24px 0 8px}p{margin:8px 0 16px}.hero{border-radius:24px;background:#e2efcc;padding:32px;display:flex;align-items:center;justify-content:space-between;gap:20px}.hero p{max-width:560px}.dial{flex:none;width:144px;aspect-ratio:1;background:conic-gradient(#24644c var(--p),#f8fbef 0);padding:10px;border-radius:100%;display:grid;place-items:center}.dial div{background:#e2efcc;border-radius:100%;width:100%;height:100%;display:grid;place-content:center;text-align:center;font-size:32px;font-weight:bold}.grid{display:grid;grid-template-columns:310px 1fr;gap:24px;margin:24px 0}nav button{display:block;text-align:left;width:100%;margin-bottom:6px;border-color:transparent;background:none}nav button.week{background:#eeeadd;margin-top:10px}article,details{padding:28px;background:white;border:1px solid #dee3d9;border-radius:20px;min-width:0}blockquote,aside{background:#eef4f2;border-radius:15px;padding:18px;margin:12px 0;overflow-wrap:anywhere}aside{background:#fff1d6}li{padding:4px}ol{padding-left:22px}summary{font-weight:650;cursor:pointer}footer{font-size:14px;margin:28px 0}a{color:#215e48}#paper{display:none}
 @media(max-width:760px){.grid{display:block}article,.hero,details{padding:18px}article{margin-top:20px}.dial{width:90px;padding:6px}.dial div{font-size:21px}.dial small{font-size:10px}.hero{gap:5px}main,header{padding:12px}.hero p{font-size:15px}}
 @media print{header,main,button{display:none}#paper{display:block}section{break-after:page}body{font-size:11pt;background:white;color:black}h2{font-size:23pt}h3{margin-top:14px}}
+
+#awards,.quiz{margin-top:18px;border-radius:18px;background:#f5eed9;padding:18px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.badges span{background:#fff9ed;border-radius:12px;padding:9px;font-size:14px}.badges .won,.right{background:#d6efbc}.quiz button{display:block;width:100%;text-align:left;margin:7px 0;white-space:normal}.quiz button:disabled{opacity:1;cursor:default}.quiz .wrong{background:#ffe4ce}.feedback{font-size:16px;margin-bottom:8px}.quiz h3{margin:0 0 10px}.question{border-top:1px solid #d9ceb1;padding:8px 0}.quiz{margin-bottom:16px}#awards b{font-size:19px}
 </style>
 <header><strong>✳ Everyday AI</strong><div class=row><button id=teach>Teacher mode</button><button onclick="window.print()">Print course</button></div></header>
 <main><div class=hero><div><small>Beginner course · 4 weeks</small><h1>AI for everyday life</h1><p>One useful task a day. Learn to ask, check and improve an AI answer in 25 minutes.</p><button class=primary id=resume></button></div><div class=dial><div id=score></div></div></div>
-<details style="margin-top:18px" id=intro><summary>Before your first lesson</summary><p>You’ll need a sheet of paper and a pen. You can do this on a phone or computer. If you’re learning with someone, you can take turns on one screen.</p><ol><li>Open <a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a>. It opens on a new page. ChatGPT is a computer program you can talk to by typing. It uses artificial intelligence, or AI, to write a reply.</li><li>Find the box where you can type a message. Try typing “What can I make with one sheet of paper?” Tap or click the arrow to send it.</li><li>Read the answer. In the same box, type “Can you give me an easier idea?” Send it the same way. You can always ask again if something is unclear.</li><li>Come back to this page and choose <b>Start day 1</b>. In each lesson, type the example into ChatGPT. Or choose <b>Copy message</b>, then press and hold in the ChatGPT message box and choose <b>Paste</b>. On a computer, right-click in the box and choose <b>Paste</b>.</li></ol><p>Your answer may look different from ours. Check that it makes sense. AI can make mistakes even when it sounds sure. Practise with made-up names and numbers. Leave out passwords, bank details and other people’s private information.</p><p>When you finish a lesson, choose <b>Mark complete</b>. Try one lesson each weekday. Weekends are yours to catch up or practise.</p><p>Teaching someone? Choose <b>Teacher mode</b> for tips or <b>Print course</b> for all 20 lessons and teaching notes.</p></details>
-<div class=grid><nav aria-label="Course outline"></nav><article tabindex="-1"></article></div>
+<details style="margin-top:18px" id=intro><summary>Before your first lesson</summary><p>You’ll need a sheet of paper and a pen. You can do this on a phone or computer. If you’re learning with someone, you can take turns on one screen.</p><ol><li>Open <a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a>. It opens on a new page. ChatGPT is a computer program you can talk to by typing. It uses artificial intelligence, or AI, to write a reply.</li><li>Find the box where you can type a message. Try typing “What can I make with one sheet of paper?” Tap or click the arrow to send it.</li><li>Read the answer. In the same box, type “Can you give me an easier idea?” Send it the same way. You can always ask again if something is unclear.</li><li>Come back to this page and choose <b>Start day 1</b>. In each lesson, type the example into ChatGPT. Or choose <b>Copy message</b>, then press and hold in the ChatGPT message box and choose <b>Paste</b>. On a computer, right-click in the box and choose <b>Paste</b>.</li></ol><p>Your answer may look different from ours. Check that it makes sense. AI can make mistakes even when it sounds sure. Practise with made-up names and numbers. Leave out passwords, bank details and other people’s private information.</p><p>After each lesson, try two questions. Each correct answer earns a star. You can try again as often as you like. Collect ten stars in a week’s lessons to earn a badge. Once you have both stars for a lesson, choose <b>Mark complete</b>. Try one lesson each weekday. Weekends are yours to catch up or practise.</p><p>Teaching someone? Choose <b>Teacher mode</b> for tips or <b>Print course</b> for all 20 lessons and teaching notes.</p></details>
+<div id=awards></div><div class=grid><nav aria-label="Course outline"></nav><article tabindex="-1"></article></div>
 <details><summary>Save or move my progress</summary><p id=status role=status></p><p>This page remembers which lessons you’ve finished on this phone or computer. If someone else uses the same browser, you’ll see the same ticks. Clearing saved website data can erase them.</p><p>To move to another device, choose <b>Save a copy</b>. Move the downloaded file to the other device. Open this course there, choose <b>Load my copy</b> and select the file. This adds the ticks from your copy and keeps any you already have.</p><button id=save>Save a copy</button> <button onclick="document.querySelector('input').click()">Load my copy</button><input hidden type=file accept=".json"></details>
 <footer>Everyday AI · 20 lessons · 8 hours 20 minutes</footer></main><div id=paper></div>
 <script>
@@ -35,33 +38,103 @@ Make a message you can use again|Write a club update you can use each week by ch
 Show someone what you’ve learned|Demonstrate a useful task from start to finish on your own.|Example only — Help me plan three 15-minute drawing sessions around Tuesday and Thursday commitments. Ask about missing details first. Include a backup if I miss one.|A useful first question might be “Which other days are free?”|Choose a different real task. Say what you need, give two limits and ask for a list, table or short message. Use made-up details where needed.|Send your message. Check one fact or sum yourself. Then change one detail, such as how much time you have. Revise the result in your own words.|Teach the process to someone else. Keep a copy of your message and choose a date to use it again.|Show what you typed, what you checked, what you changed and when you’ll try it again. Explain one decision you kept for yourself.|Give one point each for a clear goal, relevant limits, checking the answer themselves, improving it and choosing when to use it again. Aim for four out of five, including the check. Repeat any missing step with a new example before finishing.
 `.trim().split('\n').map(x=>x.split('|'))
 const $=s=>document.querySelector(s), key='everyday-ai-v1', ids=lessons.map((_,i)=>i)
+const questions=`The folding instructions say “crease”. What could you ask?|What does “crease” mean? Show me how to do it.|Can you give me more craft ideas?|Ask about the exact word that stopped you.
+The instructions missed a step. How can you help AI understand?|Start a new chat and type “Then what?”|In the same chat, ask what to do after the first fold.|The earlier messages show which fold you mean.
+Which request is more likely to fit your lunch break?|Suggest a fun activity.|Suggest a free indoor activity for two that takes ten minutes.|Say who it’s for, how long you have and what you can spend.
+AI suggests a 30-minute game. You have ten minutes. What now?|Ask for a shorter game that fits ten minutes.|Assume the game will fit because AI suggested it.|Check the time against your own plans.
+Dinner starts at 6 pm. You’ll be 15 minutes late. Which time should the message give?|6:15 pm|6:45 pm|Count forward a quarter of an hour from six.
+AI adds “The bus broke down”. You never said why you were late. What should you do?|Leave it in because it sounds polite.|Take out the excuse before sending.|A friendly message still needs to be true.
+What should you leave out when asking AI to read a workshop notice?|The workshop start time|Your private booking code|Only share the details needed to answer your question.
+The notice says 2 pm, arrive ten minutes early. When should you arrive?|1:50 pm|2:10 pm|Count back ten minutes from the start.
+A museum opens Tuesday to Sunday. AI suggests Monday. What should you trust here?|The opening days on the museum’s notice|The suggestion because it includes a time|Check whether the visit falls on a listed day.
+The notice says nothing about student discounts. What do you know?|Students definitely pay full price.|You need to ask the museum to find out.|A missing detail is still unknown.
+You have one tin of beans for two nights. Which plan works?|One tin each night|Half a tin each night|Add both nights together and compare with what you have.
+The recipe needs oil and cheese. You have neither and can buy one item. What now?|Ask for a version that needs only one extra item.|Add both to the shopping list.|Check the shopping limit before using the recipe.
+You took two separate S$3 bus rides. What should the total include?|S$6|S$3|Two trips can have the same price.
+You had S$10 left. A book cost S$3 more than expected. What’s left now?|S$13|S$7|An extra expense reduces the money you have left.
+Dinner starts at 7 pm. You want ten free minutes first. When must your walk end at the latest?|7:00 pm|6:50 pm|Leave the full ten minutes before dinner.
+You have 40 minutes for an hour of tasks. What’s a sensible next step?|Choose what to move to tomorrow.|Keep all the tasks and ignore the times.|An hour is 60 minutes. Decide what can wait.
+You want to practise Spanish without seeing the answer. What should you ask?|Ask one question and wait for my reply.|Show every question with its answer.|Give yourself time to try before seeing the answer.
+How can you check a Spanish phrase you’re unsure about?|Ask AI if it feels sure.|Look it up in a Spanish dictionary.|Use another way to check the meaning.
+A class costs S$12 each. Can two people attend with S$20 total?|Yes, because S$12 is below S$20.|No, two places cost S$24.|Multiply the price by the number of people.
+The library visit ends at 3:30. The café is 15 minutes away. When can you get there?|3:45 pm|3:30 pm|Remember to allow time to get there.
+Class A is 15 minutes away. Class B is 40 minutes away. How much travel time does A save going there and back?|50 minutes|25 minutes|You save 25 minutes each way.
+Class A is on Tuesday. You can only go on Saturday. What should you tell AI?|Ask it to choose the shortest trip again.|Only consider classes I can attend on Saturday.|A nearby class is only useful if you can attend.
+Before buying a printer, what would help you decide?|Count how often you print and how long the trips take.|Ask for reasons why buying one is a great idea.|Look for evidence that might change your mind.
+Five pages cost S$0.20 each. What do you spend printing them?|S$1.00|S$5.00|Five lots of 20 cents make 100 cents.
+Which statement tells you what happened without guessing why?|My keys made me late every time.|I missed the bus twice this week.|Separate what you saw from what you think caused it.
+You want to know if a key tray helps. What should you change first?|Use the tray and keep your usual alarm time.|Use the tray and wake up an hour earlier.|Change one thing so you can tell what helped.
+Which opening sticks to what happened?|You clearly don’t care about my time.|The meeting time changed twice this week.|Describe the event without guessing anyone’s intentions.
+Which request makes it clear what you need?|Please give me a day’s notice if the meeting changes.|Please be more thoughtful.|A specific time tells the other person what to do.
+The club meets on the first Sunday each month. Which summary is accurate?|The club meets every Sunday.|The club meets once a month on the first Sunday.|Check how often the original notice says they meet.
+AI adds a 9 am start. The notice gives no time. What should you write?|Starts at 9 am.|Start time to be confirmed.|Leave out details that the notice doesn’t give.
+Which detail helps AI plan a short lesson?|I have 15 minutes and learn best by trying things.|My full name and home address.|Share how you like to learn and how much time you have.
+How can you use your learning preferences in another chat?|Paste your short note into the new chat.|Assume every new chat knows your preferences.|A saved note lets you tell AI what you need again.
+You planned four reading sessions and managed two. What would help next week?|Ask AI to repeat the same plan without changes.|Explain what got in the way and ask for one change.|Knowing the problem helps you find a better time.
+AI writes “Review on Friday”. How do you make sure you remember?|Set a Friday reminder on your phone or calendar.|Assume the written plan will alert you.|A sentence in a plan doesn’t set an alarm.
+The picnic notes say “Need snacks”. Who is bringing them?|Lee, because Lee is bringing cups.|Nobody has been named yet. Ask the group.|Check whether the notes actually name someone for that job.
+Lee agrees to find an indoor meeting place. What happens to the earlier job of bringing cups?|Keep both jobs on Lee’s list.|Remove the cups automatically.|A new job doesn’t cancel an earlier one.
+You invited 12 people. Eight said yes and two said no. How many haven’t replied?|Two|Four|Count both yes and no as replies.
+Ten invited, nine yes and three no. What should AI do before writing the update?|Guess which number is wrong.|Stop and ask you to check the numbers.|The replies add up to more than the invitations.
+Which message gives AI enough detail to plan your practice?|Help me get better at drawing.|Plan three 15-minute drawing sessions. Leave Tuesday free and show me a list.|Include your goal, your limits and how you want the answer shown.
+How can you show you’re ready to use AI on your own?|Check the plan against your calendar and fix anything that clashes.|Accept the first plan because it looks tidy.|You know your commitments best. Check before using the plan.`.split('\n').map(row=>row.split('|'))
+const answers='0110011001100110011001001010110010100110'
+const badges=['Conversation starter','Everyday planner','Careful checker','Independent learner']
+let stars=new Set(),miss=new Set()
+function validateStars(obj){
+let a=obj.stars??[]
+if(!Array.isArray(a)||a.some(n=>!Number.isInteger(n)||n<0||n>=40))throw Error()
+return a
+}
+function count(k){return [...stars].filter(n=>Math.floor(n/10)===k).length}
+function passed(i){return stars.has(i*2)&&stars.has(i*2+1)}
+function rewards(){
+$('#awards').innerHTML='<b>★ '+stars.size+' / 40 stars</b> · '+badges.filter((_,k)=>count(k)===10).length+' of 4 badges earned<div class="badges">'+badges.map((b,k)=>'<span class="'+(count(k)===10?'won':'')+'">Week '+(k+1)+' · '+b+' '+(count(k)===10?'✓ Earned':count(k)+'/10')+'</span>').join('')+'</div>'
+}
+function quiz(i){
+return '<h3>Quick quiz · Day '+(i+1)+'</h3>'+[i*2,i*2+1].map(n=>{
+let [q,a,b,h]=questions[n],ok=stars.has(n)
+return '<div class="question" role="group" aria-label="Question '+(n%2+1)+'"><p><b>'+(n%2+1)+'. '+q+'</b></p>'+[a,b].map((v,j)=>'<button data-choice="'+n+'-'+j+'" '+(ok?'disabled ':'')+'class="'+(ok&&j==answers[n]?'right':!ok&&miss.has(n)&&j!=answers[n]?'wrong':'')+'">'+(ok&&j==answers[n]?'✓ ':'')+v+'</button>').join('')+'<div class="feedback">'+(ok?'★ Well done! '+h:miss.has(n)?'Try again. '+h:'')+'</div></div>'
+}).join('')+(passed(i)?'<b>★ ★ Both stars earned! '+(count(Math.floor(i/5))===10?'Badge earned · '+badges[Math.floor(i/5)]+'! ':'')+(done.has(i)?'Lesson complete.':'Choose Mark complete below.')+'</b>':'Earn both stars to finish. You can try again as often as you like.'+(done.has(i)?' Your earlier completion still counts.':''))
+}
 let done=new Set(),teacher=false,available=true
 function parse(raw){let obj=JSON.parse(raw);if(obj.course!==key||!Array.isArray(obj.days)||!obj.days.every(i=>ids.includes(i)))throw Error();return obj.days}
-try{let data=localStorage.getItem(key);if(data)done=new Set(parse(data));localStorage.setItem(key,JSON.stringify({course:key,days:[...done]}))}catch{available=false}
+try{let data=localStorage.getItem(key);if(data){done=new Set(parse(data));stars=new Set(validateStars(JSON.parse(data)))}persist()}catch{available=false}
 let next=()=>ids.find(i=>!done.has(i))??19,day=next()
 $('#intro').open=!done.size
 function body(i,t){
 let [title,goal,prompt,sample,a,b,c,check,note]=lessons[i]
 return '<small>Day '+(i+1)+' / 20 · '+weeks[Math.floor(i/5)]+'</small><h2>'+title+'</h2><p>'+goal+'</p>'+(t?'<aside><b>Show how it works · 5 min</b><br>'+note+'</aside>':'')+'<h3>Type this into ChatGPT'+(t?'':' · 5 min')+'</h3><blockquote>'+prompt+'</blockquote><button id=copy>Copy message</button><h3>Your answer might look like this</h3><p>'+sample+'</p><h3>Your turn · 15 min</h3><ol><li>'+[a,b,c].join('</li><li>')+'</li></ol><aside><b>Show what you learned · 5 min</b><br>'+check+'</aside>'
 }
-function draw(focus=false){
+function draw(focus=false){rewards();
 $('#score').innerHTML=done.size*5+'%<small>'+done.size+' of 20</small>';$('.dial').style.setProperty('--p',done.size*5+'%')
 $('#resume').textContent=done.size===20?'Review final project':(done.size?'Continue':'Start')+' day '+(next()+1)+' →'
 $('nav').innerHTML=weeks.map((w,k)=>{let group=ids.slice(k*5,k*5+5);return '<button class=week data-i="'+(group.find(i=>!done.has(i))??group[0])+'">0'+(k+1)+' · '+w+' ('+group.filter(i=>done.has(i)).length+'/5)</button>'+(Math.floor(day/5)===k?group.map(i=>'<button data-i="'+i+'" '+(i===day?'class=active aria-current=step':'')+'>'+(done.has(i)?'✓ ':'')+(i+1)+'. '+lessons[i][0]+'</button>').join(''):'')}).join('')
-$('article').innerHTML=body(day,teacher)+'<div class=row><button id=prev '+(!day?'disabled':'')+'>← Back</button><button class=primary id=mark>'+(done.has(day)?'✓ Complete · Undo':'Mark complete')+'</button><button id=next '+(day===19?'disabled':'')+'>Next →</button></div><p aria-live=polite>'+(done.size===20?'All 20 lessons complete. Try your routine again next week.':done.size+' of 20 complete')+'</p>'+(!available?'This browser can’t remember your progress. Choose Save a copy before closing this page.':'')
+$('article').innerHTML=body(day,teacher)+'<div class=quiz aria-live=polite>'+quiz(day)+'</div><div class=row><button id=prev '+(!day?'disabled':'')+'>← Back</button><button class=primary id=mark>'+(done.has(day)?'✓ Complete · Undo':'Mark complete')+'</button><button id=next '+(day===19?'disabled':'')+'>Next →</button></div><p aria-live=polite>'+(done.size===20?'All 20 lessons complete. Try your routine again next week.':done.size+' of 20 complete')+'</p>'+(!available?'This browser can’t remember your progress. Choose Save a copy before closing this page.':'')
 $('#copy').onclick=async e=>{let btn=e.currentTarget;try{await navigator.clipboard.writeText(lessons[day][2]);btn.textContent='Copied ✓'}catch{let r=document.createRange();r.selectNodeContents($('blockquote'));getSelection().removeAllRanges();getSelection().addRange(r);btn.textContent='Hold or right-click the highlighted words and choose Copy'}}
 $('#prev').onclick=()=>go(day-1);$('#next').onclick=()=>go(day+1)
-$('#mark').onclick=()=>{done.has(day)?done.delete(day):done.add(day);persist();draw();$('#mark').focus()}
+$('#mark').disabled=!done.has(day)&&!passed(day);$('#mark').onclick=()=>{done.has(day)?done.delete(day):done.add(day);persist();draw();$('#mark').focus()}
 if(focus){$('article').focus({preventScroll:true});$('article').scrollIntoView()}
 }
+$('article').onclick=e=>{
+let id=e.target.dataset.choice
+if(!id)return
+let [n,j]=id.split('-').map(Number)
+if(stars.has(n))return
+if(j==answers[n]){stars.add(n);persist();rewards()}else miss.add(n)
+$('.quiz').innerHTML=quiz(day)
+$('#mark').disabled=!done.has(day)&&!passed(day)
+let target=stars.has(n)?$('.quiz button:not(:disabled)')||$('#mark'):$('[data-choice="'+id+'"]')
+target.focus({preventScroll:true})
+}
 function go(i){day=i;draw(true)}
-function backup(){return JSON.stringify({course:key,days:[...done]})}
+function backup(){return JSON.stringify({course:key,days:[...done],stars:[...stars]})}
 function persist(){try{localStorage.setItem(key,backup());available=true}catch{available=false}}
 $('nav').onclick=e=>{if(e.target.dataset.i)go(+e.target.dataset.i)}
 $('#resume').onclick=()=>go(next())
 $('#teach').onclick=e=>{teacher=!teacher;e.target.textContent=teacher?'Teacher mode ✓':'Teacher mode';e.target.setAttribute('aria-pressed',teacher);draw(true)}
 $('#save').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([backup()],{type:'application/json'}));a.download='everyday-ai-progress.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
-$('input').onchange=async e=>{try{let list=parse(await e.target.files[0].text());list.forEach(i=>done.add(i));persist();day=next();draw();$('#status').textContent='Your copy is loaded. '+done.size+' lessons complete.'}catch{$('#status').textContent='Choose an Everyday AI progress file.'}e.target.value=''}
-$('#paper').innerHTML='<section><h1>Everyday AI</h1><h2>Teacher guide</h2>'+$('#intro').innerHTML+'<p>For each session, model the example for five minutes, hand over the keyboard for fifteen and reserve five for the learner to explain their work. Accept different answers that meet the stated check. If stuck, make one part easier and try again.</p></section>'+ids.map(i=>'<section>'+body(i,true).replace('id=copy','')+'</section>').join('')
+$('input').onchange=async e=>{try{let raw=await e.target.files[0].text(),list=parse(raw),saved=validateStars(JSON.parse(raw));saved.forEach(n=>stars.add(n));list.forEach(i=>done.add(i));persist();day=next();draw();$('#status').textContent='Your copy is loaded. '+done.size+' lessons complete.'}catch{$('#status').textContent='Choose an Everyday AI progress file.'}e.target.value=''}
+$('#paper').innerHTML='<section><h1>Everyday AI</h1><h2>Teacher guide</h2>'+$('#intro').innerHTML+'<p>For each session, model the example for five minutes, hand over the keyboard for fifteen and reserve five for the learner to explain their work. Accept different answers that meet the stated check. If stuck, make one part easier and try again.</p></section>'+ids.map(i=>'<section>'+body(i,true).replace('id=copy','')+'</section>').join('')+ids.map(i=>'<section><h2>Day '+(i+1)+' · Quick quiz</h2>'+[2*i,2*i+1].map(n=>'<p><b>'+questions[n][0]+'</b></p><p>A. '+questions[n][1]+'</p><p>B. '+questions[n][2]+'</p><aside>Teacher answer · '+('AB'[answers[n]])+'. '+questions[n][3]+'</aside>').join('')+'</section>').join('')
 draw()
 </script></html>
